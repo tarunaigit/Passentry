@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Passentry — Privacy and Terms Desktop (Light)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "brand-cobalt": "#0037B0",
+              "action-blue": "#1D4ED8",
+              "coral-deep": "#A73A00",
+              "coral-live": "#FD651E",
+              "light-primary": "#1D4ED8",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#DCE1FF",
+              "light-on-primary-container": "#001551",
+              "light-secondary": "#A73A00",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#FFDBCE",
+              "light-on-secondary-container": "#370E00",
+              "light-background": "#FAF8FF",
+              "light-on-background": "#1A1B23",
+              "light-surface": "#FAF8FF",
+              "light-surface-container-lowest": "#FFFFFF",
+              "light-surface-container-low": "#F4F2FE",
+              "light-surface-container": "#EEEDF8",
+              "light-surface-container-high": "#E8E7F2",
+              "light-on-surface": "#1A1B23",
+              "light-on-surface-variant": "#444655",
+              "light-outline": "#747686",
+              "light-outline-variant": "#C4C5D7",
+              "light-success": "#15803D",
+              "light-on-success": "#FFFFFF",
+              "light-success-container": "#DCFCE7",
+              "light-on-success-container": "#052E16",
+              "light-warning": "#B45309",
+              "light-on-warning": "#FFFFFF",
+              "light-warning-container": "#FEF3C7",
+              "light-on-warning-container": "#451A03",
+              "light-error": "#BA1A1A",
+              "light-on-error": "#FFFFFF",
+              "light-error-container": "#FFDAD5",
+              "light-on-error-container": "#930009",
+              "dark-primary": "#B7C4FF",
+              "dark-on-primary": "#002681",
+              "dark-primary-container": "#0037B0",
+              "dark-on-primary-container": "#DCE1FF",
+              "dark-secondary": "#FFB599",
+              "dark-on-secondary": "#5A1C00",
+              "dark-secondary-container": "#A73A00",
+              "dark-on-secondary-container": "#FFDBCE",
+              "dark-background": "#12131B",
+              "dark-on-background": "#E3E1ED",
+              "dark-surface": "#12131B",
+              "dark-surface-container-lowest": "#0D0E15",
+              "dark-surface-container-low": "#1A1B23",
+              "dark-surface-container": "#1E1F27",
+              "dark-surface-container-high": "#292932",
+              "dark-on-surface": "#E3E1ED",
+              "dark-on-surface-variant": "#C4C5D7",
+              "dark-outline": "#8E90A0",
+              "dark-outline-variant": "#444655",
+              "dark-success": "#79DB8D",
+              "dark-on-success": "#003916",
+              "dark-success-container": "#005323",
+              "dark-on-success-container": "#95F8A7",
+              "dark-warning": "#FFB68E",
+              "dark-on-warning": "#532200",
+              "dark-warning-container": "#763300",
+              "dark-on-warning-container": "#FFDBCA",
+              "dark-error": "#FFB4AB",
+              "dark-on-error": "#690004",
+              "dark-error-container": "#930009",
+              "dark-on-error-container": "#FFDAD5",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "48px",
+              "page-margin": "24px",
+              "page-margin-mobile": "16px",
+            },
+            fontFamily: {
+              display: ['"Space Mono"', "monospace"],
+              headline: ['"Space Mono"', "monospace"],
+              body: ['"Space Mono"', "monospace"],
+              label: ['"Space Mono"', "monospace"],
+              mono: ['"Space Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "46px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.15px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-lg": [
+                "18px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "700" },
+              ],
+              "mono-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "700" },
+              ],
+              "mono-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "200ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="../../client/public/fonts/fonts.css" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased"
+  >
+    <div
+      class="min-h-[1024px] flex flex-col"
+      data-stitch-vh="min-h-[1024px]===min-h-screen"
+    >
+      <!-- Solid Sticky Top Navbar -->
+      <header
+        class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant"
+      >
+        <div
+          class="max-w-[1280px] mx-auto px-6 h-16 flex items-center justify-between gap-6"
+        >
+          <div class="flex items-center gap-3 shrink-0">
+            <div
+              class="w-8 h-8 rounded bg-brand-cobalt text-light-on-primary flex items-center justify-center font-headline font-bold text-headline-sm"
+            >
+              P
+            </div>
+            <span
+              class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface"
+              >Passentry</span
+            >
+            <span
+              class="px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-[13px] leading-[18px] font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant"
+              >NITK · Elysium &#39;26</span
+            >
+          </div>
+
+          <nav aria-label="Primary navigation" class="flex items-center gap-2">
+            <a
+              href="../events-discovery-desktop-light/EventsDiscoveryDesktopLight.html"
+              class="px-3.5 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-label-lg"
+              >Events</a
+            >
+            <a
+              href="../my-tickets-desktop-light/MyTicketsDesktopLight.html"
+              class="px-3.5 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-label-lg"
+              >My Tickets</a
+            >
+            <a
+              href="../admin-dashboard-desktop-light/AdminDashboardDesktopLight.html"
+              class="px-3.5 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-label-lg"
+              >Admin</a
+            >
+            <a
+              href="../gate-scanner-desktop-light/GateScannerDesktopLight.html"
+              class="px-3.5 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-label-lg"
+              >Scanner</a
+            >
+          </nav>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <div
+              class="w-9 h-9 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-headline font-semibold text-[13px]"
+              aria-label="Student profile Aarav K"
+            >
+              AK
+            </div>
+            <button
+              type="button"
+              onclick="document.documentElement.classList.toggle(&#39;dark&#39;)"
+              aria-label="Toggle color theme"
+              class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface"
+            >
+              <span
+                class="material-symbols-outlined text-body-lg"
+                aria-hidden="true"
+                >dark_mode</span
+              >
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main
+        class="flex-1 max-w-[1280px] w-full mx-auto px-6 py-8 grid grid-cols-12 gap-6 content-start"
+      >
+        <!-- Page Header -->
+        <div
+          class="col-span-12 pb-6 border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <h1
+              class="font-headline text-display-lg text-light-on-surface dark:text-dark-on-surface"
+            >
+              Privacy and Terms
+            </h1>
+            <span
+              class="font-mono text-[14px] leading-[20px] tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant"
+              >Last updated: 1 Mar 2026</span
+            >
+          </div>
+          <p
+            class="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-[70ch]"
+          >
+            How Passentry handles your student data, Razorpay payments, and
+            event ticket rules for NITK Elysium &#39;26.
+          </p>
+        </div>
+
+        <!-- Sticky Left Sidebar (3 Columns): In-page Table of Contents -->
+        <aside class="col-span-3 sticky top-24 self-start">
+          <nav
+            aria-label="On this page"
+            class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-3 flex flex-col gap-1"
+          >
+            <span
+              class="px-3 py-1.5 text-[13px] leading-[18px] font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant"
+              >Contents</span
+            >
+            <a
+              href="#privacy-note"
+              data-toc-link="privacy-note"
+              class="px-3 py-2 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container text-[14px] leading-[20px] font-semibold"
+              >Privacy note</a
+            >
+            <a
+              href="#data-we-collect"
+              data-toc-link="data-we-collect"
+              class="px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-[14px] leading-[20px] font-medium"
+              >Data we collect</a
+            >
+            <a
+              href="#how-we-use-it"
+              data-toc-link="how-we-use-it"
+              class="px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-[14px] leading-[20px] font-medium"
+              >How we use it</a
+            >
+            <a
+              href="#payments"
+              data-toc-link="payments"
+              class="px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-[14px] leading-[20px] font-medium"
+              >Payments</a
+            >
+            <a
+              href="#your-rights"
+              data-toc-link="your-rights"
+              class="px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-[14px] leading-[20px] font-medium"
+              >Your rights</a
+            >
+            <a
+              href="#terms-of-use"
+              data-toc-link="terms-of-use"
+              class="px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-[14px] leading-[20px] font-medium"
+              >Terms of use</a
+            >
+            <a
+              href="#refunds-and-cancellations"
+              data-toc-link="refunds-and-cancellations"
+              class="px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-[14px] leading-[20px] font-medium"
+              >Refunds and cancellations</a
+            >
+            <a
+              href="#contact"
+              data-toc-link="contact"
+              class="px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-[14px] leading-[20px] font-medium"
+              >Contact</a
+            >
+          </nav>
+        </aside>
+
+        <!-- Content Column (7 Columns, ~70ch readable line length) -->
+        <div class="col-span-7 col-start-5 flex flex-col gap-6 max-w-[70ch]">
+          <section
+            id="privacy-note"
+            aria-labelledby="heading-privacy-note"
+            class="scroll-mt-24 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-6 flex flex-col gap-3"
+          >
+            <div class="flex items-center gap-2.5">
+              <span
+                class="material-symbols-outlined text-headline-sm text-light-primary dark:text-dark-primary"
+                aria-hidden="true"
+                >shield_person</span
+              >
+              <h2
+                id="heading-privacy-note"
+                class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"
+              >
+                Privacy note
+              </h2>
+            </div>
+            <p
+              class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            >
+              Passentry collects only the minimum details required to issue
+              verifiable campus event passes and manage gate check-ins for NITK
+              Elysium &#39;26. We do not sell, rent, or share student profiles
+              with third-party advertisers.
+            </p>
+          </section>
+
+          <section
+            id="data-we-collect"
+            aria-labelledby="heading-data-collect"
+            class="scroll-mt-24 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-6 flex flex-col gap-3"
+          >
+            <h2
+              id="heading-data-collect"
+              class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"
+            >
+              Data we collect
+            </h2>
+            <p
+              class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            >
+              When you register on Passentry, we only collect four fields:
+            </p>
+            <ul
+              class="grid grid-cols-2 gap-3 text-body-md text-light-on-surface dark:text-dark-on-surface"
+            >
+              <li
+                class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container px-3.5 py-2.5 flex items-center gap-2"
+              >
+                <span
+                  class="material-symbols-outlined text-body-lg text-light-primary dark:text-dark-primary"
+                  aria-hidden="true"
+                  >check</span
+                >
+                <span>Full name</span>
+              </li>
+              <li
+                class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container px-3.5 py-2.5 flex items-center gap-2"
+              >
+                <span
+                  class="material-symbols-outlined text-body-lg text-light-primary dark:text-dark-primary"
+                  aria-hidden="true"
+                  >check</span
+                >
+                <span
+                  >College email (<span class="font-mono text-[13px]"
+                    >@nitk.edu.in</span
+                  >)</span
+                >
+              </li>
+              <li
+                class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container px-3.5 py-2.5 flex items-center gap-2"
+              >
+                <span
+                  class="material-symbols-outlined text-body-lg text-light-primary dark:text-dark-primary"
+                  aria-hidden="true"
+                  >check</span
+                >
+                <span>Phone number</span>
+              </li>
+              <li
+                class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container px-3.5 py-2.5 flex items-center gap-2"
+              >
+                <span
+                  class="material-symbols-outlined text-body-lg text-light-primary dark:text-dark-primary"
+                  aria-hidden="true"
+                  >check</span
+                >
+                <span>Department</span>
+              </li>
+            </ul>
+          </section>
+
+          <section
+            id="how-we-use-it"
+            aria-labelledby="heading-how-use"
+            class="scroll-mt-24 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-6 flex flex-col gap-3"
+          >
+            <h2
+              id="heading-how-use"
+              class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"
+            >
+              How we use it
+            </h2>
+            <p
+              class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            >
+              Your details are used strictly to verify your
+              <span
+                class="font-mono text-[13px] text-light-on-surface dark:text-dark-on-surface"
+                >@nitk.edu.in</span
+              >
+              student status, generate signed QR tickets, send email
+              confirmations, and allow event staff to verify entry at the venue
+              gate.
+            </p>
+          </section>
+
+          <section
+            id="payments"
+            aria-labelledby="heading-payments"
+            class="scroll-mt-24 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-6 flex flex-col gap-3"
+          >
+            <h2
+              id="heading-payments"
+              class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"
+            >
+              Payments
+            </h2>
+            <p
+              class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            >
+              All ticket payments are processed by Razorpay. We never store card
+              details, UPI PINs, or bank credentials on Passentry servers—we
+              only record the Razorpay order and payment IDs needed to reconcile
+              your booking.
+            </p>
+          </section>
+
+          <section
+            id="your-rights"
+            aria-labelledby="heading-rights"
+            class="scroll-mt-24 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-6 flex flex-col gap-3"
+          >
+            <h2
+              id="heading-rights"
+              class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"
+            >
+              Your rights
+            </h2>
+            <p
+              class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            >
+              An admin can delete a user&#39;s data on request. To remove your
+              Passentry account and personal information, email the fest team
+              from your registered
+              <span
+                class="font-mono text-[13px] text-light-on-surface dark:text-dark-on-surface"
+                >@nitk.edu.in</span
+              >
+              address.
+            </p>
+          </section>
+
+          <section
+            id="terms-of-use"
+            aria-labelledby="heading-terms"
+            class="scroll-mt-24 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-6 flex flex-col gap-3"
+          >
+            <div class="flex items-center gap-2.5">
+              <span
+                class="material-symbols-outlined text-headline-sm text-light-primary dark:text-dark-primary"
+                aria-hidden="true"
+                >gavel</span
+              >
+              <h2
+                id="heading-terms"
+                class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"
+              >
+                Terms of use
+              </h2>
+            </div>
+            <p
+              class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            >
+              Verified
+              <span
+                class="font-mono text-[13px] text-light-on-surface dark:text-dark-on-surface"
+                >@nitk.edu.in</span
+              >
+              accounts are required to purchase or claim passes. Tickets are
+              non-transferable and valid for one scan only. Present your valid
+              NITK student ID alongside your QR ticket at the venue gate.
+            </p>
+          </section>
+
+          <section
+            id="refunds-and-cancellations"
+            aria-labelledby="heading-refunds"
+            class="scroll-mt-24 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-6 flex flex-col gap-3"
+          >
+            <h2
+              id="heading-refunds"
+              class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"
+            >
+              Refunds and cancellations
+            </h2>
+            <p
+              class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            >
+              Tickets cannot be self-cancelled in v1. If the organiser cancels
+              an event, refunds are processed manually through Razorpay to the
+              original payment method.
+            </p>
+          </section>
+
+          <section
+            id="contact"
+            aria-labelledby="heading-contact"
+            class="scroll-mt-24 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-6 flex flex-col gap-3"
+          >
+            <h2
+              id="heading-contact"
+              class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"
+            >
+              Contact
+            </h2>
+            <p
+              class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            >
+              For account deletion requests, refund queries, or ticket support,
+              reach out to the NITK Elysium &#39;26 fest team at
+              <a
+                href="mailto:elysium-support@nitk.edu.in"
+                class="font-mono text-[14px] text-light-primary dark:text-dark-primary hover:underline"
+                >elysium-support@nitk.edu.in</a
+              >
+              or visit the Student Activities Centre (SAC) helpdesk.
+            </p>
+          </section>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer
+        class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low"
+      >
+        <div
+          class="max-w-[1280px] mx-auto px-6 py-4 flex items-center justify-between gap-6 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        >
+          <span>Passentry · NITK Elysium &#39;26</span>
+          <div class="flex items-center gap-6">
+            <a
+              href="#privacy-note"
+              class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+              >Privacy</a
+            >
+            <a
+              href="#terms-of-use"
+              class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+              >Terms</a
+            >
+            <a
+              href="mailto:elysium-support@nitk.edu.in"
+              class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+              >Contact</a
+            >
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      const tocLinks = document.querySelectorAll("[data-toc-link]");
+      const activeClasses = [
+        "bg-light-primary-container",
+        "dark:bg-dark-primary-container",
+        "text-light-on-primary-container",
+        "dark:text-dark-on-primary-container",
+        "font-semibold",
+      ];
+      const inactiveClasses = [
+        "text-light-on-surface-variant",
+        "dark:text-dark-on-surface-variant",
+        "hover:bg-light-surface-container-low",
+        "dark:hover:bg-dark-surface-container",
+        "font-medium",
+      ];
+
+      tocLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          tocLinks.forEach((item) => {
+            item.classList.remove(...activeClasses);
+            item.classList.add(...inactiveClasses);
+          });
+          link.classList.remove(...inactiveClasses);
+          link.classList.add(...activeClasses);
+        });
+      });
+    </script>
+  </body>
+</html>

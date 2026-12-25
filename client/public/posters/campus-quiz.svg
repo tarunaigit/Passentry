@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="2.4" fill="#fff1d8"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="#122e91"/>
+  <path d="M450 0h510v540H380L550 320z" fill="url(#halftone)" opacity=".22"/>
+  <g font-family="Arial, sans-serif" fill="#fff1d8">
+    <text x="54" y="104" font-size="23" letter-spacing="4" font-weight="bold">ELYSIUM ’26</text>
+    <path d="M54 132h364" stroke="#ff8a28" stroke-width="9"/>
+    <g font-weight="900" letter-spacing="-4">
+      <text x="48" y="258" font-size="96" textLength="382" lengthAdjust="spacingAndGlyphs">CAMPUS</text>
+      <text x="48" y="375" font-size="126">QUIZ</text>
+    </g>
+    <text x="54" y="452" font-size="22" font-weight="bold" letter-spacing="2">TRIVIA  /  POP CULTURE</text>
+  </g>
+  <g transform="rotate(12 714 270)"><path d="M710 25l35 74 67-52 1 84 84-18-29 81 79 19-65 58 63 54-82 22 27 79-85-19-5 86-65-54-39 74-36-76-68 49 1-84-84 17 32-81-80-24 68-53-62-59 83-16-25-83 84 23 8-86 62 54z" fill="#ff8a28"/>
+<path d="M623 216c0-103 174-106 174-10 0 57-89 53-89 103" fill="none" stroke="#132050" stroke-width="47" stroke-linecap="round"/><circle cx="707" cy="376" r="27" fill="#132050"/></g>
+</svg>

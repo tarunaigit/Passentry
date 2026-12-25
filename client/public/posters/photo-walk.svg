@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="2.4" fill="#fff5cd"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="#0a493d"/>
+  <path d="M450 0h510v540H380L550 320z" fill="url(#halftone)" opacity=".22"/>
+  <g font-family="Arial, sans-serif" fill="#fff5cd">
+    <text x="54" y="104" font-size="23" letter-spacing="4" font-weight="bold">ELYSIUM ’26</text>
+    <path d="M54 132h364" stroke="#ffc949" stroke-width="9"/>
+    <g font-weight="900" letter-spacing="-4">
+      <text x="48" y="258" font-size="113" textLength="382" lengthAdjust="spacingAndGlyphs">PHOTO</text>
+      <text x="48" y="375" font-size="126">WALK</text>
+    </g>
+    <text x="54" y="452" font-size="22" font-weight="bold" letter-spacing="2">LIGHT  /  COMPOSITION</text>
+  </g>
+  <circle cx="705" cy="255" r="206" fill="#ffc949"/>
+<g transform="rotate(-12 692 261)"><path d="M506 169h85l25-50h128l26 50h87q25 0 25 25v179q0 25-25 25H506q-25 0-25-25V194q0-25 25-25" fill="#fff5cd" stroke="#112a32" stroke-width="13"/>
+<path d="M487 221h387v132H487z" fill="#112a32"/>
+<circle cx="685" cy="285" r="107" fill="#fff5cd" stroke="#112a32" stroke-width="14"/>
+<circle cx="685" cy="285" r="79" fill="#0a493d" stroke="#112a32" stroke-width="9"/>
+<circle cx="712" cy="259" r="22" fill="#ffc949"/><path d="M802 195h43" stroke="#112a32" stroke-width="16" stroke-linecap="round"/></g>
+</svg>

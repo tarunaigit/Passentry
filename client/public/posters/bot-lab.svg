@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <title>Bot Lab: Build a Line Follower</title>
+  <defs>
+    <pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="2.4" fill="#131d37"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="#68d5e2"/>
+  <path d="M450 0h510v540H380L550 320z" fill="url(#halftone)" opacity=".22"/>
+  <g font-family="Arial, sans-serif" fill="#131d37">
+    <text x="54" y="104" font-size="23" letter-spacing="4" font-weight="bold">ELYSIUM ’26</text>
+    <path d="M54 132h364" stroke="#e94229" stroke-width="9"/>
+    <g font-weight="900" letter-spacing="-4">
+      <text x="48" y="258" font-size="135">BOT</text>
+      <text x="48" y="375" font-size="135">LAB</text>
+    </g>
+    <text x="54" y="452" font-size="22" font-weight="bold" letter-spacing="2">ROBOTICS  /  BUILD</text>
+  </g>
+  <path d="M468 86h85v69h70m292 250h-71v-41m-85-274v-73m-150 396v51h-94" fill="none" stroke="#131d37" stroke-width="8"/>
+  <g fill="#e94229" stroke="#131d37" stroke-width="8"><circle cx="468" cy="86" r="15"/><circle cx="915" cy="405" r="15"/><circle cx="515" cy="464" r="15"/></g>
+  <g transform="rotate(-9 704 285)" stroke="#131d37" stroke-width="12" stroke-linejoin="round">
+    <path d="M704 145V54"/><circle cx="704" cy="53" r="25" fill="#e94229"/>
+    <rect x="498" y="208" width="411" height="107" rx="25" fill="#e94229"/>
+    <rect x="538" y="133" width="334" height="250" rx="60" fill="#fff2d4"/>
+    <rect x="567" y="171" width="276" height="135" rx="54" fill="#131d37"/>
+    <path d="M678 343h54" stroke-linecap="round"/>
+    <g fill="#68d5e2" stroke="none"><rect x="621" y="205" width="39" height="65" rx="19"/><rect x="750" y="205" width="39" height="65" rx="19"/></g>
+    <path d="M634 383v41h135v-41zM588 565V454q0-33 33-33h168q32 0 32 33v111" fill="#fff2d4"/>
+    <path d="M631 501h91m-91-30h54"/><circle cx="763" cy="487" r="18" fill="#e94229"/>
+  </g>
+</svg>

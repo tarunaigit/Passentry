@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Passentry — Event Detail &amp; Razorpay Checkout (Light)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "brand-cobalt": "#0037B0",
+              "action-blue": "#1D4ED8",
+              "coral-deep": "#A73A00",
+              "coral-live": "#FD651E",
+              "light-primary": "#1D4ED8",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#DCE1FF",
+              "light-on-primary-container": "#001551",
+              "light-secondary": "#A73A00",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#FFDBCE",
+              "light-on-secondary-container": "#370E00",
+              "light-background": "#FAF8FF",
+              "light-on-background": "#1A1B23",
+              "light-surface": "#FAF8FF",
+              "light-surface-container-lowest": "#FFFFFF",
+              "light-surface-container-low": "#F4F2FE",
+              "light-surface-container": "#EEEDF8",
+              "light-surface-container-high": "#E8E7F2",
+              "light-on-surface": "#1A1B23",
+              "light-on-surface-variant": "#444655",
+              "light-outline": "#747686",
+              "light-outline-variant": "#C4C5D7",
+              "light-success": "#15803D",
+              "light-on-success": "#FFFFFF",
+              "light-success-container": "#DCFCE7",
+              "light-on-success-container": "#052E16",
+              "light-warning": "#B45309",
+              "light-on-warning": "#FFFFFF",
+              "light-warning-container": "#FEF3C7",
+              "light-on-warning-container": "#451A03",
+              "light-error": "#BA1A1A",
+              "light-on-error": "#FFFFFF",
+              "light-error-container": "#FFDAD5",
+              "light-on-error-container": "#930009",
+              "dark-primary": "#B7C4FF",
+              "dark-on-primary": "#002681",
+              "dark-primary-container": "#0037B0",
+              "dark-on-primary-container": "#DCE1FF",
+              "dark-secondary": "#FFB599",
+              "dark-on-secondary": "#5A1C00",
+              "dark-secondary-container": "#A73A00",
+              "dark-on-secondary-container": "#FFDBCE",
+              "dark-background": "#12131B",
+              "dark-on-background": "#E3E1ED",
+              "dark-surface": "#12131B",
+              "dark-surface-container-lowest": "#0D0E15",
+              "dark-surface-container-low": "#1A1B23",
+              "dark-surface-container": "#1E1F27",
+              "dark-surface-container-high": "#292932",
+              "dark-on-surface": "#E3E1ED",
+              "dark-on-surface-variant": "#C4C5D7",
+              "dark-outline": "#8E90A0",
+              "dark-outline-variant": "#444655",
+              "dark-success": "#79DB8D",
+              "dark-on-success": "#003916",
+              "dark-success-container": "#005323",
+              "dark-on-success-container": "#95F8A7",
+              "dark-warning": "#FFB68E",
+              "dark-on-warning": "#532200",
+              "dark-warning-container": "#763300",
+              "dark-on-warning-container": "#FFDBCA",
+              "dark-error": "#FFB4AB",
+              "dark-on-error": "#690004",
+              "dark-error-container": "#930009",
+              "dark-on-error-container": "#FFDAD5",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "48px",
+              "page-margin": "24px",
+              "page-margin-mobile": "16px",
+            },
+            fontFamily: {
+              display: ['"Space Mono"', "monospace"],
+              headline: ['"Space Mono"', "monospace"],
+              body: ['"Space Mono"', "monospace"],
+              label: ['"Space Mono"', "monospace"],
+              mono: ['"Space Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "46px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.15px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-lg": [
+                "18px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "700" },
+              ],
+              "mono-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "700" },
+              ],
+              "mono-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "200ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="../../client/public/fonts/fonts.css" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased"
+  >
+    <div
+      class="min-h-[884px] flex flex-col"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Contextual Header -->
+      <header
+        class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant"
+      >
+        <div
+          class="max-w-[1280px] mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-4"
+        >
+          <a
+            href="#events"
+            class="inline-flex items-center gap-2 text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded px-2 py-1"
+          >
+            <span
+              class="material-symbols-outlined text-body-lg"
+              aria-hidden="true"
+              >arrow_back</span
+            >
+            <span data-design-text-token="label-lg">Back to events</span>
+          </a>
+          <span
+            class="px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            data-design-text-token="label-sm"
+            >NITK · Elysium &#39;26</span
+          >
+        </div>
+      </header>
+
+      <main
+        class="flex-1 max-w-[1280px] w-full mx-auto px-4 lg:px-6 py-6 pb-28 lg:pb-12 flex flex-col gap-6"
+      >
+        <!-- State & Event Type Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="toggleFree(false)"
+              id="btn-paid-mode"
+              class="px-3 py-1 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              Paid (₹299)
+            </button>
+            <button
+              type="button"
+              onclick="toggleFree(true)"
+              id="btn-free-mode"
+              class="px-3 py-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              Free event (₹0)
+            </button>
+          </div>
+          <div
+            class="flex flex-wrap items-center gap-1.5"
+            role="group"
+            aria-label="Checkout state preview"
+          >
+            <button
+              type="button"
+              onclick="setState(&#39;live&#39;)"
+              data-state-btn="live"
+              class="px-3 py-1 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              Checkout summary
+            </button>
+            <button
+              type="button"
+              onclick="setState(&#39;success&#39;)"
+              data-state-btn="success"
+              class="px-3 py-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              Payment success
+            </button>
+            <button
+              type="button"
+              onclick="setState(&#39;error&#39;)"
+              data-state-btn="error"
+              class="px-3 py-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              Payment failed
+            </button>
+            <button
+              type="button"
+              onclick="setState(&#39;loading&#39;)"
+              data-state-btn="loading"
+              class="px-3 py-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              Loading
+            </button>
+            <button
+              type="button"
+              onclick="setState(&#39;empty&#39;)"
+              data-state-btn="empty"
+              class="px-3 py-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              Sold out
+            </button>
+          </div>
+        </div>
+
+        <!-- STATE: PAYMENT SUCCESS -->
+        <section
+          id="state-success"
+          class="hidden rounded-md border border-light-success dark:border-dark-success bg-light-success-container dark:bg-dark-success-container p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          role="status"
+        >
+          <div class="flex items-start gap-3">
+            <span
+              class="material-symbols-outlined text-light-on-success-container dark:text-dark-on-success-container"
+              aria-hidden="true"
+              >verified</span
+            >
+            <div>
+              <h2
+                class="font-headline text-headline-sm text-light-on-success-container dark:text-dark-on-success-container"
+                data-design-text-token="headline-sm"
+              >
+                Payment verified, ticket issued
+              </h2>
+              <p
+                class="text-body-md text-light-on-success-container dark:text-dark-on-success-container"
+                data-design-text-token="body-md"
+              >
+                Order <span class="font-mono">order_Q8xP92mK</span> verified.
+                Signed QR ticket <span class="font-mono">PE-8942-NITK</span> is
+                ready.
+              </p>
+            </div>
+          </div>
+          <a
+            href="#tickets"
+            class="shrink-0 px-4 py-2 rounded bg-light-success text-light-on-success dark:bg-dark-success dark:text-dark-on-success text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-success"
+            >View ticket</a
+          >
+        </section>
+
+        <!-- STATE: PAYMENT FAILED -->
+        <section
+          id="state-error"
+          class="hidden rounded-md border border-light-error dark:border-dark-error bg-light-error-container dark:bg-dark-error-container p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          role="alert"
+        >
+          <div class="flex items-start gap-3">
+            <span
+              class="material-symbols-outlined text-light-on-error-container dark:text-dark-on-error-container"
+              aria-hidden="true"
+              >error</span
+            >
+            <div>
+              <h2
+                class="font-headline text-headline-sm text-light-on-error-container dark:text-dark-on-error-container"
+                data-design-text-token="headline-sm"
+              >
+                PAYMENT_VERIFICATION_FAILED
+              </h2>
+              <p
+                class="text-body-md text-light-on-error-container dark:text-dark-on-error-container"
+                data-design-text-token="body-md"
+              >
+                Signature mismatch for
+                <span class="font-mono">order_Q8xP92mK</span>. Seat hold
+                released—retry registration to reserve a new seat.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="setState(&#39;live&#39;)"
+            class="shrink-0 px-4 py-2 rounded bg-light-error text-light-on-error dark:bg-dark-error dark:text-dark-on-error text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error"
+          >
+            Retry
+          </button>
+        </section>
+
+        <!-- STATE: LIVE DETAIL + STICKY SIDEBAR -->
+        <div
+          id="state-live"
+          class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+        >
+          <!-- Left Column: Large Poster & Event Info -->
+          <div class="lg:col-span-7 flex flex-col gap-5">
+            <div
+              class="rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container"
+            >
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrAIkJ_3pDotyYQ3zzyZPrKMADqZeYCxNDcY9aQa11xZ8A9gVVAj8TBEEnLopzsNMis-z9OqsAxHJGrl4HzUmXfb29TxE0RhdQENyFV1cwmiz8Rw9Kv93nEQ2JY-Pa4hhRA_KayNOYUQSolF6rD4tokcs9U3BY2xtI66PSVoA7uAqFlI_KB064KGMwQ-LEbCLaCrnne5MraPVfB2veyg1HreT6JbdZNykRPr2JFN4c5TpkcAQZnRxlhSRw"
+                alt="Students collaborating around laptops at HackVerse 24h in LHC Block C, NITK"
+                class="w-full h-60 sm:h-80 object-cover"
+              />
+            </div>
+
+            <div class="flex flex-col gap-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span
+                  class="px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-md"
+                  data-design-text-token="label-md"
+                  >Tech</span
+                >
+                <span
+                  class="px-3 py-1 rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container text-label-md"
+                  data-design-text-token="label-md"
+                  >Published</span
+                >
+                <span
+                  class="px-3 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container text-label-md"
+                  data-design-text-token="label-md"
+                  >18 seats left</span
+                >
+              </div>
+
+              <h1
+                class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface"
+                data-design-text-token="display-lg-mobile"
+              >
+                HackVerse 24h
+              </h1>
+
+              <p
+                class="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty"
+                data-design-text-token="body-lg"
+              >
+                Build and ship a working prototype in 24 hours across AI,
+                FinTech, and Campus Utility tracks. Mentors from NITK alumni
+                chapters will review demos at 8:00 AM IST.
+              </p>
+
+              <!-- Start/End IST, Venue, Capacity -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div
+                  class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-3.5 flex items-start gap-3"
+                >
+                  <span
+                    class="material-symbols-outlined text-light-primary dark:text-dark-primary mt-0.5"
+                    aria-hidden="true"
+                    >schedule</span
+                  >
+                  <div>
+                    <p
+                      class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      data-design-text-token="label-sm"
+                    >
+                      Starts (IST)
+                    </p>
+                    <p
+                      class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums"
+                      data-design-text-token="mono-sm"
+                    >
+                      Sun, 15 Mar · 9:00 AM IST
+                    </p>
+                  </div>
+                </div>
+                <div
+                  class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-3.5 flex items-start gap-3"
+                >
+                  <span
+                    class="material-symbols-outlined text-light-primary dark:text-dark-primary mt-0.5"
+                    aria-hidden="true"
+                    >event_available</span
+                  >
+                  <div>
+                    <p
+                      class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      data-design-text-token="label-sm"
+                    >
+                      Ends (IST)
+                    </p>
+                    <p
+                      class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums"
+                      data-design-text-token="mono-sm"
+                    >
+                      Mon, 16 Mar · 9:00 AM IST
+                    </p>
+                  </div>
+                </div>
+                <div
+                  class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-3.5 flex items-start gap-3"
+                >
+                  <span
+                    class="material-symbols-outlined text-light-primary dark:text-dark-primary mt-0.5"
+                    aria-hidden="true"
+                    >location_on</span
+                  >
+                  <div>
+                    <p
+                      class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      data-design-text-token="label-sm"
+                    >
+                      Venue
+                    </p>
+                    <p
+                      class="text-body-md text-light-on-surface dark:text-dark-on-surface"
+                      data-design-text-token="body-md"
+                    >
+                      LHC Block C · NITK
+                    </p>
+                  </div>
+                </div>
+                <div
+                  class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-3.5 flex items-start gap-3"
+                >
+                  <span
+                    class="material-symbols-outlined text-light-primary dark:text-dark-primary mt-0.5"
+                    aria-hidden="true"
+                    >group</span
+                  >
+                  <div>
+                    <p
+                      class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      data-design-text-token="label-sm"
+                    >
+                      Capacity
+                    </p>
+                    <p
+                      class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums"
+                      data-design-text-token="mono-sm"
+                    >
+                      182 / 200 booked · 18 left
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Refund Policy Note -->
+              <div
+                class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-4 flex items-start gap-3"
+              >
+                <span
+                  class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  aria-hidden="true"
+                  >info</span
+                >
+                <div>
+                  <p
+                    class="text-label-md text-light-on-surface dark:text-dark-on-surface"
+                    data-design-text-token="label-md"
+                  >
+                    Refund &amp; cancellation policy
+                  </p>
+                  <p
+                    class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-design-text-token="body-sm"
+                  >
+                    Tickets cannot be self-cancelled in v1. If the organiser
+                    cancels the event, Razorpay refunds are processed manually.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Sticky Desktop Checkout Card -->
+          <aside
+            class="lg:col-span-5 lg:sticky lg:top-24 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-5 flex flex-col gap-4"
+          >
+            <div
+              class="flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant dark:border-dark-outline-variant"
+            >
+              <div>
+                <h2
+                  class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"
+                  data-design-text-token="headline-md"
+                >
+                  Checkout summary
+                </h2>
+                <p
+                  class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  data-design-text-token="body-sm"
+                >
+                  Price verified from database
+                </p>
+              </div>
+              <span
+                id="price-display"
+                class="font-mono text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums"
+                data-design-text-token="headline-md"
+                >₹299</span
+              >
+            </div>
+
+            <div
+              id="hold-banner"
+              class="rounded bg-light-warning-container dark:bg-dark-warning-container px-3.5 py-2.5 flex items-center justify-between gap-2"
+            >
+              <div
+                class="flex items-center gap-2 text-light-on-warning-container dark:text-dark-on-warning-container"
+              >
+                <span
+                  class="material-symbols-outlined text-body-lg"
+                  aria-hidden="true"
+                  >timer</span
+                >
+                <span class="text-label-md" data-design-text-token="label-md"
+                  >Seat hold countdown</span
+                >
+              </div>
+              <span
+                class="font-mono text-mono-md text-light-on-warning-container dark:text-dark-on-warning-container tabular-nums"
+                data-design-text-token="mono-md"
+                >09:42</span
+              >
+            </div>
+
+            <div class="flex flex-col gap-2 text-body-md">
+              <div class="flex justify-between">
+                <span
+                  class="text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >Attendee</span
+                >
+                <span
+                  class="font-medium text-light-on-surface dark:text-dark-on-surface"
+                  >Aarav Kulkarni</span
+                >
+              </div>
+              <div class="flex justify-between">
+                <span
+                  class="text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >Order ID</span
+                >
+                <span
+                  id="order-id-text"
+                  class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums"
+                  >order_Q8xP92mK</span
+                >
+              </div>
+              <div class="flex justify-between">
+                <span
+                  class="text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >Gateway</span
+                >
+                <span
+                  id="gateway-text"
+                  class="text-light-on-surface dark:text-dark-on-surface"
+                  >Razorpay (Test mode)</span
+                >
+              </div>
+            </div>
+
+            <!-- Single Primary Action (Desktop) -->
+            <button
+              id="desktop-cta"
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="button"
+              onclick="setState(&#39;success&#39;)"
+              class="hidden lg:inline-flex w-full items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-lg transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+            >
+              <span
+                class="material-symbols-outlined text-body-lg"
+                aria-hidden="true"
+                >lock</span
+              >
+              <span id="desktop-cta-label" data-design-text-token="label-lg"
+                >Pay ₹299 with Razorpay</span
+              >
+            </button>
+
+            <p
+              class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-center"
+              data-design-text-token="body-sm"
+            >
+              HMAC signature verified on server before ticket issue.
+            </p>
+          </aside>
+        </div>
+
+        <!-- STATE: LOADING SKELETON -->
+        <div
+          id="state-loading"
+          class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 animate-pulse"
+          aria-busy="true"
+        >
+          <div class="lg:col-span-7 flex flex-col gap-4">
+            <div
+              class="h-64 rounded-md bg-light-surface-container dark:bg-dark-surface-container"
+            ></div>
+            <div
+              class="h-8 w-2/3 rounded bg-light-surface-container dark:bg-dark-surface-container"
+            ></div>
+            <div
+              class="h-20 rounded bg-light-surface-container dark:bg-dark-surface-container"
+            ></div>
+          </div>
+          <div
+            class="lg:col-span-5 h-72 rounded-md bg-light-surface-container dark:bg-dark-surface-container"
+          ></div>
+        </div>
+
+        <!-- STATE: EMPTY / SOLD OUT -->
+        <section
+          id="state-empty"
+          class="hidden rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-8 text-center flex flex-col items-center gap-3"
+        >
+          <span
+            class="material-symbols-outlined text-headline-lg text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            aria-hidden="true"
+            >event_seat</span
+          >
+          <h2
+            class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"
+            data-design-text-token="headline-md"
+          >
+            All 200 seats are booked
+          </h2>
+          <p
+            class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md"
+            data-design-text-token="body-md"
+          >
+            Unpaid 10-minute seat holds are released automatically. Check back
+            shortly or browse other Elysium &#39;26 events.
+          </p>
+          <button
+            type="button"
+            onclick="setState(&#39;live&#39;)"
+            class="mt-2 px-4 py-2 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-lg"
+          >
+            Refresh availability
+          </button>
+        </section>
+      </main>
+
+      <!-- Mobile Sticky Bottom Checkout Bar -->
+      <div
+        class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-4 py-3 flex items-center justify-between gap-3"
+      >
+        <div>
+          <p
+            id="mobile-price-display"
+            class="font-mono text-headline-sm text-light-on-surface dark:text-dark-on-surface tabular-nums"
+          >
+            ₹299
+          </p>
+          <p
+            class="font-mono text-mono-sm text-light-on-warning-container dark:text-dark-warning tabular-nums"
+          >
+            Hold 09:42
+          </p>
+        </div>
+        <button
+          id="mobile-cta"
+          type="button"
+          onclick="setState(&#39;success&#39;)"
+          class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+        >
+          <span id="mobile-cta-label">Pay ₹299 with Razorpay</span>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      let isFreeMode = false;
+      function toggleFree(free) {
+        isFreeMode = free;
+        document.getElementById("price-display").textContent = free
+          ? "Free"
+          : "₹299";
+        document.getElementById("mobile-price-display").textContent = free
+          ? "Free"
+          : "₹299";
+        document.getElementById("desktop-cta-label").textContent = free
+          ? "Claim free pass"
+          : "Pay ₹299 with Razorpay";
+        document.getElementById("mobile-cta-label").textContent = free
+          ? "Claim free pass"
+          : "Pay ₹299 with Razorpay";
+        document.getElementById("gateway-text").textContent = free
+          ? "Direct issue (No payment)"
+          : "Razorpay (Test mode)";
+        document.getElementById("hold-banner").classList.toggle("hidden", free);
+        document.getElementById("btn-paid-mode").className = !free
+          ? "px-3 py-1 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          : "px-3 py-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary";
+        document.getElementById("btn-free-mode").className = free
+          ? "px-3 py-1 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          : "px-3 py-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary";
+      }
+      function setState(mode) {
+        document
+          .getElementById("state-live")
+          .classList.toggle(
+            "hidden",
+            mode !== "live" && mode !== "success" && mode !== "error",
+          );
+        document
+          .getElementById("state-loading")
+          .classList.toggle("hidden", mode !== "loading");
+        document
+          .getElementById("state-empty")
+          .classList.toggle("hidden", mode !== "empty");
+        document
+          .getElementById("state-error")
+          .classList.toggle("hidden", mode !== "error");
+        document
+          .getElementById("state-success")
+          .classList.toggle("hidden", mode !== "success");
+        document.querySelectorAll("[data-state-btn]").forEach((btn) => {
+          const active = btn.getAttribute("data-state-btn") === mode;
+          btn.className = active
+            ? "px-3 py-1 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            : "px-3 py-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary";
+        });
+      }
+    </script>
+  </body>
+</html>

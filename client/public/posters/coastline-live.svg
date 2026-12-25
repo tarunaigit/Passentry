@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <title>Coastline Live</title>
+  <defs>
+    <pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="2.4" fill="#211b34"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="#ffbf28"/>
+  <path d="M450 0h510v540H380L550 320z" fill="url(#halftone)" opacity=".22"/>
+  <g font-family="Arial, sans-serif" fill="#211b34">
+    <text x="54" y="104" font-size="23" letter-spacing="4" font-weight="bold">ELYSIUM ’26</text>
+    <path d="M54 132h364" stroke="#ef4022" stroke-width="9"/>
+    <g font-weight="900" letter-spacing="-4">
+      <text x="48" y="258" font-size="68" textLength="382" lengthAdjust="spacingAndGlyphs">COASTLINE</text>
+      <text x="48" y="375" font-size="135">LIVE</text>
+    </g>
+    <text x="54" y="452" font-size="22" font-weight="bold" letter-spacing="2">BANDS  /  PROSHOW</text>
+  </g>
+  <path fill="#ef4022" d="M488 298l-16-64 97-7-68-80 97 5-19-100 79 53 28-95 49 83 88-78-7 96 115-34-50 90 91 12-69 75 72 50-55 9z"/>
+  <circle cx="724" cy="260" r="187" fill="#211b34"/>
+  <g fill="none" stroke="#fff2ce" stroke-width="4">
+    <path d="M566 240a159 159 0 0 1 112-134M589 240a136 136 0 0 1 96-112M611 240a113 113 0 0 1 83-92M882 276a155 155 0 0 1-108 132M859 276a134 134 0 0 1-94 110M836 276a112 112 0 0 1-77 89"/>
+  </g>
+  <circle cx="724" cy="260" r="78" fill="#ef4022"/>
+  <circle cx="724" cy="260" r="19" fill="#fff2ce" stroke="#211b34" stroke-width="8"/>
+  <path d="M450 349q62 76 170 2 115-85 202 10-81-22-104 38 113 21 242-65v206H447z" fill="#fff2ce"/>
+  <path d="M422 379q113 80 224 0 68-50 137-24-78-1-97 77 182-3 274-66v174H426q84-65-4-161z" fill="#16359f"/>
+  <path d="M481 436q47 32 109 6m85 32q93 18 279-47M503 488q62 30 128 2" stroke="#fff2ce" fill="none" stroke-width="8"/>
+</svg>

@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Passentry — Admin Attendees (Dark)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "brand-cobalt": "#0037B0",
+              "action-blue": "#1D4ED8",
+              "coral-deep": "#A73A00",
+              "coral-live": "#FD651E",
+              "light-primary": "#1D4ED8",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#DCE1FF",
+              "light-on-primary-container": "#001551",
+              "light-secondary": "#A73A00",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#FFDBCE",
+              "light-on-secondary-container": "#370E00",
+              "light-background": "#FAF8FF",
+              "light-on-background": "#1A1B23",
+              "light-surface": "#FAF8FF",
+              "light-surface-container-lowest": "#FFFFFF",
+              "light-surface-container-low": "#F4F2FE",
+              "light-surface-container": "#EEEDF8",
+              "light-surface-container-high": "#E8E7F2",
+              "light-on-surface": "#1A1B23",
+              "light-on-surface-variant": "#444655",
+              "light-outline": "#747686",
+              "light-outline-variant": "#C4C5D7",
+              "light-success": "#15803D",
+              "light-on-success": "#FFFFFF",
+              "light-success-container": "#DCFCE7",
+              "light-on-success-container": "#052E16",
+              "light-warning": "#B45309",
+              "light-on-warning": "#FFFFFF",
+              "light-warning-container": "#FEF3C7",
+              "light-on-warning-container": "#451A03",
+              "light-error": "#BA1A1A",
+              "light-on-error": "#FFFFFF",
+              "light-error-container": "#FFDAD5",
+              "light-on-error-container": "#930009",
+              "dark-primary": "#B7C4FF",
+              "dark-on-primary": "#002681",
+              "dark-primary-container": "#0037B0",
+              "dark-on-primary-container": "#DCE1FF",
+              "dark-secondary": "#FFB599",
+              "dark-on-secondary": "#5A1C00",
+              "dark-secondary-container": "#A73A00",
+              "dark-on-secondary-container": "#FFDBCE",
+              "dark-background": "#12131B",
+              "dark-on-background": "#E3E1ED",
+              "dark-surface": "#12131B",
+              "dark-surface-container-lowest": "#0D0E15",
+              "dark-surface-container-low": "#1A1B23",
+              "dark-surface-container": "#1E1F27",
+              "dark-surface-container-high": "#292932",
+              "dark-on-surface": "#E3E1ED",
+              "dark-on-surface-variant": "#C4C5D7",
+              "dark-outline": "#8E90A0",
+              "dark-outline-variant": "#444655",
+              "dark-success": "#79DB8D",
+              "dark-on-success": "#003916",
+              "dark-success-container": "#005323",
+              "dark-on-success-container": "#95F8A7",
+              "dark-warning": "#FFB68E",
+              "dark-on-warning": "#532200",
+              "dark-warning-container": "#763300",
+              "dark-on-warning-container": "#FFDBCA",
+              "dark-error": "#FFB4AB",
+              "dark-on-error": "#690004",
+              "dark-error-container": "#930009",
+              "dark-on-error-container": "#FFDAD5",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "48px",
+              "page-margin": "24px",
+              "page-margin-mobile": "16px",
+            },
+            fontFamily: {
+              display: ['"Space Mono"', "monospace"],
+              headline: ['"Space Mono"', "monospace"],
+              body: ['"Space Mono"', "monospace"],
+              label: ['"Space Mono"', "monospace"],
+              mono: ['"Space Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "46px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.15px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-lg": [
+                "18px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "700" },
+              ],
+              "mono-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "700" },
+              ],
+              "mono-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "200ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="../../client/public/fonts/fonts.css" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased"
+  >
+    <div
+      class="min-h-[884px] flex flex-col"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Solid Sticky Top Header (Shell Parity with Admin Dashboard) -->
+      <header
+        class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant"
+      >
+        <div
+          class="max-w-[1280px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3"
+        >
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div
+              class="w-8 h-8 shrink-0 rounded bg-brand-cobalt text-light-on-primary flex items-center justify-center font-headline font-bold text-headline-sm"
+            >
+              P
+            </div>
+            <span
+              class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface"
+              data-design-text-token="headline-sm"
+              >Passentry</span
+            >
+            <span
+              class="px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap"
+              data-design-text-token="label-sm"
+              >NITK · Elysium &#39;26</span
+            >
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span
+              class="hidden sm:inline text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+              >Riya M</span
+            >
+            <div
+              class="w-9 h-9 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-headline font-semibold text-label-lg"
+              aria-label="Admin profile Riya M"
+            >
+              RM
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main
+        class="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-6 pb-24 flex flex-col gap-5"
+      >
+        <!-- Page Header & Export CSV -->
+        <section
+          aria-label="Event attendees header"
+          class="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+        >
+          <div class="flex flex-col gap-1 min-w-0">
+            <div
+              class="flex items-center gap-2 text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            >
+              <span>Proshow Coke Studio Live</span>
+              <span aria-hidden="true">·</span>
+              <span class="font-mono tabular-nums">486 / 500 booked</span>
+            </div>
+            <h1
+              class="font-headline text-display-lg-mobile sm:text-display-lg text-light-on-surface dark:text-dark-on-surface"
+              data-design-text-token="display-lg-mobile"
+            >
+              Attendees
+            </h1>
+          </div>
+          <button
+            id="export-csv-btn"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            type="button"
+            class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
+          >
+            <span
+              class="material-symbols-outlined text-body-lg"
+              aria-hidden="true"
+              >download</span
+            >
+            <span data-design-text-token="label-lg">Export CSV</span>
+          </button>
+        </section>
+
+        <!-- Search & Status Filter -->
+        <section
+          aria-label="Search and filter attendees"
+          class="flex flex-col sm:flex-row gap-3"
+        >
+          <label class="relative flex-1">
+            <span class="sr-only">Search attendees</span>
+            <span
+              class="material-symbols-outlined text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden="true"
+              >search</span
+            >
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search name, email, ticket code, or payment ID"
+              class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low pl-10 pr-3.5 py-2.5 text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary"
+            />
+          </label>
+
+          <div
+            class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0"
+            role="group"
+            aria-label="Filter by status"
+          >
+            <button
+              type="button"
+              data-status="all"
+              class="status-filter-btn shrink-0 px-3.5 py-2 rounded-full text-label-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              data-status="paid"
+              class="status-filter-btn shrink-0 px-3.5 py-2 rounded-full text-label-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface"
+            >
+              Paid
+            </button>
+            <button
+              type="button"
+              data-status="checked_in"
+              class="status-filter-btn shrink-0 px-3.5 py-2 rounded-full text-label-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface"
+            >
+              Checked in
+            </button>
+            <button
+              type="button"
+              data-status="no_show"
+              class="status-filter-btn shrink-0 px-3.5 py-2 rounded-full text-label-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface"
+            >
+              No-show
+            </button>
+          </div>
+        </section>
+
+        <!-- Table Container -->
+        <section
+          aria-label="Attendees table"
+          class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low overflow-hidden"
+        >
+          <!-- Populated Table -->
+          <div id="table-wrap" class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[780px]">
+              <thead>
+                <tr
+                  class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container"
+                >
+                  <th
+                    scope="col"
+                    class="px-4 py-3 text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >
+                    Name
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-4 py-3 text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >
+                    Department
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-4 py-3 text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >
+                    Email
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-4 py-3 text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >
+                    Ticket code
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-4 py-3 text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >
+                    Payment ID
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-4 py-3 text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >
+                    Status
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-4 py-3 text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >
+                    Check-in time
+                  </th>
+                </tr>
+              </thead>
+              <tbody
+                id="attendees-tbody"
+                class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant text-body-md"
+              >
+                <tr>
+                  <td
+                    class="px-4 py-3 font-medium text-light-on-surface dark:text-dark-on-surface whitespace-nowrap"
+                  >
+                    Aanya Sharma
+                  </td>
+                  <td
+                    class="px-4 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap"
+                  >
+                    CSE
+                  </td>
+                  <td
+                    class="px-4 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap"
+                  >
+                    aanya.23cs@nitk.edu.in
+                  </td>
+                  <td
+                    class="px-4 py-3 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap tabular-nums"
+                  >
+                    PE-8492-XK
+                  </td>
+                  <td
+                    class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap tabular-nums"
+                  >
+                    pay_P9kL22aB
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span
+                      class="px-2.5 py-0.5 rounded-full text-label-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container"
+                      >Checked in</span
+                    >
+                  </td>
+                  <td
+                    class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap tabular-nums"
+                  >
+                    14 Mar · 5:52 PM IST
+                  </td>
+                </tr>
+                <tr>
+                  <td
+                    class="px-4 py-3 font-medium text-light-on-surface dark:text-dark-on-surface whitespace-nowrap"
+                  >
+                    Karthik Menon
+                  </td>
+                  <td
+                    class="px-4 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap"
+                  >
+                    ECE
+                  </td>
+                  <td
+                    class="px-4 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap"
+                  >
+                    karthik.24ec@nitk.edu.in
+                  </td>
+                  <td
+                    class="px-4 py-3 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap tabular-nums"
+                  >
+                    PE-8493-LM
+                  </td>
+                  <td
+                    class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap tabular-nums"
+                  >
+                    pay_P9kL49qW
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span
+                      class="px-2.5 py-0.5 rounded-full text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container"
+                      >Paid</span
+                    >
+                  </td>
+                  <td
+                    class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap tabular-nums"
+                  >
+                    —
+                  </td>
+                </tr>
+                <tr>
+                  <td
+                    class="px-4 py-3 font-medium text-light-on-surface dark:text-dark-on-surface whitespace-nowrap"
+                  >
+                    Sneha Kulkarni
+                  </td>
+                  <td
+                    class="px-4 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap"
+                  >
+                    IT
+                  </td>
+                  <td
+                    class="px-4 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap"
+                  >
+                    sneha.22it@nitk.edu.in
+                  </td>
+                  <td
+                    class="px-4 py-3 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap tabular-nums"
+                  >
+                    PE-8494-RT
+                  </td>
+                  <td
+                    class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap tabular-nums"
+                  >
+                    pay_P9kM03zX
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span
+                      class="px-2.5 py-0.5 rounded-full text-label-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container"
+                      >Checked in</span
+                    >
+                  </td>
+                  <td
+                    class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap tabular-nums"
+                  >
+                    14 Mar · 6:04 PM IST
+                  </td>
+                </tr>
+                <tr>
+                  <td
+                    class="px-4 py-3 font-medium text-light-on-surface dark:text-dark-on-surface whitespace-nowrap"
+                  >
+                    Arjun Nair
+                  </td>
+                  <td
+                    class="px-4 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap"
+                  >
+                    MECH
+                  </td>
+                  <td
+                    class="px-4 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap"
+                  >
+                    arjun.23me@nitk.edu.in
+                  </td>
+                  <td
+                    class="px-4 py-3 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap tabular-nums"
+                  >
+                    PE-8495-VP
+                  </td>
+                  <td
+                    class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap tabular-nums"
+                  >
+                    pay_P9kN18bC
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span
+                      class="px-2.5 py-0.5 rounded-full text-label-sm bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container"
+                      >No-show</span
+                    >
+                  </td>
+                  <td
+                    class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap tabular-nums"
+                  >
+                    —
+                  </td>
+                </tr>
+                <tr>
+                  <td
+                    class="px-4 py-3 font-medium text-light-on-surface dark:text-dark-on-surface whitespace-nowrap"
+                  >
+                    Diya Krishnan
+                  </td>
+                  <td
+                    class="px-4 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap"
+                  >
+                    EEE
+                  </td>
+                  <td
+                    class="px-4 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap"
+                  >
+                    diya.24ee@nitk.edu.in
+                  </td>
+                  <td
+                    class="px-4 py-3 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap tabular-nums"
+                  >
+                    PE-8496-JD
+                  </td>
+                  <td
+                    class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap tabular-nums"
+                  >
+                    pay_P9kP44mN
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span
+                      class="px-2.5 py-0.5 rounded-full text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container"
+                      >Paid</span
+                    >
+                  </td>
+                  <td
+                    class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap tabular-nums"
+                  >
+                    —
+                  </td>
+                </tr>
+                <tr>
+                  <td
+                    class="px-4 py-3 font-medium text-light-on-surface dark:text-dark-on-surface whitespace-nowrap"
+                  >
+                    Raghavendra Rao
+                  </td>
+                  <td
+                    class="px-4 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap"
+                  >
+                    CIVIL
+                  </td>
+                  <td
+                    class="px-4 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap"
+                  >
+                    raghav.22cv@nitk.edu.in
+                  </td>
+                  <td
+                    class="px-4 py-3 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap tabular-nums"
+                  >
+                    PE-8497-QT
+                  </td>
+                  <td
+                    class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap tabular-nums"
+                  >
+                    pay_P9kQ71kS
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span
+                      class="px-2.5 py-0.5 rounded-full text-label-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container"
+                      >Checked in</span
+                    >
+                  </td>
+                  <td
+                    class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap tabular-nums"
+                  >
+                    14 Mar · 6:19 PM IST
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Loading Skeleton (shown briefly during filter/page updates) -->
+          <div
+            id="loading-skeleton"
+            class="hidden p-4 flex flex-col gap-3"
+            aria-busy="true"
+            aria-label="Loading attendees"
+          >
+            <div
+              class="h-10 rounded bg-light-surface-container dark:bg-dark-surface-container animate-pulse"
+            ></div>
+            <div
+              class="h-10 rounded bg-light-surface-container dark:bg-dark-surface-container animate-pulse"
+            ></div>
+            <div
+              class="h-10 rounded bg-light-surface-container dark:bg-dark-surface-container animate-pulse"
+            ></div>
+            <div
+              class="h-10 rounded bg-light-surface-container dark:bg-dark-surface-container animate-pulse"
+            ></div>
+            <div
+              class="h-10 rounded bg-light-surface-container dark:bg-dark-surface-container animate-pulse"
+            ></div>
+          </div>
+
+          <!-- Empty State -->
+          <div
+            id="empty-state"
+            class="hidden p-10 flex flex-col items-center justify-center text-center gap-3"
+          >
+            <div
+              class="w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center"
+            >
+              <span
+                class="material-symbols-outlined text-headline-md"
+                aria-hidden="true"
+                >person_search</span
+              >
+            </div>
+            <div class="flex flex-col gap-1">
+              <h2
+                class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface"
+              >
+                No matching attendees
+              </h2>
+              <p
+                class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+              >
+                Try clearing your search or switching the status filter.
+              </p>
+            </div>
+            <button
+              id="reset-filters-btn"
+              type="button"
+              class="px-4 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-label-md text-light-on-surface dark:text-dark-on-surface"
+            >
+              Reset filters
+            </button>
+          </div>
+
+          <!-- Pagination Bar -->
+          <div
+            id="pagination-bar"
+            class="px-4 py-3 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          >
+            <span
+              id="pagination-summary"
+              class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums"
+              >Showing 1–6 of 486</span
+            >
+            <div class="flex items-center gap-1.5">
+              <button
+                id="prev-page-btn"
+                type="button"
+                disabled
+                class="px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant disabled:bg-light-surface-container dark:disabled:bg-dark-surface-container disabled:cursor-not-allowed"
+              >
+                Previous
+              </button>
+              <button
+                type="button"
+                data-page="1"
+                class="page-btn px-3 py-1.5 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-mono text-mono-sm tabular-nums"
+              >
+                1
+              </button>
+              <button
+                type="button"
+                data-page="2"
+                class="page-btn px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm tabular-nums"
+              >
+                2
+              </button>
+              <button
+                type="button"
+                data-page="3"
+                class="page-btn px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm tabular-nums"
+              >
+                3
+              </button>
+              <button
+                id="next-page-btn"
+                type="button"
+                class="px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant text-label-md text-light-on-surface dark:text-dark-on-surface"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Single Bottom Tab Bar Navigation -->
+      <nav
+        aria-label="Primary navigation"
+        class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant"
+      >
+        <div class="max-w-[1280px] mx-auto grid grid-cols-5 h-16">
+          <a
+            href="../admin-dashboard-dark/AdminDashboardDark.html"
+            class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >
+            <span
+              class="material-symbols-outlined text-headline-sm"
+              aria-hidden="true"
+              >dashboard</span
+            >
+            <span class="text-label-sm">Dashboard</span>
+          </a>
+          <a
+            href="../events-discovery-dark/EventsDiscoveryDark.html"
+            class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >
+            <span
+              class="material-symbols-outlined text-headline-sm"
+              aria-hidden="true"
+              >event</span
+            >
+            <span class="text-label-sm">Events</span>
+          </a>
+          <a
+            href="#attendees"
+            aria-current="page"
+            class="flex flex-col items-center justify-center gap-0.5 text-light-primary dark:text-dark-primary"
+          >
+            <span
+              class="material-symbols-outlined text-headline-sm"
+              style="font-variation-settings: &#39;FILL&#39; 1;"
+              aria-hidden="true"
+              >group</span
+            >
+            <span class="text-label-sm">Attendees</span>
+          </a>
+          <a
+            href="#staff"
+            class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >
+            <span
+              class="material-symbols-outlined text-headline-sm"
+              aria-hidden="true"
+              >badge</span
+            >
+            <span class="text-label-sm">Staff</span>
+          </a>
+          <a
+            href="../gate-scanner-dark/GateScannerDark.html"
+            class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >
+            <span
+              class="material-symbols-outlined text-headline-sm"
+              aria-hidden="true"
+              >qr_code_scanner</span
+            >
+            <span class="text-label-sm">Scanner</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Export Toast -->
+    <div
+      id="export-toast"
+      class="hidden fixed bottom-20 right-4 left-4 sm:left-auto sm:w-80 z-40 rounded-md border border-light-success dark:border-dark-success bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container px-4 py-3 flex items-center gap-3"
+      role="status"
+      aria-live="polite"
+    >
+      <span
+        class="material-symbols-outlined text-headline-sm shrink-0"
+        aria-hidden="true"
+        >check_circle</span
+      >
+      <span class="text-label-md flex-1">Exported 486 attendees to CSV.</span>
+    </div>
+
+    <script>
+      (function () {
+        const attendees = [
+          {
+            name: "Aanya Sharma",
+            dept: "CSE",
+            email: "aanya.23cs@nitk.edu.in",
+            code: "PE-8492-XK",
+            pay: "pay_P9kL22aB",
+            status: "checked_in",
+            checkin: "14 Mar · 5:52 PM IST",
+          },
+          {
+            name: "Karthik Menon",
+            dept: "ECE",
+            email: "karthik.24ec@nitk.edu.in",
+            code: "PE-8493-LM",
+            pay: "pay_P9kL49qW",
+            status: "paid",
+            checkin: "—",
+          },
+          {
+            name: "Sneha Kulkarni",
+            dept: "IT",
+            email: "sneha.22it@nitk.edu.in",
+            code: "PE-8494-RT",
+            pay: "pay_P9kM03zX",
+            status: "checked_in",
+            checkin: "14 Mar · 6:04 PM IST",
+          },
+          {
+            name: "Arjun Nair",
+            dept: "MECH",
+            email: "arjun.23me@nitk.edu.in",
+            code: "PE-8495-VP",
+            pay: "pay_P9kN18bC",
+            status: "no_show",
+            checkin: "—",
+          },
+          {
+            name: "Diya Krishnan",
+            dept: "EEE",
+            email: "diya.24ee@nitk.edu.in",
+            code: "PE-8496-JD",
+            pay: "pay_P9kP44mN",
+            status: "paid",
+            checkin: "—",
+          },
+          {
+            name: "Raghavendra Rao",
+            dept: "CIVIL",
+            email: "raghav.22cv@nitk.edu.in",
+            code: "PE-8497-QT",
+            pay: "pay_P9kQ71kS",
+            status: "checked_in",
+            checkin: "14 Mar · 6:19 PM IST",
+          },
+        ];
+
+        let activeStatus = "all";
+        const searchInput = document.getElementById("search-input");
+        const filterBtns = document.querySelectorAll(".status-filter-btn");
+        const tbody = document.getElementById("attendees-tbody");
+        const tableWrap = document.getElementById("table-wrap");
+        const skeleton = document.getElementById("loading-skeleton");
+        const emptyState = document.getElementById("empty-state");
+        const paginationBar = document.getElementById("pagination-bar");
+        const resetBtn = document.getElementById("reset-filters-btn");
+        const exportBtn = document.getElementById("export-csv-btn");
+        const exportToast = document.getElementById("export-toast");
+
+        function badgeHTML(status) {
+          if (status === "checked_in")
+            return '<span class="px-2.5 py-0.5 rounded-full text-label-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container">Checked in</span>';
+          if (status === "paid")
+            return '<span class="px-2.5 py-0.5 rounded-full text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">Paid</span>';
+          return '<span class="px-2.5 py-0.5 rounded-full text-label-sm bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container">No-show</span>';
+        }
+
+        function renderRows() {
+          const q = searchInput.value.trim().toLowerCase();
+          const filtered = attendees.filter((a) => {
+            const matchStatus =
+              activeStatus === "all" || a.status === activeStatus;
+            const matchQuery =
+              !q ||
+              a.name.toLowerCase().includes(q) ||
+              a.email.toLowerCase().includes(q) ||
+              a.code.toLowerCase().includes(q) ||
+              a.pay.toLowerCase().includes(q);
+            return matchStatus && matchQuery;
+          });
+
+          tableWrap.classList.add("hidden");
+          emptyState.classList.add("hidden");
+          skeleton.classList.remove("hidden");
+
+          setTimeout(() => {
+            skeleton.classList.add("hidden");
+            if (filtered.length === 0) {
+              emptyState.classList.remove("hidden");
+              paginationBar.classList.add("hidden");
+            } else {
+              tbody.innerHTML = filtered
+                .map(
+                  (a) => `
+              <tr>
+                <td class="px-4 py-3 font-medium text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">${a.name}</td>
+                <td class="px-4 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">${a.dept}</td>
+                <td class="px-4 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">${a.email}</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap tabular-nums">${a.code}</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap tabular-nums">${a.pay}</td>
+                <td class="px-4 py-3 whitespace-nowrap">${badgeHTML(a.status)}</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap tabular-nums">${a.checkin}</td>
+              </tr>`,
+                )
+                .join("");
+              tableWrap.classList.remove("hidden");
+              paginationBar.classList.remove("hidden");
+            }
+          }, 180);
+        }
+
+        filterBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeStatus = btn.dataset.status;
+            filterBtns.forEach((b) => {
+              const active = b.dataset.status === activeStatus;
+              b.className = active
+                ? "status-filter-btn shrink-0 px-3.5 py-2 rounded-full text-label-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary"
+                : "status-filter-btn shrink-0 px-3.5 py-2 rounded-full text-label-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface";
+            });
+            renderRows();
+          });
+        });
+
+        searchInput.addEventListener("input", renderRows);
+        resetBtn.addEventListener("click", () => {
+          searchInput.value = "";
+          filterBtns[0].click();
+        });
+
+        exportBtn.addEventListener("click", () => {
+          exportToast.classList.remove("hidden");
+          setTimeout(() => exportToast.classList.add("hidden"), 3000);
+        });
+      })();
+    </script>
+  </body>
+</html>

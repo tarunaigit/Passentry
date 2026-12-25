@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Passentry — Create / Edit Event Desktop (Light)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "brand-cobalt": "#0037B0",
+              "action-blue": "#1D4ED8",
+              "coral-deep": "#A73A00",
+              "coral-live": "#FD651E",
+              "light-primary": "#1D4ED8",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#DCE1FF",
+              "light-on-primary-container": "#001551",
+              "light-secondary": "#A73A00",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#FFDBCE",
+              "light-on-secondary-container": "#370E00",
+              "light-background": "#FAF8FF",
+              "light-on-background": "#1A1B23",
+              "light-surface": "#FAF8FF",
+              "light-surface-container-lowest": "#FFFFFF",
+              "light-surface-container-low": "#F4F2FE",
+              "light-surface-container": "#EEEDF8",
+              "light-surface-container-high": "#E8E7F2",
+              "light-on-surface": "#1A1B23",
+              "light-on-surface-variant": "#444655",
+              "light-outline": "#747686",
+              "light-outline-variant": "#C4C5D7",
+              "light-success": "#15803D",
+              "light-on-success": "#FFFFFF",
+              "light-success-container": "#DCFCE7",
+              "light-on-success-container": "#052E16",
+              "light-warning": "#B45309",
+              "light-on-warning": "#FFFFFF",
+              "light-warning-container": "#FEF3C7",
+              "light-on-warning-container": "#451A03",
+              "light-error": "#BA1A1A",
+              "light-on-error": "#FFFFFF",
+              "light-error-container": "#FFDAD5",
+              "light-on-error-container": "#930009",
+              "dark-primary": "#B7C4FF",
+              "dark-on-primary": "#002681",
+              "dark-primary-container": "#0037B0",
+              "dark-on-primary-container": "#DCE1FF",
+              "dark-secondary": "#FFB599",
+              "dark-on-secondary": "#5A1C00",
+              "dark-secondary-container": "#A73A00",
+              "dark-on-secondary-container": "#FFDBCE",
+              "dark-background": "#12131B",
+              "dark-on-background": "#E3E1ED",
+              "dark-surface": "#12131B",
+              "dark-surface-container-lowest": "#0D0E15",
+              "dark-surface-container-low": "#1A1B23",
+              "dark-surface-container": "#1E1F27",
+              "dark-surface-container-high": "#292932",
+              "dark-on-surface": "#E3E1ED",
+              "dark-on-surface-variant": "#C4C5D7",
+              "dark-outline": "#8E90A0",
+              "dark-outline-variant": "#444655",
+              "dark-success": "#79DB8D",
+              "dark-on-success": "#003916",
+              "dark-success-container": "#005323",
+              "dark-on-success-container": "#95F8A7",
+              "dark-warning": "#FFB68E",
+              "dark-on-warning": "#532200",
+              "dark-warning-container": "#763300",
+              "dark-on-warning-container": "#FFDBCA",
+              "dark-error": "#FFB4AB",
+              "dark-on-error": "#690004",
+              "dark-error-container": "#930009",
+              "dark-on-error-container": "#FFDAD5",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "48px",
+              "page-margin": "24px",
+              "page-margin-mobile": "16px",
+            },
+            fontFamily: {
+              display: ['"Space Mono"', "monospace"],
+              headline: ['"Space Mono"', "monospace"],
+              body: ['"Space Mono"', "monospace"],
+              label: ['"Space Mono"', "monospace"],
+              mono: ['"Space Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "46px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.15px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-lg": [
+                "18px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "700" },
+              ],
+              "mono-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "700" },
+              ],
+              "mono-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "200ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="../../client/public/fonts/fonts.css" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased"
+  >
+    <div
+      class="min-h-[1024px] flex flex-col"
+      data-stitch-vh="min-h-[1024px]===min-h-screen"
+    >
+      <!-- Solid Sticky Top Navbar -->
+      <header
+        class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant"
+      >
+        <div
+          class="max-w-[1280px] mx-auto px-6 h-16 flex items-center justify-between gap-6"
+        >
+          <div class="flex items-center gap-3 shrink-0">
+            <div
+              class="w-8 h-8 rounded bg-brand-cobalt text-light-on-primary flex items-center justify-center font-headline font-bold text-headline-sm"
+            >
+              P
+            </div>
+            <span
+              class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface"
+              >Passentry</span
+            >
+            <span
+              class="px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+              >NITK · Elysium &#39;26</span
+            >
+          </div>
+
+          <nav aria-label="Primary navigation" class="flex items-center gap-2">
+            <a
+              href="../events-discovery-desktop-light/EventsDiscoveryDesktopLight.html"
+              class="px-3.5 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-label-lg"
+              >Events</a
+            >
+            <a
+              href="../my-tickets-desktop-light/MyTicketsDesktopLight.html"
+              class="px-3.5 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-label-lg"
+              >My Tickets</a
+            >
+            <a
+              href="../admin-dashboard-desktop-light/AdminDashboardDesktopLight.html"
+              aria-current="page"
+              class="px-3.5 py-2 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container text-label-lg"
+              >Admin</a
+            >
+            <a
+              href="../gate-scanner-desktop-light/GateScannerDesktopLight.html"
+              class="px-3.5 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-label-lg"
+              >Scanner</a
+            >
+          </nav>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <div
+              class="w-9 h-9 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-headline font-semibold text-label-md"
+              aria-label="Admin profile Riya M"
+            >
+              RM
+            </div>
+            <button
+              type="button"
+              onclick="document.documentElement.classList.toggle(&#39;dark&#39;)"
+              aria-label="Toggle color theme"
+              class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface"
+            >
+              <span
+                class="material-symbols-outlined text-body-lg"
+                aria-hidden="true"
+                >dark_mode</span
+              >
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main
+        class="flex-1 max-w-[1280px] w-full mx-auto px-6 py-8 grid grid-cols-12 gap-6 items-start content-start"
+      >
+        <div class="col-span-12 flex items-center justify-between gap-4">
+          <div>
+            <h1
+              class="font-headline text-display-lg text-light-on-surface dark:text-dark-on-surface"
+            >
+              Edit event
+            </h1>
+            <p
+              class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            >
+              Update schedule, capacity, pricing, and poster artwork. All times
+              are in IST.
+            </p>
+          </div>
+          <span
+            class="px-3 py-1 rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container text-label-md"
+            >Published</span
+          >
+        </div>
+
+        <!-- Left 7 Columns: Core Fields -->
+        <div class="col-span-7 flex flex-col gap-6">
+          <section
+            class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-6 flex flex-col gap-4"
+          >
+            <h2
+              class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface"
+            >
+              Basic information
+            </h2>
+            <div class="flex flex-col gap-1.5">
+              <label for="d-title" class="text-label-md">Event title *</label>
+              <input
+                id="d-title"
+                type="text"
+                value="Proshow Coke Studio Live"
+                class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2.5 text-body-md"
+              />
+              <span
+                class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant ml-auto font-mono tabular-nums"
+                >23 / 100</span
+              >
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="d-desc" class="text-label-md">Description *</label>
+              <textarea
+                id="d-desc"
+                rows="4"
+                class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2.5 text-body-md"
+              >
+Elysium &#39;26 flagship night concert featuring Coke Studio Bharat artists live at the NITK Main Lawn. Gates open at 5:30 PM IST with mandatory college ID and signed QR pass verification at Gate 1.</textarea>
+              <span
+                class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant ml-auto font-mono tabular-nums"
+                >194 / 2,000</span
+              >
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="d-cat" class="text-label-md">Category *</label>
+                <select
+                  id="d-cat"
+                  class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2.5 text-body-md"
+                >
+                  <option selected>Cultural</option>
+                  <option>Tech</option>
+                  <option>Workshops</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="d-venue" class="text-label-md">Venue *</label>
+                <input
+                  id="d-venue"
+                  type="text"
+                  value="Main Lawn, NITK Surathkal"
+                  class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2.5 text-body-md"
+                />
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-6 flex flex-col gap-4"
+          >
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm">
+                Schedule &amp; capacity
+              </h2>
+              <span
+                class="px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container font-mono text-mono-sm"
+                >IST (UTC+5:30)</span
+              >
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="d-start" class="text-label-md"
+                  >Starts at (IST) *</label
+                >
+                <input
+                  id="d-start"
+                  type="datetime-local"
+                  value="2026-03-14T18:30"
+                  class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2.5 font-mono text-mono-sm"
+                />
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="d-end" class="text-label-md">Ends at (IST) *</label>
+                <input
+                  id="d-end"
+                  type="datetime-local"
+                  value="2026-03-14T22:00"
+                  class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2.5 font-mono text-mono-sm"
+                />
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="d-cap" class="text-label-md">Capacity *</label>
+                <input
+                  id="d-cap"
+                  type="number"
+                  value="500"
+                  class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2.5 font-mono text-mono-md"
+                />
+                <span
+                  class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >1–10,000 · 486 seats already booked</span
+                >
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="d-price" class="text-label-md"
+                  >Price in INR (₹) *</label
+                >
+                <input
+                  id="d-price"
+                  type="number"
+                  value="499"
+                  class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2.5 font-mono text-mono-md"
+                />
+                <span
+                  class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >Enter 0 for a free event pass.</span
+                >
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right 5 Columns: Poster Uploader & Actions -->
+        <div class="col-span-5 flex flex-col gap-6">
+          <section
+            class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-6 flex flex-col gap-4"
+          >
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm">Event poster</h2>
+              <span
+                class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                >JPG/PNG/WEBP, max 2 MB</span
+              >
+            </div>
+            <div
+              class="rounded overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant aspect-[16/10]"
+            >
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrCdaCrmOl6pZmTHqI2VkKBMJxdbZ7Uysa_6gUfHwXzolfcfsTN9CqICeQXzDifJL-zWNA_ArGyTm7Nf5w0ygByaV0PV2-NYalEsWNzZgFGuNy95pe0RLUJrDN9OzFkPhIadq1T2O1iC7T87VQzkp1Rhtc8O1Zx49IvOkf7gdRXiCyBd1HCgUOo1CF4w1KXOcPItkIyqTc01F0vFRZPbrDLkGi1nTw7puUQc_UDQ4Nvarf_Vm6dqhNcYZX29LeCktw"
+                alt="Proshow Coke Studio Live event poster preview"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div
+              class="rounded border-2 border-dashed border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-4 flex flex-col items-center text-center gap-1.5"
+            >
+              <span
+                class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary"
+                aria-hidden="true"
+                >cloud_upload</span
+              >
+              <span class="text-label-md"
+                >Drag and drop poster here, or browse</span
+              >
+              <span
+                class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                >JPG/PNG/WEBP, max 2 MB</span
+              >
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <div class="flex justify-between font-mono text-mono-sm">
+                <span>poster_proshow_concert.jpg</span>
+                <span class="text-light-success dark:text-dark-success"
+                  >100%</span
+                >
+              </div>
+              <div
+                class="h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden"
+              >
+                <div
+                  class="h-full rounded-full bg-light-success dark:bg-dark-success"
+                  style="width: 100%"
+                ></div>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-6 flex flex-col gap-4"
+          >
+            <div class="flex gap-3">
+              <button
+                type="button"
+                class="flex-1 px-4 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant text-label-lg"
+              >
+                Save draft
+              </button>
+              <button
+                type="submit"
+                class="flex-1 px-4 py-2.5 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-lg"
+              >
+                Publish
+              </button>
+            </div>
+            <div
+              class="pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-3"
+            >
+              <span
+                class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                >Cancelling queues paid orders for refund.</span
+              >
+              <button
+                type="button"
+                class="px-3.5 py-2 rounded border border-light-error dark:border-dark-error text-light-error dark:text-dark-error text-label-md"
+              >
+                Cancel event
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer
+        class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low"
+      >
+        <div
+          class="max-w-[1280px] mx-auto px-6 py-4 flex items-center justify-between gap-6 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        >
+          <span>Passentry · NITK Elysium &#39;26</span>
+          <div class="flex items-center gap-6">
+            <a
+              href="../legal-light/LegalLight.html"
+              class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+              >Privacy</a
+            >
+            <a
+              href="../legal-light/LegalLight.html"
+              class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+              >Terms</a
+            >
+            <a
+              href="mailto:passentry@nitk.edu.in"
+              class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+              >Contact</a
+            >
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

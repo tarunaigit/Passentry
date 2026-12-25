@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="2.4" fill="#161632"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="#fd6c2c"/>
+  <path d="M450 0h510v540H380L550 320z" fill="url(#halftone)" opacity=".22"/>
+  <g font-family="Arial, sans-serif" fill="#161632">
+    <text x="54" y="104" font-size="23" letter-spacing="4" font-weight="bold">ELYSIUM ’26</text>
+    <path d="M54 132h364" stroke="#fff2ce" stroke-width="9"/>
+    <g font-weight="900" letter-spacing="-4">
+      <text x="48" y="258" font-size="120">OPEN</text>
+      <text x="48" y="375" font-size="126">MIC</text>
+    </g>
+    <text x="54" y="452" font-size="22" font-weight="bold" letter-spacing="2">SPOKEN WORD  /  MUSIC</text>
+  </g>
+  <g transform="rotate(22 660 270)">
+<path d="M655 420q0 88 127 90t119 98" stroke="#161632" stroke-width="12" fill="none"/>
+<rect x="635" y="284" width="42" height="151" rx="12" fill="#161632"/>
+<path d="M520 215v34a136 136 0 0 0 272 0v-34" stroke="#161632" stroke-width="23" fill="none" stroke-linecap="round"/>
+<rect x="556" y="73" width="200" height="269" rx="97" fill="#fff2ce" stroke="#161632" stroke-width="13"/>
+<path d="M556 163h64m-64 44h64m-64 44h64m72-88h64m-64 44h64m-64 44h64" stroke="#161632" stroke-width="16" stroke-linecap="round"/>
+</g>
+</svg>

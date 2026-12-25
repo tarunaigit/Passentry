@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <title>CodeSprint 6H</title>
+  <defs>
+    <pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="2.4" fill="#121d36"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="#c0ed4f"/>
+  <path d="M450 0h510v540H380L550 320z" fill="url(#halftone)" opacity=".22"/>
+  <g font-family="Arial, sans-serif" fill="#121d36">
+    <text x="54" y="104" font-size="23" letter-spacing="4" font-weight="bold">ELYSIUM ’26</text>
+    <path d="M54 132h364" stroke="#1636b4" stroke-width="9"/>
+    <g font-weight="900" letter-spacing="-4">
+      <text x="48" y="258" font-size="135">CODE</text>
+      <text x="48" y="375" font-size="103" textLength="382" lengthAdjust="spacingAndGlyphs">SPRINT</text>
+    </g>
+    <text x="54" y="452" font-size="22" font-weight="bold" letter-spacing="2">6H  /  HACKATHON</text>
+  </g>
+  <g transform="rotate(8 702 266)" stroke="#121d36" stroke-width="12" stroke-linejoin="round">
+    <path d="M487 149l45-49h299l47 50v199l-35 42H500Z" fill="#1636b4"/>
+    <rect x="483" y="125" width="359" height="267" rx="24" fill="#fff2d4"/>
+    <rect x="509" y="150" width="305" height="190" rx="18" fill="#121d36"/>
+    <path d="M544 203l49 41-49 41m75-2h66" fill="none" stroke="#c0ed4f" stroke-width="17"/>
+    <path d="M511 365h82m179 0h36" stroke-width="9"/>
+    <path d="M500 393h346l-35 69H444Z" fill="#fff2d4"/>
+    <path d="M444 462v18h364l38-63v-24l-38 69Z" fill="#1636b4"/>
+    <path d="M523 415h275m-296 20h281" stroke-width="9" stroke-dasharray="22 7"/>
+    <path d="M721 238v149l37-34 31 61 34-18-31-59 53-6Z" fill="#c0ed4f"/>
+  </g>
+  <path d="M458 78l41 26-31-44zm81-43 6 48 14-41zm-88 105 32-3-32-11z" fill="#121d36"/>
+</svg>

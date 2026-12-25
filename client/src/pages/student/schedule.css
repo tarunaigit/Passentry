@@ -1,0 +1,569 @@
+.agenda-page .site-content main.festival-agenda {
+  width: min(92%, 1400px);
+  margin-inline: auto;
+  padding-bottom: 48px;
+  color: var(--ink);
+  --line: 1px solid var(--rule);
+  --agenda-green: #147849;
+  --agenda-blue: #315eb6;
+  --agenda-red: #b33737;
+  --agenda-amber: #935600;
+  --selected:
+    linear-gradient(
+        108deg,
+        color-mix(in srgb, var(--tint) 85%, var(--sheet)),
+        color-mix(in srgb, #ff794b 8%, var(--sheet))
+      )
+      padding-box,
+    var(--accent) border-box;
+}
+.dark .agenda-page .site-content main.festival-agenda {
+  --agenda-green: #72dfaa;
+  --agenda-blue: #9fbfff;
+  --agenda-red: #ffa6a6;
+  --agenda-amber: #ffcb79;
+}
+.agenda-intro,
+.agenda-tools,
+.agenda-filters,
+.agenda-line,
+.agenda-purchase,
+.agenda-info > div,
+.agenda-facts span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.agenda-intro,
+.agenda-line,
+.agenda-purchase {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.agenda-intro h1 {
+  font-size: clamp(33px, 2.8vw, 46px);
+  line-height: 1.13;
+  margin: 0 0 5px;
+  letter-spacing: -0.035em;
+}
+.agenda-intro h1 span {
+  background: linear-gradient(105deg, #904dc9, #f46b4f);
+  background-clip: text;
+  color: transparent;
+}
+.dark .agenda-intro h1 span {
+  background-image: linear-gradient(105deg, #b398ff, #ff996d);
+}
+.agenda-intro p,
+.agenda-info p,
+.agenda-copy p,
+.agenda-facts,
+.agenda-copy small,
+.agenda-item time,
+.agenda-copy del {
+  color: var(--muted);
+}
+.agenda-intro p {
+  font-size: 15px;
+}
+.festival-agenda :is(.secondary-action, .pe-primary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.agenda-dates {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+  gap: 12px;
+  margin: 23px 0 16px;
+}
+.agenda-dates button,
+.agenda-day,
+.agenda-preview,
+.agenda-empty,
+.agenda-card,
+.agenda-search {
+  border: var(--line);
+  border-radius: 10px;
+  background: var(--sheet);
+  box-shadow: var(--panel-shadow);
+  min-width: 0;
+}
+.agenda-dates button {
+  text-align: left;
+  padding: 10px 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  font-size: 14px;
+  min-height: 59px;
+}
+.agenda-dates small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 450;
+}
+.agenda-dates small span,
+.agenda-card b[data-free="true"] {
+  color: var(--agenda-green);
+}
+.agenda-dates small span:before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38ad79;
+  margin-right: 4px;
+}
+.agenda-dates [data-past="true"],
+.agenda-card[data-ended="true"] {
+  background: var(--soft);
+  color: var(--muted);
+}
+.agenda-dates button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.agenda-dates button[aria-pressed="true"],
+.agenda-card[data-selected="true"] {
+  background: var(--selected);
+  border: 2px solid transparent;
+  color: var(--ink);
+  box-shadow: 0 3px 10px #572bbb12;
+}
+.agenda-dates button[aria-pressed="true"] {
+  padding: 9px 11px;
+}
+.agenda-intro + .agenda-filters {
+  margin-top: 23px;
+}
+.agenda-filters {
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.agenda-filters .category-tabs {
+  margin: 0;
+}
+.agenda-filters .category-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.agenda-dates button:not(:disabled, [aria-pressed="true"]):hover,
+.agenda-search:focus-within,
+.agenda-card[data-selected="false"]:hover {
+  border-color: color-mix(in srgb, var(--action) 50%, var(--rule));
+}
+.agenda-search {
+  width: clamp(232px, 21vw, 330px);
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  border-radius: 7px;
+  color: var(--muted);
+}
+.festival-agenda .agenda-search input[type="search"] {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--ink);
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  outline: none;
+}
+.agenda-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.25fr) minmax(345px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.agenda-day {
+  padding: 16px 18px 20px;
+}
+.festival-agenda h2 {
+  font-size: 18px;
+  font-weight: 680;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.agenda-day ol {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.agenda-item {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  position: relative;
+}
+.agenda-item + .agenda-item {
+  margin-top: 10px;
+}
+.agenda-item time {
+  font-size: 12px;
+  font-weight: 500;
+  padding-top: 2px;
+}
+.agenda-item:not(:last-child):before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: -4px;
+  left: 24px;
+  border-left: 2px solid var(--rule);
+}
+.agenda-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  min-height: 68px;
+  position: relative;
+  font-size: 14px;
+  box-shadow: 0 1px 4px #21165008;
+  transition: border-color 0.15s;
+}
+.agenda-card[data-selected="true"] {
+  padding: 9px 11px;
+}
+.agenda-card img {
+  width: 56px;
+  height: 43px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex: none;
+}
+.agenda-info {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.agenda-info > div {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.agenda-info button {
+  text-align: left;
+  color: var(--ink);
+  font-weight: 670;
+  line-height: 1.25;
+}
+.agenda-info button:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9px;
+}
+.agenda-info p {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.agenda-info p span {
+  display: inline-block;
+  background: var(--soft);
+  padding: 0 6px;
+  border-radius: 4px;
+  margin-left: 4px;
+}
+.agenda-tag {
+  --tone: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.4;
+  padding: 3px 7px;
+  border-radius: 6px;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 10%, var(--sheet));
+}
+.agenda-tag[data-category] {
+  --tone: var(--action);
+}
+.agenda-tag[data-category="Tech"] {
+  --tone: var(--agenda-blue);
+}
+.agenda-tag[data-category="Proshow"],
+.agenda-tag[data-status="Cancelled"],
+.agenda-tag[data-status="Sold out"] {
+  --tone: var(--agenda-red);
+}
+.agenda-tag[data-category="Workshops"],
+.agenda-tag.early {
+  --tone: var(--agenda-amber);
+}
+.agenda-tag.available,
+.agenda-tag[data-status="Published"] {
+  --tone: var(--agenda-green);
+}
+.agenda-preview {
+  position: sticky;
+  top: calc(var(--header-height, 72px) + 12px);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  scroll-margin-top: calc(var(--header-height, 72px) + 12px);
+}
+.agenda-photo {
+  position: relative;
+  aspect-ratio: 3.25;
+  isolation: isolate;
+}
+.agenda-photo img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+.agenda-photo > div {
+  display: flex;
+  gap: 6px;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+}
+.agenda-copy {
+  display: grid;
+  gap: 12px;
+  padding: 15px;
+  font-size: 13px;
+}
+.agenda-copy > .agenda-line h2 {
+  flex: 1;
+  min-width: 115px;
+}
+.agenda-copy h2 a:hover {
+  color: var(--action);
+}
+.agenda-facts {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  font-size: 12px;
+  gap: 6px 10px;
+}
+.agenda-facts span {
+  gap: 6px;
+}
+.agenda-facts svg {
+  flex: none;
+}
+.agenda-copy p {
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.agenda-copy small,
+.agenda-copy b {
+  font-size: 12px;
+}
+.agenda-meter {
+  height: 7px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--rule);
+  margin-top: 5px;
+}
+.agenda-meter i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+}
+.agenda-purchase {
+  border-top: var(--line);
+  padding-top: 14px;
+  margin-top: 3px;
+}
+.agenda-purchase strong {
+  font-size: 17px;
+}
+.agenda-purchase > div a {
+  display: block;
+  font-size: 12px;
+  color: var(--action);
+  font-weight: 550;
+}
+.agenda-empty {
+  padding: 36px;
+  text-align: center;
+}
+.agenda-empty h2 {
+  margin-bottom: 15px;
+}
+.agenda-pager {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .agenda-dates,
+  .festival-board .agenda-filters .category-tabs button:not(.agenda-free) {
+    display: none;
+  }
+  .agenda-pager {
+    display: grid;
+    grid-template-columns: 40px 1fr 40px;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0 12px;
+    padding: 10px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: var(--selected);
+    box-shadow: var(--panel-shadow);
+    text-align: center;
+    font-size: 14px;
+  }
+  .agenda-pager small {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .agenda-pager button {
+    display: grid;
+    place-items: center;
+    height: 40px;
+    background: var(--sheet);
+    color: var(--action);
+    border: var(--line);
+    border-radius: 9px;
+    box-shadow: var(--panel-shadow);
+  }
+  .agenda-pager button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .agenda-pager button:enabled:hover {
+    background: var(--tint);
+  }
+  .agenda-filters .category-select {
+    flex: 1 1 210px;
+  }
+  .agenda-filters .festival-select {
+    width: 100%;
+    padding-left: 30px;
+    min-height: 38px;
+    font-size: 13px;
+  }
+  .agenda-filters .category-tabs {
+    flex: 1 0 auto;
+  }
+  .agenda-filters .category-tabs button {
+    min-height: 38px;
+    width: 100%;
+    justify-content: center;
+  }
+  .agenda-intro + .agenda-dates + .agenda-filters {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 1100px) {
+  .agenda-search {
+    flex: 1;
+  }
+  .agenda-card {
+    gap: 7px;
+  }
+}
+@media (max-width: 900px) {
+  .agenda-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .agenda-preview {
+    position: static;
+  }
+  .agenda-photo {
+    aspect-ratio: 3;
+  }
+}
+@media (max-width: 600px) {
+  .agenda-intro h1 {
+    font-size: 32px;
+  }
+  .agenda-intro p {
+    font-size: 14px;
+  }
+  .agenda-tools {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .festival-agenda .agenda-tools > * {
+    flex: 1;
+    font-size: 12px;
+    padding: 7px;
+    gap: 4px;
+  }
+  .agenda-tools .agenda-search {
+    flex: 1 0 100%;
+    height: 40px;
+    padding: 0 10px;
+  }
+  .agenda-day {
+    padding: 14px 10px;
+  }
+  .agenda-item {
+    display: block;
+  }
+  .agenda-item time {
+    display: block;
+    margin-bottom: 5px;
+  }
+  .agenda-item:before {
+    display: none;
+  }
+  .agenda-card,
+  .agenda-card[data-selected="true"] {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 6px 9px;
+    padding: 10px;
+  }
+  .agenda-card[data-selected="true"] {
+    padding: 9px;
+  }
+  .agenda-card img {
+    width: 44px;
+    height: 44px;
+  }
+  .agenda-info {
+    grid-row: 1/3;
+    grid-column: 2;
+  }
+  .agenda-info button {
+    width: 100%;
+  }
+  .agenda-card > b {
+    grid-column: 1;
+    grid-row: 2;
+    text-align: center;
+    font-size: 12px;
+  }
+  .agenda-card > svg {
+    display: none;
+  }
+  .agenda-card > .agenda-tag {
+    grid-row: 1;
+    grid-column: 3;
+    padding: 1px 5px;
+  }
+  .agenda-facts {
+    grid-template-columns: 1fr;
+  }
+}

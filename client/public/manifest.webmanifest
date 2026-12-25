@@ -1,0 +1,17 @@
+{
+  "name": "Passentry — Elysium '26",
+  "short_name": "Passentry",
+  "description": "Festival ticketing, signed QR passes, admin analytics, and gate scanner.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f9faff",
+  "theme_color": "#5941cf",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

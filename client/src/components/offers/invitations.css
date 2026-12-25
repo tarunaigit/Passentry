@@ -1,0 +1,197 @@
+.festival-board[data-role="student"] .header-actions {
+  --control-size: 36px;
+  gap: 8px;
+}
+.festival-board[data-role="student"]
+  .header-actions
+  :is(.theme-switch, .invitation-bell) {
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex: none;
+  width: var(--control-size);
+  height: var(--control-size);
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  color: var(--muted);
+  background: var(--soft);
+  box-shadow: none;
+  transform: none;
+  transition:
+    background-color 0.16s,
+    color 0.16s,
+    border-color 0.16s;
+}
+.festival-board[data-role="student"]
+  .header-actions
+  :is(.theme-switch, .invitation-bell):is(
+    :focus-visible,
+    :active,
+    [aria-expanded="true"]
+  ) {
+  background: var(--tint);
+  color: var(--action);
+  border-color: color-mix(in srgb, var(--action) 32%, var(--rule));
+}
+.festival-board[data-role="student"] .profile-control > button {
+  vertical-align: middle;
+}
+.festival-board[data-role="student"] .profile-control > button > div {
+  width: var(--control-size);
+  height: var(--control-size);
+  border: 1px solid color-mix(in srgb, var(--action) 16%, transparent);
+  font-size: 13px;
+  transition: box-shadow 0.16s;
+}
+.festival-board[data-role="student"]
+  .profile-control
+  > button[aria-expanded="true"]
+  > div {
+  box-shadow: 0 0 0 3px var(--tint);
+}
+.invitation-bell > span {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  padding: 0 4px;
+  border: 2px solid var(--sheet);
+  border-radius: 12px;
+  background: #6745db;
+  color: white;
+  text-align: center;
+  font-size: 10px;
+  line-height: 15px;
+  font-weight: 700;
+}
+
+.invitation-menu {
+  position: relative;
+  display: flex;
+}
+.invitation-popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 12px);
+  z-index: 50;
+  width: min(366px, calc(100vw - 28px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: min(480px, calc(100dvh - var(--header-height, 76px) - 30px));
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  box-shadow:
+    0 12px 36px #18143520,
+    0 3px 8px #18143508;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: normal;
+}
+.invitation-heading,
+.invite-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.invitation-heading {
+  padding: 15px 17px;
+  border-bottom: 1px solid var(--rule);
+}
+.invitation-heading h2 {
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+.invitation-heading span,
+.invite-title span {
+  flex: none;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--action);
+  background: var(--tint);
+  padding: 3px 7px;
+}
+.invitation-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.invitation-list > :is(p, button) {
+  padding: 22px 16px;
+  text-align: center;
+  width: 100%;
+}
+.group-invite {
+  padding: 16px 17px;
+  display: grid;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+.group-invite + .group-invite {
+  border-top: 1px solid var(--rule);
+}
+.invite-title {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.invite-title a {
+  font-weight: 700;
+  font-size: 15px;
+}
+.invite-title a:hover {
+  color: var(--action);
+}
+.invite-title .accepted {
+  background: #e3f6eb;
+  color: #187347;
+}
+.invitation-popover p {
+  color: var(--muted);
+}
+.group-invite > strong {
+  color: var(--action);
+  font-weight: 600;
+}
+.invite-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.invitation-popover .invite-actions button {
+  flex: 1;
+  justify-content: center;
+  font-size: 13px;
+  min-height: 35px;
+  padding: 7px 10px;
+}
+.invite-actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+@media (max-width: 720px) {
+  .festival-board[data-role="student"] .header-actions {
+    --control-size: 32px;
+    gap: 6px;
+  }
+  .invitation-menu {
+    position: static;
+  }
+  .invitation-popover {
+    right: 14px;
+    top: calc(100% + 6px);
+  }
+}
+@media (max-width: 380px) {
+  .festival-home[data-role="student"] .fest-header > div {
+    gap: 5px;
+  }
+  .festival-home[data-role="student"] .header-actions {
+    gap: 5px;
+  }
+}

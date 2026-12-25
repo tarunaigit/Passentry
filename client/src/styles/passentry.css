@@ -1,0 +1,1479 @@
+/* Shared visual language for the public site, student wallet and operations. */
+:root {
+  --header-height: 76px;
+  --midnight: #151831;
+  --cream: #fff;
+  --cobalt: #6043dc;
+  --orange: #fa915d;
+  --accent: linear-gradient(107deg, #6044eb 0%, #a454b6 43%, #f17a46 100%);
+  --display: linear-gradient(105deg, #ed763f 0%, #d66572 34%, #6543eb 92%);
+  --canvas: #f9faff;
+  --tint: #efedff;
+  --sheet: #fff;
+  --ink: #101627;
+  --muted: #535969;
+  --soft: #f6f7fb;
+  --rule: #e2e4ef;
+  --action: #5939cc;
+  --panel-edge: var(--rule);
+  --paper: var(--soft);
+  --stock: var(--sheet);
+  --panel-shadow: 0 3px 10px #24205209, 0 1px 3px #24205205;
+  --elevation: 0 12px 24px -8px #25214e25, 0 3px 6px #25214e08;
+  --foil: conic-gradient(
+    from 230deg at 58% 42%,
+    #ecf6ff,
+    #fceaea,
+    #f9f6ec,
+    #e1f8f6,
+    #eee8ff,
+    #faeafa,
+    #e6f3ff,
+    #fcfce1,
+    #fcebf4,
+    #ecf6ff
+  );
+}
+html.dark {
+  --sheet: #1c2034;
+  --soft: #242940;
+  --ink: #f7f7ff;
+  --muted: #c0c4dc;
+  --canvas: #101225;
+  --rule: #383c58;
+  --action: #b9a9ff;
+  --tint: #332d5a;
+  --display: linear-gradient(110deg, #ff945f, #ef89ad, #a691ff);
+  --panel-shadow: 0 4px 14px #08061830;
+  --elevation: 0 10px 24px #05051a50;
+}
+body,
+.festival-board {
+  color: var(--ink);
+  background-color: var(--canvas);
+}
+.festival-board {
+  overflow-x: clip;
+  background-image:
+    radial-gradient(
+      ellipse 40% min(36vw, 600px) at 91% 14%,
+      #9376f326,
+      transparent
+    ),
+    radial-gradient(
+      ellipse 36% min(35vw, 560px) at 10% min(48vw, 780px),
+      #ff9f6729,
+      transparent
+    );
+  background-repeat: no-repeat;
+}
+.dark .festival-board {
+  background-image: radial-gradient(
+    ellipse 55vw 550px at 92% 10%,
+    #5b469738,
+    transparent
+  );
+}
+.festival-width,
+.festival-inner main {
+  width: min(92%, 1400px);
+  margin-inline: auto;
+}
+.festival-board
+  :is(
+    .font-display,
+    .font-headline,
+    .event-card-bar,
+    .fest-titlebar,
+    h1,
+    h2,
+    h3,
+    h4
+  ) {
+  font-family: var(--font-heading);
+}
+.festival-board :is(h1, h2, h3, h4) {
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.festival-board
+  :is(
+    button,
+    .secondary-action,
+    .wallet-book-btn,
+    .staff-action,
+    .page-tools a
+  ) {
+  letter-spacing: normal;
+  font-weight: 600;
+}
+.festival-board :is(button, a):focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 3px;
+}
+.fest-cta:not(.hidden),
+.pe-primary {
+  display: inline-flex;
+}
+.pe-primary {
+  padding: 0 18px;
+  min-height: 40px;
+  white-space: nowrap;
+}
+.festival-board
+  :is(
+    .pe-primary,
+    .fest-cta,
+    .fest-btn-primary,
+    a.bg-light-primary,
+    button.bg-light-primary,
+    .staff-action.primary,
+    .auth-fields button[type="submit"]
+  ):not(.fest-pagination button) {
+  background: var(--accent);
+  color: white;
+  border: 1px solid #3c259e38;
+  border-radius: 10px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  letter-spacing: -0.01em;
+  font-weight: 650;
+  box-shadow:
+    0 2px 0 #35208a42,
+    0 5px 14px -3px #6044eb3d,
+    inset 0 1px 0 #ffffff42;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    filter 0.15s ease;
+}
+.festival-board
+  :is(
+    .pe-primary,
+    .fest-cta,
+    .fest-btn-primary,
+    button.bg-light-primary,
+    a.bg-light-primary,
+    .staff-action.primary,
+    .auth-fields button[type="submit"]
+  ):hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow:
+    0 3px 0 #35208a4d,
+    0 8px 18px -4px #6044eb4d,
+    inset 0 1px 0 #ffffff52;
+}
+.festival-board
+  :is(
+    .pe-primary,
+    .fest-cta,
+    .fest-btn-primary,
+    button.bg-light-primary,
+    a.bg-light-primary,
+    .staff-action.primary,
+    .auth-fields button[type="submit"]
+  ):active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    0 1px 0 #35208a40,
+    inset 0 1px 2px #0000001a;
+}
+.festival-board .secondary-action {
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  border-radius: 10px;
+  color: var(--action);
+  box-shadow:
+    0 2px 0 #1f224512,
+    0 2px 6px #1f224508;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+.festival-board .secondary-action:hover:not(:disabled) {
+  background: var(--tint);
+  border-color: color-mix(in srgb, var(--action) 35%, var(--rule));
+  transform: translateY(-1px);
+  box-shadow:
+    0 3px 0 #1f224516,
+    0 4px 10px #1f224510;
+}
+.festival-board .secondary-action:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #1f224510;
+}
+.festival-board
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+.festival-board textarea {
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background-color: var(--sheet);
+  font-weight: 450;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+.festival-board
+  input:not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="range"],
+    [type="file"]
+  ):focus,
+.festival-board textarea:focus {
+  outline: none;
+  border-color: var(--action);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--action) 14%, transparent);
+}
+.festival-select {
+  text-align: left;
+  min-width: 0;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 10px 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: none;
+  box-sizing: border-box;
+  transition: border-color 0.12s ease;
+}
+.festival-select.pl-11 {
+  padding-left: 2.75rem;
+}
+.festival-board .festival-select:is(:focus-visible, [data-state="open"]) {
+  outline: none;
+  border-color: var(--action);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--action) 16%, transparent);
+}
+.festival-select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.festival-select > span:first-child {
+  min-width: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.festival-select-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 0.12s ease;
+}
+:is([data-state="open"], [aria-expanded="true"]) > .festival-select-arrow {
+  transform: rotate(180deg);
+}
+.festival-select-arrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+.festival-options {
+  z-index: 120;
+  width: max-content;
+  min-width: min(
+    var(--radix-select-trigger-width),
+    var(--radix-select-content-available-width)
+  );
+  max-width: min(
+    max(300px, var(--radix-select-trigger-width)),
+    var(--radix-select-content-available-width)
+  );
+  max-height: min(248px, var(--radix-select-content-available-height));
+  overflow: hidden;
+  padding: 4px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: var(--elevation);
+}
+.festival-options .festival-options-viewport {
+  min-height: 0;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 35%, transparent) transparent;
+}
+.festival-options .festival-options-viewport::-webkit-scrollbar {
+  display: block;
+  width: 6px;
+}
+.festival-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  min-height: 34px;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+.festival-option[data-highlighted] {
+  background: var(--soft);
+}
+.festival-option[data-state="checked"] {
+  background: var(--tint);
+  color: var(--action);
+}
+.festival-option[data-highlighted]:focus-visible {
+  outline: 1px solid var(--action);
+  outline-offset: -1px;
+}
+.festival-option[data-disabled] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.festival-option-check {
+  display: inline-flex;
+  justify-content: center;
+}
+@media (pointer: coarse) {
+  .festival-option {
+    min-height: 42px;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .festival-select-arrow {
+    transition: none;
+  }
+}
+
+/* Navigation */
+.fest-header {
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid var(--rule);
+  background: var(--sheet);
+}
+.fest-header > div {
+  height: var(--header-height);
+}
+.pass-mark {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+.pass-brand {
+  font-weight: 780;
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+.pass-subtitle {
+  font-size: 11px;
+  color: var(--action);
+  font-weight: 650;
+}
+.fest-header nav {
+  gap: clamp(18px, 2vw, 34px);
+  margin-inline: auto;
+}
+.fest-header nav a {
+  font-size: clamp(13.5px, 0.95vw, 15.5px);
+  padding-inline: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.fest-header nav a:is(:hover, [aria-current]),
+.festival-footer a:hover {
+  color: var(--action);
+}
+.fest-header .header-actions {
+  gap: 10px;
+  align-items: center;
+}
+.fest-header .join-pass {
+  font-size: 13.5px;
+  min-height: 40px;
+  padding-inline: 18px;
+}
+.fest-header .theme-switch {
+  order: -1;
+}
+.fest-header .header-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--muted);
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: var(--soft);
+  box-shadow: 0 2px 0 #1f22450d;
+  transition:
+    transform 0.12s ease,
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+.fest-header .header-icon:not([aria-expanded]):hover {
+  background: var(--tint);
+  color: var(--action);
+  border-color: color-mix(in srgb, var(--action) 32%, var(--rule));
+  transform: translateY(-1px);
+}
+.fest-header .header-icon:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #1f22450d;
+}
+.header-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 13px;
+  width: clamp(190px, 16vw, 280px);
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: var(--soft);
+  color: var(--muted);
+  box-shadow: inset 0 1px 2px #1f22450a;
+}
+.header-search span {
+  font-size: 18px;
+}
+.fest-header .header-search input[type="search"] {
+  width: 100%;
+  height: 38px;
+  background: none;
+  font-size: 13.5px;
+  padding: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+.header-search:focus-within {
+  border-color: var(--action);
+  background: var(--sheet);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--action) 14%, transparent);
+}
+.festival-footer {
+  background: var(--sheet);
+  border-top: 1px solid var(--rule);
+  margin-top: 34px;
+}
+.festival-footer > div {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 20px;
+  padding-block: 34px;
+}
+.festival-footer > div > div {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.festival-footer strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+.festival-board > nav[aria-label="Mobile bottom navigation"] {
+  box-shadow: 0 -4px 24px #26254a08;
+}
+.festival-board > nav a[aria-current]::before {
+  background: var(--accent);
+  height: 3px;
+  border-radius: 0 0 5px 5px;
+}
+@media (max-width: 1199px) {
+  .festival-width,
+  .festival-inner main {
+    width: 92%;
+  }
+  .fest-header nav {
+    margin-left: 0;
+    gap: 14px;
+  }
+  .fest-header > div {
+    gap: 10px;
+  }
+  .header-search {
+    width: 145px;
+  }
+  .fest-header > div > a {
+    flex-shrink: 0;
+    gap: 7px;
+  }
+  .fest-header .header-search input[type="search"] {
+    font-size: 12px;
+  }
+  .fest-header .join-pass {
+    padding-inline: 10px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1100px) {
+  .fest-header nav {
+    gap: 12px;
+    margin-left: 6px;
+  }
+  .join-pass span {
+    display: none;
+  }
+  .fest-header .pass-brand {
+    font-size: 19px;
+  }
+  .fest-header .pass-mark {
+    width: 27px;
+  }
+  .fest-header .header-icon {
+    width: 26px;
+  }
+}
+@media (max-width: 1023px) {
+  :root {
+    --header-height: 64px;
+  }
+  .header-search {
+    margin-left: auto;
+    width: 30vw;
+  }
+  .fest-header > div > a {
+    gap: 6px;
+  }
+}
+@media (max-width: 740px) {
+  .fest-header .header-search {
+    display: none;
+  }
+  .festival-board .pass-brand {
+    font-size: 19px;
+  }
+  .pass-mark {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* Common section titles, panels and labels */
+.festival-inner .page-heading {
+  color: var(--ink);
+}
+.festival-board {
+  --page-top: 36px;
+}
+.festival-board.festival-inner .fest-header + .site-content > main {
+  padding-top: var(--page-top);
+}
+.page-heading .page-titles {
+  padding-block: var(--page-top) 10px;
+}
+.festival-board .gate-heading p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: clamp(14px, 1.08vw, 17px);
+  font-weight: 450;
+}
+.festival-board .gate-heading h1,
+.page-heading .page-titles h1 {
+  font-size: clamp(32px, 2.8vw, 46px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+}
+.page-heading .heading-description {
+  max-width: 72ch;
+  color: var(--muted);
+  font-weight: 450;
+  font-size: clamp(14px, 1.08vw, 17px);
+}
+:is(
+    .admin-dash-head,
+    .manage-head,
+    .att-head,
+    .offers-head,
+    .wallet-header,
+    .gate-heading,
+    .strategy-heading
+  )
+  h1
+  > span,
+.strategy-heading h2 > span {
+  color: transparent;
+  background: linear-gradient(100deg, #6238f3, #ab4899, #f57147);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.dark
+  :is(
+    .admin-dash-head,
+    .manage-head,
+    .att-head,
+    .offers-head,
+    .wallet-header,
+    .gate-heading,
+    .strategy-heading
+  )
+  h1
+  > span,
+.dark .strategy-heading h2 > span {
+  background-image: linear-gradient(100deg, #ae98ff, #fe99b3, #ff996d);
+}
+.festival-inner main > :is(p, button) {
+  color: var(--ink);
+}
+.festival-board
+  :is(
+    .fest-window,
+    .directory-filters,
+    .cover-ticket,
+    .scan-ready,
+    .admission-pass,
+    .metric-grid article,
+    .program-section,
+    .directory-tools
+  ) {
+  box-shadow:
+    0 3px 0 #1f22450b,
+    var(--panel-shadow);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+.festival-board
+  :is(
+    .event-card-bar,
+    .fest-titlebar,
+    .ticket-band,
+    .filter-header,
+    .program-date,
+    .metric-grid article .metric-name
+  ) {
+  background: var(--sheet);
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.festival-board
+  :is(.event-card-bar, .fest-titlebar, .filter-header, .program-date)
+  > :first-child {
+  font-size: 18px;
+  font-weight: 720;
+}
+.festival-board
+  :is(.event-card-bar, .fest-titlebar, .program-date)
+  > :nth-child(2),
+.festival-board .card-inventory {
+  color: var(--action);
+  font-weight: 600;
+  letter-spacing: normal;
+  font-size: 13px;
+}
+.festival-board .festival-badge,
+.festival-board .festival-badge:is(.event-status, .event-detail-badge) {
+  border: none;
+  border-radius: 7px;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+.festival-board .event-status[data-status="Published"] {
+  color: #14633e;
+  background: #dcf8eb;
+}
+.festival-board .filter-reset,
+.festival-board .month-nav button,
+.festival-board .selected-date,
+.festival-board .row-arrow {
+  background: var(--soft);
+  color: var(--action);
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  box-shadow: 0 2px 0 #1f22450d;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+.festival-board .filter-reset:hover:enabled,
+.festival-board .month-nav button:hover:enabled,
+.festival-board .selected-date:hover,
+.festival-board .row-arrow:hover:enabled {
+  background: var(--tint);
+  border-color: color-mix(in srgb, var(--action) 35%, var(--rule));
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 #1f224514;
+}
+.festival-board .filter-reset:active:enabled,
+.festival-board .month-nav button:active:enabled,
+.festival-board .selected-date:active,
+.festival-board .row-arrow:active:enabled {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #1f22450d;
+}
+.filter-row input:checked {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+}
+.filter-row input:checked::before {
+  background-color: #fff;
+}
+.filter-row input[type="checkbox"]:checked::before {
+  border-color: white;
+}
+.festival-board .date-filters button,
+.festival-board .wallet-book-btn,
+.festival-board .page-tools > a:not(.fest-cta) {
+  border-radius: 9px;
+  font-size: 14px;
+  box-shadow: 0 2px 0 #1f22450d;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+.festival-board .date-filters button:hover,
+.festival-board .wallet-book-btn:hover,
+.festival-board .page-tools > a:not(.fest-cta):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 #1f224514;
+}
+.festival-board .date-filters button:active,
+.festival-board .wallet-book-btn:active,
+.festival-board .page-tools > a:not(.fest-cta):active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #1f22450d;
+}
+.festival-board .program-info h3 {
+  font-size: clamp(17px, 1.45vw, 22px);
+}
+.festival-board .cover-ticket h1 {
+  font-size: 32px;
+}
+.festival-board .cover-ticket [role="tab"] {
+  font-size: 15px;
+}
+.festival-board .cover-ticket .ticket-band {
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+}
+.festival-board .cover-ticket [role="tablist"] {
+  background: var(--soft);
+}
+.festival-board .cover-ticket input {
+  background: var(--sheet);
+}
+.festival-board .cover-ticket [role="tab"][aria-selected="true"] {
+  background: var(--tint);
+  color: var(--action);
+}
+.festival-board .plan-stats {
+  background: var(--tint);
+  color: var(--ink);
+}
+.festival-board .plan-stats b {
+  font-weight: bold;
+  font-size: 30px;
+  color: var(--action);
+}
+.festival-board .scan-empty h2 {
+  font-size: 24px;
+}
+.festival-board .event-actions a {
+  font-size: 13px;
+  letter-spacing: 0;
+  font-weight: 650;
+}
+.festival-board .metric-grid article .metric-name {
+  font-size: 14px;
+  color: var(--muted);
+}
+.festival-board .metric-grid article > p {
+  font-size: 32px;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+.festival-board .fest-table th {
+  text-transform: none;
+  font-size: 13px;
+  letter-spacing: 0;
+  background: var(--soft);
+}
+.festival-board .fest-table tr:not(:last-child) {
+  border-bottom-style: solid;
+}
+.festival-board .scan-ready h2 {
+  font-size: 22px;
+}
+.festival-board .ops-event-card .event-band {
+  color: var(--ink);
+  background: var(--soft);
+}
+.festival-board .ops-event-card .event-band span:last-child {
+  color: var(--action);
+}
+.legal-page .site-content section h2 {
+  font-size: 23px;
+  font-weight: 710;
+}
+.festival-board .directory-heading h2 {
+  font-size: 28px;
+}
+.festival-board .event-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: end;
+  min-height: clamp(210px, 18vw, 310px);
+  padding: clamp(20px, 2.4vw, 38px);
+  color: #fff;
+  border-radius: 16px;
+  background: #181630;
+}
+.event-hero > img,
+.event-hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.event-hero::after {
+  content: "";
+  background:
+    linear-gradient(90deg, #0a091edb, transparent 95%),
+    linear-gradient(0deg, #09071f99, transparent 90%);
+  z-index: -1;
+}
+.festival-board .event-hero h1 {
+  margin-block: 12px 6px;
+  font-size: clamp(30px, 3vw, 52px);
+  color: white;
+}
+.detail-page .price-stub {
+  background: var(--tint);
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+.detail-page .price-stub > span {
+  background: var(--sheet);
+  color: var(--action);
+  border-radius: 7px;
+}
+.detail-page .price-stub h2 {
+  font-size: 25px;
+}
+.festival-board .admission-pass {
+  background: var(--foil);
+  color: var(--midnight);
+}
+.admission-pass .qr-stub {
+  background: #ffffff46;
+  color: var(--midnight);
+  border-color: #9194a8;
+}
+.admission-pass .qr-stub svg {
+  border: none;
+  border-radius: 10px;
+}
+.admission-pass .pass-info h2 {
+  font-size: 24px;
+}
+.admission-pass .pass-venue {
+  color: #5035a5;
+}
+.admission-pass .pass-info dt {
+  color: #55596a;
+}
+.admission-pass .pass-info dl {
+  border-color: #9999a659;
+}
+.admission-pass .pass-code {
+  border: none;
+  background: #fff9;
+  color: var(--midnight);
+}
+.wallet-tools .wallet-book-btn {
+  background: var(--sheet);
+  color: var(--action);
+}
+@media (max-width: 740px) {
+  .festival-board .metric-grid article .metric-name {
+    font-size: 12px;
+  }
+  .festival-board .metric-grid article > p {
+    font-size: 24px;
+  }
+  .festival-board .program-info h3 {
+    font-size: 16px;
+  }
+  .festival-board .event-card-bar > :first-child {
+    font-size: 16px;
+  }
+}
+
+/* Digital wallet */
+.wallet-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: start;
+  gap: 24px;
+}
+.wallet-layout .wallet-grid {
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+.wallet-layout .admission-pass {
+  grid-template-columns: minmax(0, 1fr) 200px;
+  scroll-margin-top: calc(var(--header-height) + 20px);
+}
+.wallet-brand {
+  font-size: 21px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+.wallet-brand small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 4px;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.admission-pass .pass-state {
+  border-radius: 7px;
+  padding: 5px 10px;
+}
+.admission-pass .pass-state[data-state="valid"] {
+  color: #105636;
+  background: #c0f8da;
+}
+.admission-pass .pass-info h2 {
+  font-weight: 780;
+  letter-spacing: -0.03em;
+}
+.admission-pass .pass-code {
+  font-weight: 750;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.admission-pass .pass-info footer .fest-cta {
+  width: 100%;
+  min-height: 40px;
+}
+.wallet-aside {
+  display: grid;
+  gap: 18px;
+}
+.wallet-aside section {
+  padding: 22px;
+}
+.wallet-aside h2 {
+  font-size: 18px;
+}
+.wallet-aside p {
+  color: var(--muted);
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.wallet-aside a {
+  margin-top: 12px;
+  display: block;
+  font-weight: 650;
+  color: var(--action);
+}
+.wallet-aside a[href^="#"] {
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px;
+}
+.wallet-aside a span {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--muted);
+}
+.wallet-aside a:hover {
+  text-decoration: underline;
+}
+.wallet-tools .wallet-book-btn {
+  min-height: 38px;
+}
+@media (max-width: 990px) {
+  .wallet-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 575px) {
+  .wallet-layout .admission-pass {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wallet-layout .qr-stub {
+    gap: 9px;
+    padding-block: 18px;
+  }
+  .wallet-brand {
+    font-size: 17px;
+  }
+  .wallet-layout .pass-info dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wallet-page .wallet-tools {
+    gap: 10px;
+  }
+  .wallet-tools .category-tabs button {
+    font-size: 12px;
+    padding: 8px;
+  }
+}
+.festival-board .fest-header button[aria-label^="Profile"] > div {
+  background: var(--tint);
+  color: var(--action);
+}
+.festival-board .program-date span:first-child {
+  border-radius: 6px;
+  font-size: 14px;
+  background: var(--tint);
+  color: var(--action);
+}
+.festival-board .program-date h2:nth-child(2),
+.festival-board .program-info h3,
+.festival-board .event-hero h1,
+.festival-board .scan-ready h2 {
+  font-weight: 730;
+  letter-spacing: -0.025em;
+}
+.festival-board .program-date h2:nth-child(2) {
+  color: var(--ink);
+  font-size: clamp(14px, 1.25vw, 19px);
+}
+.festival-board .program-date span:last-child {
+  font-weight: 500;
+  color: var(--muted);
+}
+.festival-board .scan-empty h3 {
+  font-size: 21px;
+  font-weight: 700;
+}
+.festival-board .event-hero p {
+  text-wrap: balance;
+}
+
+.festival-board .fest-code-chip {
+  color: var(--action);
+  background: var(--tint);
+  border: 0;
+}
+.festival-board .ops-event-body .managed-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.festival-board .ops-event-footer {
+  border-top: 1px solid var(--rule);
+}
+.operations .event-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(285px, 100%), 1fr));
+}
+
+@media (max-width: 575px) {
+  .wallet-layout .pass-info {
+    display: contents;
+  }
+  .wallet-layout .admission-pass {
+    padding: 18px;
+  }
+  .wallet-layout .qr-stub {
+    grid-row: 4;
+    border-top: 1px dashed #9194a8;
+    margin-top: 14px;
+    padding-bottom: 6px;
+    background: none;
+  }
+  .wallet-layout .qr-stub svg {
+    width: min(100%, 190px);
+  }
+  .wallet-layout .pass-info h2 {
+    margin: 14px 0 6px;
+  }
+}
+.festival-board .directory-filters {
+  overflow: hidden;
+}
+.festival-board .filter-title {
+  letter-spacing: normal;
+}
+.festival-board .auth-fields [role="tablist"] > [aria-hidden] {
+  background: var(--tint);
+}
+.festival-board .page-tools button[aria-pressed="false"]:hover {
+  border-color: var(--action);
+}
+.festival-board .site-content {
+  scroll-margin-top: calc(var(--header-height) + 14px);
+}
+
+.workspace-footer {
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--sheet) 62%, transparent);
+}
+.workspace-footer :is(.festival-width, .workspace-credit, nav, a) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.workspace-footer .festival-width {
+  justify-content: space-between;
+  padding-block: 17px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.workspace-credit strong {
+  color: var(--ink);
+  font-size: 14px;
+  letter-spacing: -0.025em;
+}
+.workspace-credit span {
+  border-left: 1px solid var(--rule);
+  padding-left: 12px;
+  margin-left: 6px;
+}
+.workspace-footer nav {
+  gap: 22px;
+  font-weight: 500;
+}
+.workspace-footer a:hover,
+.workspace-credit:hover strong {
+  color: var(--action);
+}
+@media (max-width: 1023px) {
+  .workspace-footer {
+    margin-bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+  .festival-board:is([data-role="admin"], [data-role="staff"])
+    .site-content
+    > main {
+    padding-bottom: 32px;
+  }
+}
+@media (max-width: 480px) {
+  .workspace-footer .festival-width {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .workspace-footer nav a {
+    min-height: 32px;
+  }
+}
+
+/* ── Unified Navigation Pill/Tab Bars (Student, Admin, Gatekeeper) ── */
+.festival-board
+  :is(
+    .segment-bar,
+    .wallet-tabs,
+    .offer-filter-bar,
+    .admin-dir-tabs,
+    .offers-chip-bar,
+    .manage-cat-chips
+  ) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  height: auto;
+  min-height: 0;
+}
+.festival-board
+  :is(
+    .segment-bar button,
+    .wallet-tabs a,
+    .offer-filter-bar button,
+    .admin-dir-tab,
+    .offers-chip-bar button,
+    .manage-cat-chips button
+  ) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  background: var(--sheet);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-size: clamp(12.5px, 0.9vw, 13.5px);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #1f22450d;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+.festival-board
+  :is(
+    .segment-bar button,
+    .wallet-tabs a,
+    .offer-filter-bar button,
+    .admin-dir-tab,
+    .offers-chip-bar button,
+    .manage-cat-chips button
+  ):hover:not([aria-pressed="true"]):not([aria-selected="true"]):not(
+    [aria-current]
+  ) {
+  border-color: var(--action);
+  background: var(--tint);
+  color: var(--action);
+  box-shadow: 0 2px 0 #1f224514;
+}
+.festival-board
+  :is(
+    .segment-bar button,
+    .wallet-tabs a,
+    .offer-filter-bar button,
+    .admin-dir-tab,
+    .offers-chip-bar button,
+    .manage-cat-chips button
+  ):active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #1f22450d;
+}
+.festival-board
+  :is(
+    .segment-bar button[aria-pressed="true"],
+    .wallet-tabs a[aria-current],
+    .offer-filter-bar button[aria-pressed="true"],
+    .admin-dir-tab[aria-selected="true"],
+    .offers-chip-bar button[aria-pressed="true"],
+    .manage-cat-chips button[aria-pressed="true"]
+  ) {
+  background: var(--violet);
+  color: #fff;
+  border-color: #3f28a833;
+  box-shadow:
+    0 2px 0 #35208a42,
+    inset 0 1px 0 #ffffff33;
+}
+
+/* ── Unified Empty State Design (Project-wide) ── */
+.festival-board
+  :is(
+    .scan-empty,
+    .offers-empty,
+    .wallet-empty-card,
+    .offer-empty,
+    .pe-empty-box
+  ) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 44px 28px;
+  border-radius: 16px;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  color: var(--muted);
+  box-shadow: 0 2px 12px -4px rgba(15, 23, 42, 0.05);
+}
+.festival-board
+  :is(
+    .scan-empty,
+    .offers-empty,
+    .wallet-empty-card,
+    .offer-empty,
+    .pe-empty-box
+  )
+  :is(h2, h3, b) {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.festival-board
+  :is(
+    .scan-empty,
+    .offers-empty,
+    .wallet-empty-card,
+    .offer-empty,
+    .pe-empty-box
+  )
+  p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 44ch;
+}
+.pe-empty-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  border: 0;
+  color: var(--action);
+  flex-shrink: 0;
+  margin-bottom: 2px;
+}
+.pe-empty-inline {
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  color: var(--muted);
+}
+.pe-empty-inline strong {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.pe-empty-inline span {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.pe-empty-inline .secondary-action {
+  margin-top: 6px;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 12.5px;
+}
+
+/* ── Unified Status / Category / Offer Badge System (matches Schedule .agenda-tag) ── */
+:root {
+  --tone-green: #147849;
+  --tone-blue: #315eb6;
+  --tone-red: #b33737;
+  --tone-amber: #935600;
+}
+.dark,
+[data-theme="dark"] {
+  --tone-green: #72dfaa;
+  --tone-blue: #9fbfff;
+  --tone-red: #ffa6a6;
+  --tone-amber: #ffcb79;
+}
+
+.festival-board
+  :is(
+    .admin-pill,
+    .admin-status-pill,
+    .offers-type-pill,
+    .manage-chip,
+    .qr-pass-status,
+    .scanner-live-chip,
+    .scanner-log-badge,
+    .gs-badge,
+    .history-badge
+  ) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 0;
+  white-space: nowrap;
+  color: var(--tone, var(--muted));
+  background: color-mix(in srgb, var(--tone, var(--muted)) 10%, var(--sheet));
+}
+
+/* Semantic Tones */
+.festival-board
+  :is(
+    .admin-pill--green,
+    .admin-status-pill,
+    .manage-chip--free,
+    .manage-chip--live,
+    .qr-pass-status[data-state="valid"],
+    .gs-badge[data-tone="Active"]
+  ) {
+  --tone: var(--tone-green);
+}
+
+.festival-board
+  :is(
+    .admin-pill--amber,
+    .offers-type-pill--warm,
+    .manage-chip--early,
+    .qr-pass-status[data-state="pending"],
+    .gs-badge[data-tone="Standby"]
+  ) {
+  --tone: var(--tone-amber);
+}
+
+.festival-board
+  :is(.admin-pill--red, .manage-chip--sold, .manage-chip--cancelled) {
+  --tone: var(--tone-red);
+}
+
+.festival-board
+  :is(
+    .admin-pill--violet,
+    .offers-type-pill--violet,
+    .manage-chip--group,
+    .qr-pass-status[data-state="used"]
+  ) {
+  --tone: var(--action);
+}
+
+.festival-board
+  :is(
+    .admin-pill--slate,
+    .manage-chip--draft,
+    .qr-pass-status[data-state="past"],
+    .scanner-live-chip[data-live="false"]
+  ) {
+  --tone: var(--muted);
+}
+
+.festival-board .admin-pill--blue {
+  --tone: var(--tone-blue);
+}

@@ -1,0 +1,50 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.kdbx
+*.credentials.json
+secrets/
+
+# Dependencies, compiled assets and test output
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+.vite/
+.npm/
+.eslintcache
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Local databases, uploads, logs and crash dumps
+.demo-db/
+.demo-local/
+.data/
+uploads/
+dump/
+*.bson
+*.mdmp
+*.dmp
+*.heapsnapshot
+*.log
+logs/
+*.pid
+*.tmp
+*.bak
+
+# Editor and machine state
+.github/modernize/.runtime/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

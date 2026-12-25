@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <title>Design Jam: From Sketch to Screen</title>
+  <defs>
+    <pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="2.4" fill="#231638"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="#b3a2fb"/>
+  <path d="M450 0h510v540H380L550 320z" fill="url(#halftone)" opacity=".22"/>
+  <g font-family="Arial, sans-serif" fill="#231638">
+    <text x="54" y="104" font-size="23" letter-spacing="4" font-weight="bold">ELYSIUM ’26</text>
+    <path d="M54 132h364" stroke="#fff2ce" stroke-width="9"/>
+    <g font-weight="900" letter-spacing="-4">
+      <text x="48" y="258" font-size="103" textLength="382" lengthAdjust="spacingAndGlyphs">DESIGN</text>
+      <text x="48" y="375" font-size="135">JAM</text>
+    </g>
+    <text x="54" y="452" font-size="22" font-weight="bold" letter-spacing="2">UI  /  PROTOTYPING</text>
+  </g>
+  <g transform="rotate(-15 720 245)" stroke="#231638" stroke-width="10">
+    <path d="M508 170h390M705 85v258" stroke-width="7" stroke-dasharray="12 12"/>
+    <path d="M518 370c0-275 376-275 376 0" fill="none"/>
+    <g fill="#ff6028">
+      <circle cx="516" cy="170" r="17"/><circle cx="896" cy="170" r="17"/>
+      <rect x="684" y="148" width="43" height="43" fill="#fff2ce"/>
+      <rect x="497" y="350" width="40" height="40" fill="#fff2ce"/>
+      <rect x="874" y="350" width="40" height="40" fill="#fff2ce"/>
+      <path d="M619 559v-83l-38-88q79-60 124-171 49 111 125 171l-35 88v83z"/>
+    </g>
+    <path d="M617 470l-36-82q76-59 124-171 49 111 125 171l-37 82Z" fill="#fff2ce"/>
+    <path d="M705 233v113"/>
+    <circle cx="705" cy="363" r="26" fill="#ff6028"/>
+    <rect x="594" y="456" rx="10" width="221" height="45" fill="#231638"/>
+  </g>
+  <path d="M832 22l11 42 43 12-43 11-11 44-12-44-41-11 41-12zM531 111l8 28 28 8-28 7-8 30-8-30-27-7 27-8z" fill="#fff2ce"/>
+</svg>
