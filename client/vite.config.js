@@ -27,7 +27,6 @@ export default defineConfig(({ command }) => {
           globIgnores: ["fonts/space-mono-*.woff2", "fonts/fonts.css"],
           globPatterns: [
             "**/*.{js,css,html,woff2,svg,webmanifest}",
-            "passentry-concerts.png",
             "posters/*.jpg",
           ],
           navigateFallback: "/index.html",

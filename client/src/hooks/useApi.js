@@ -25,7 +25,7 @@ export function useApi(
           signal: controller.signal,
         });
         if (!controller.signal.aborted)
-          setState({ data, loading: false, error: null });
+          setState({ data, dataPath: path, loading: false, error: null });
       } catch (error) {
         if (!controller.signal.aborted)
           setState({ data: null, loading: false, error });

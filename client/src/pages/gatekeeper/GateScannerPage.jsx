@@ -2,9 +2,19 @@ import React, { useEffect, useRef, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "../../utils/toast";
 import { Layout } from "../../components/layout/Layout";
-import { FestivalSelect, FestivalOption } from "../../components/ui/FestivalSelect";
+import {
+  FestivalSelect,
+  FestivalOption,
+} from "../../components/ui/FestivalSelect";
 import { apiFetch } from "../../api/client";
 import { useAuth } from "../../context/AuthContext";
+import {
+  AsyncButton,
+  ButtonSpinner,
+  MetricSkeleton,
+  Skeleton,
+  SkeletonLines,
+} from "../../components/ui/Skeleton";
 import "./gate-scanner.css";
 
 function TerminalIcon({ path }) {
@@ -43,6 +53,8 @@ export function GateScannerPage() {
   const [hasTorch, setHasTorch] = useState(false);
   const [loading, setLoading] = useState(true);
 
+  const [statusPending, setStatusPending] = useState(false);
+  const loadingGate = loading || statusPending;
   const [events, setEvents] = useState([]);
   const [selectedEventId, setSelectedEventId] = useState("");
   const [statusData, setStatusData] = useState({
@@ -96,6 +108,7 @@ export function GateScannerPage() {
   const isAuthorized = user && (user.role === "staff" || user.role === "admin");
 
   const selectEvent = (id) => {
+    setStatusPending(true);
     selectedEventRef.current = id;
     setSelectedEventId(id);
     setManualCode("");
@@ -128,10 +141,14 @@ export function GateScannerPage() {
 
   const loadStatus = useCallback(async () => {
     if (!isAuthorized || !selectedEventId) return;
-    const data = await apiFetch(
-      `/api/scanner/status?eventId=${selectedEventId}`,
-    );
-    if (selectedEventRef.current === selectedEventId) setStatusData(data);
+    try {
+      const data = await apiFetch(
+        `/api/scanner/status?eventId=${selectedEventId}`,
+      );
+      if (selectedEventRef.current === selectedEventId) setStatusData(data);
+    } finally {
+      if (selectedEventRef.current === selectedEventId) setStatusPending(false);
+    }
   }, [isAuthorized, selectedEventId]);
 
   useEffect(() => {
@@ -457,27 +474,56 @@ export function GateScannerPage() {
                   <h1>
                     Live QR <span>Scanner</span>
                   </h1>
-                  <span className="scanner-live-chip" data-live={cameraActive}>
-                    {selectedEvent?.gate || "No Gate Selected"} ·{" "}
-                    {cameraActive ? "Live Gate Mode" : "Standby"}
-                  </span>
+                  {loading ? (
+                    <Skeleton width={128} height={24} variant="pill" />
+                  ) : (
+                    <span
+                      className="scanner-live-chip"
+                      data-live={cameraActive}
+                    >
+                      {selectedEvent?.gate || "No Gate Selected"} ·{" "}
+                      {cameraActive ? "Live Gate Mode" : "Standby"}
+                    </span>
+                  )}
                 </div>
                 <p>
                   Scan student QR passes in real time, verify campus IDs, and
                   monitor gate entry flow.
                 </p>
               </div>
-              <div className="scanner-kpis" aria-label="Gate metrics">
+              <div
+                className="scanner-kpis"
+                aria-label="Gate metrics"
+                aria-busy={loadingGate}
+              >
                 <div className="scanner-kpi" data-tone="green">
-                  <strong>{statusData.checkedInCount}</strong>
+                  <strong>
+                    {loadingGate ? (
+                      <MetricSkeleton />
+                    ) : (
+                      statusData.checkedInCount
+                    )}
+                  </strong>
                   <small>Checked In</small>
                 </div>
                 <div className="scanner-kpi">
-                  <strong>{statusData.scansPerMinute ?? 0}</strong>
+                  <strong>
+                    {loadingGate ? (
+                      <MetricSkeleton />
+                    ) : (
+                      (statusData.scansPerMinute ?? 0)
+                    )}
+                  </strong>
                   <small>Scans/Min</small>
                 </div>
                 <div className="scanner-kpi" data-tone="red">
-                  <strong>{statusData.rejectedCount ?? 0}</strong>
+                  <strong>
+                    {loadingGate ? (
+                      <MetricSkeleton />
+                    ) : (
+                      (statusData.rejectedCount ?? 0)
+                    )}
+                  </strong>
                   <small>Rejected Pass</small>
                 </div>
               </div>
@@ -507,24 +553,28 @@ export function GateScannerPage() {
                     </svg>
                     Camera feed
                   </h2>
-                  <FestivalSelect
-                    className="scanner-event"
-                    title={
-                      selectedEvent &&
-                      [selectedEvent.title, selectedEvent.venue].join(" · ")
-                    }
-                    aria-label="Assigned event"
-                    placeholder={loading ? "Loading…" : "No assigned events"}
-                    disabled={!events.length || verifying}
-                    value={selectedEventId || undefined}
-                    onValueChange={selectEvent}
-                  >
-                    {events.map((ev) => (
-                      <FestivalOption value={ev._id} key={ev._id}>
-                        {ev.gate} · {ev.title} · {ev.venue}
-                      </FestivalOption>
-                    ))}
-                  </FestivalSelect>
+                  {loading ? (
+                    <Skeleton width="52%" height={36} />
+                  ) : (
+                    <FestivalSelect
+                      className="scanner-event"
+                      title={
+                        selectedEvent &&
+                        [selectedEvent.title, selectedEvent.venue].join(" · ")
+                      }
+                      aria-label="Assigned event"
+                      placeholder="No assigned events"
+                      disabled={!events.length || verifying}
+                      value={selectedEventId || undefined}
+                      onValueChange={selectEvent}
+                    >
+                      {events.map((ev) => (
+                        <FestivalOption value={ev._id} key={ev._id}>
+                          {ev.gate} · {ev.title} · {ev.venue}
+                        </FestivalOption>
+                      ))}
+                    </FestivalSelect>
+                  )}
                 </div>
 
                 <div
@@ -660,7 +710,13 @@ export function GateScannerPage() {
                     }
                     className="pe-primary"
                   >
-                    {verifying ? "Checking…" : "Verify & Check In"}
+                    {verifying ? (
+                      <>
+                        <ButtonSpinner size={13} /> Checking…
+                      </>
+                    ) : (
+                      "Verify & Check In"
+                    )}
                   </button>
                 </form>
 
@@ -679,13 +735,17 @@ export function GateScannerPage() {
                       onClick={cameraActive ? stopCamera : () => startCamera()}
                       className="pe-primary scanner-start-btn"
                     >
-                      {cameraStarting
-                        ? "Starting…"
-                        : cameraActive
-                          ? "Stop Camera"
-                          : "Start Camera"}
+                      {cameraStarting ? (
+                        <>
+                          <ButtonSpinner /> Starting…
+                        </>
+                      ) : cameraActive ? (
+                        "Stop Camera"
+                      ) : (
+                        "Start Camera"
+                      )}
                     </button>
-                    <button
+                    <AsyncButton
                       type="button"
                       className="scanner-expand"
                       disabled={!hasTorch}
@@ -696,22 +756,24 @@ export function GateScannerPage() {
                       }
                       aria-pressed={torchOn}
                       onClick={toggleTorch}
+                      icon={
+                        <svg
+                          viewBox="0 0 24 24"
+                          width="14"
+                          height="14"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg>
+                      }
                     >
-                      <svg
-                        viewBox="0 0 24 24"
-                        width="14"
-                        height="14"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                      </svg>
                       {torchOn ? "Flash ON" : "Flash OFF"}
-                    </button>
+                    </AsyncButton>
                   </div>
                   <FestivalSelect
                     aria-label="Camera device"
@@ -776,9 +838,13 @@ export function GateScannerPage() {
                         </svg>
                         <div>
                           <strong>
-                            {selectedEventId
-                              ? "Ready to Verify"
-                              : "Select an Event"}
+                            {loading ? (
+                              <Skeleton width={110} height={20} />
+                            ) : selectedEventId ? (
+                              "Ready to Verify"
+                            ) : (
+                              "Select an Event"
+                            )}
                           </strong>
                           <span>
                             Scan a student QR code or enter a pass code manually
@@ -869,7 +935,9 @@ export function GateScannerPage() {
                       View All
                     </Link>
                   </div>
-                  {recentScans.length === 0 ? (
+                  {loadingGate ? (
+                    <SkeletonLines label="Loading recent scans…" height={44} />
+                  ) : recentScans.length === 0 ? (
                     <div className="pe-empty-inline">
                       <div className="pe-empty-icon" aria-hidden="true">
                         <svg

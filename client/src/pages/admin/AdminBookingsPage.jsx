@@ -2,7 +2,16 @@ import React, { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "../../utils/toast";
 import { Layout } from "../../components/layout/Layout";
-import { FestivalSelect, FestivalOption } from "../../components/ui/FestivalSelect";
+import {
+  FestivalSelect,
+  FestivalOption,
+} from "../../components/ui/FestivalSelect";
+import {
+  AsyncButton,
+  DirectoryStatsSkeleton,
+  Skeleton,
+  TableSkeletonRows,
+} from "../../components/ui/Skeleton";
 import { useApi } from "../../hooks/useApi";
 import { apiFetch } from "../../api/client";
 import { formatINR } from "../../utils/format";
@@ -138,63 +147,69 @@ export function AdminBookingsPage() {
             </p>
           </div>
           <div className="admin-dir-actions">
-            <button
+            <AsyncButton
               type="button"
               className="pe-primary admin-dir-export"
               onClick={exportCsv}
+              icon={
+                <svg
+                  viewBox="0 0 24 24"
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+              }
             >
-              <svg
-                viewBox="0 0 24 24"
-                width="15"
-                height="15"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
               Export CSV
-            </button>
+            </AsyncButton>
           </div>
         </header>
 
-        <section className="admin-dir-kpis" aria-label="Booking metrics">
-          <article className="admin-dir-kpi">
-            <div className="admin-dir-kpi-top">
-              <span>Total Bookings</span>
-            </div>
-            <strong>{summary.totalBookings.toLocaleString("en-IN")}</strong>
-            <small>{formatINR(summary.totalValue)} total value</small>
-          </article>
-          <article className="admin-dir-kpi">
-            <div className="admin-dir-kpi-top">
-              <span>Confirmed</span>
-            </div>
-            <strong>{summary.confirmed.toLocaleString("en-IN")}</strong>
-            <small>{confirmRate}% confirmation rate</small>
-          </article>
-          <article className="admin-dir-kpi">
-            <div className="admin-dir-kpi-top">
-              <span>Total Revenue</span>
-            </div>
-            <strong>
-              {summary.totalRevenue ? formatINR(summary.totalRevenue) : "₹0"}
-            </strong>
-            <small>Processed via Razorpay</small>
-          </article>
-          <article className="admin-dir-kpi">
-            <div className="admin-dir-kpi-top">
-              <span>Cancelled</span>
-            </div>
-            <strong>{summary.cancelled.toLocaleString("en-IN")}</strong>
-            <small>Cancelled bookings</small>
-          </article>
-        </section>
+        {loading ? (
+          <DirectoryStatsSkeleton bookings />
+        ) : (
+          <section className="admin-dir-kpis" aria-label="Booking metrics">
+            <article className="admin-dir-kpi">
+              <div className="admin-dir-kpi-top">
+                <span>Total Bookings</span>
+              </div>
+              <strong>{summary.totalBookings.toLocaleString("en-IN")}</strong>
+              <small>{formatINR(summary.totalValue)} total value</small>
+            </article>
+            <article className="admin-dir-kpi">
+              <div className="admin-dir-kpi-top">
+                <span>Confirmed</span>
+              </div>
+              <strong>{summary.confirmed.toLocaleString("en-IN")}</strong>
+              <small>{confirmRate}% confirmation rate</small>
+            </article>
+            <article className="admin-dir-kpi">
+              <div className="admin-dir-kpi-top">
+                <span>Total Revenue</span>
+              </div>
+              <strong>
+                {summary.totalRevenue ? formatINR(summary.totalRevenue) : "₹0"}
+              </strong>
+              <small>Processed via Razorpay</small>
+            </article>
+            <article className="admin-dir-kpi">
+              <div className="admin-dir-kpi-top">
+                <span>Cancelled</span>
+              </div>
+              <strong>{summary.cancelled.toLocaleString("en-IN")}</strong>
+              <small>Cancelled bookings</small>
+            </article>
+          </section>
+        )}
 
         <section className="admin-dir-filters" aria-label="Filter bookings">
           <label className="admin-dir-search">
@@ -321,18 +336,22 @@ export function AdminBookingsPage() {
               </thead>
               <tbody>
                 {loading && (
-                  <tr>
-                    <td
-                      colSpan={9}
-                      style={{
-                        textAlign: "center",
-                        padding: 32,
-                        color: "var(--muted)",
-                      }}
-                    >
-                      Loading bookings…
-                    </td>
-                  </tr>
+                  <TableSkeletonRows
+                    rows={6}
+                    columns={9}
+                    label="Loading bookings…"
+                    cellWidths={[
+                      "72%",
+                      "78%",
+                      "70%",
+                      "52%",
+                      "64%",
+                      "54%",
+                      "58%",
+                      "58%",
+                      "50%",
+                    ]}
+                  />
                 )}
                 {!loading && !bookings.length && (
                   <tr>
@@ -452,9 +471,13 @@ export function AdminBookingsPage() {
             </table>
           </div>
           <footer className="admin-dir-foot">
-            <span>
-              Showing {startItem}–{endItem} of {pagination.total} bookings
-            </span>
+            {loading ? (
+              <Skeleton width={160} height={15} />
+            ) : (
+              <span>
+                Showing {startItem}–{endItem} of {pagination.total} bookings
+              </span>
+            )}
             <div className="admin-dir-pager">
               <button
                 type="button"

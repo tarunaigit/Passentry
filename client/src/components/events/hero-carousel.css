@@ -1,0 +1,574 @@
+/* Smooth 3D circular ring hero carousel keeping Passentry's clean card UI */
+
+@keyframes hero-card-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-block: 24px 6px;
+  isolation: isolate;
+}
+
+/* Single soft orange -> pink -> violet ambient aura */
+.hero-carousel::before {
+  content: "";
+  position: absolute;
+  inset: -4% -6% 4% -6%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 46% 48% at 32% 38%, rgba(255, 162, 108, 0.28), transparent 72%),
+    radial-gradient(ellipse 48% 50% at 68% 62%, rgba(128, 92, 242, 0.22), transparent 72%),
+    radial-gradient(ellipse 38% 38% at 54% 40%, rgba(232, 108, 152, 0.2), transparent 70%);
+  filter: blur(20px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.dark .hero-carousel::before {
+  background:
+    radial-gradient(ellipse 46% 48% at 32% 38%, rgba(242, 130, 82, 0.2), transparent 72%),
+    radial-gradient(ellipse 48% 50% at 68% 62%, rgba(122, 92, 242, 0.25), transparent 72%),
+    radial-gradient(ellipse 38% 38% at 54% 40%, rgba(214, 96, 146, 0.16), transparent 70%);
+}
+
+.hero-carousel-stage {
+  --pan-x: 0;
+  --pan-y: 0;
+  position: relative;
+  width: 100%;
+  min-height: 468px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  touch-action: pan-y;
+}
+
+.hero-carousel-card {
+  position: absolute;
+  width: min(344px, 68%);
+  border-radius: 20px;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  color: var(--ink);
+  box-shadow: 0 18px 40px -20px rgba(24, 22, 56, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, -18%, -260px) scale(0.58);
+  z-index: 0;
+  transition:
+    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.5s ease,
+    box-shadow 0.45s ease,
+    filter 0.45s ease;
+  will-change: transform, opacity;
+}
+
+.dark .hero-carousel-card {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 22px 46px -18px rgba(5, 5, 22, 0.72);
+}
+
+/* Front focal card (offset 0) */
+.hero-carousel-card[data-slot="active"] {
+  opacity: 1;
+  pointer-events: auto;
+  animation: hero-card-float 5.2s ease-in-out infinite;
+  transform: translate3d(
+      calc(var(--pan-x) * 6px),
+      calc(14px + var(--pan-y) * 5px),
+      0
+    )
+    rotateY(calc(var(--pan-x) * 2deg))
+    scale(1);
+  z-index: 4;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--sheet), var(--sheet)) padding-box,
+    linear-gradient(135deg, #7451ee 0%, #d4659e 50%, #f48653 100%) border-box;
+  box-shadow:
+    0 26px 56px -20px rgba(92, 58, 200, 0.32),
+    0 8px 20px -10px rgba(24, 22, 56, 0.16);
+}
+
+.dark .hero-carousel-card[data-slot="active"] {
+  box-shadow:
+    0 28px 56px -18px rgba(8, 6, 30, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Immediate left & right (offset -1 / +1) */
+.hero-carousel-card[data-slot="prev"] {
+  opacity: 0.76;
+  pointer-events: auto;
+  transform: translate3d(
+      calc(-56% + var(--pan-x) * -4px),
+      calc(2px + var(--pan-y) * -2px),
+      -80px
+    )
+    rotateY(10deg)
+    scale(0.84);
+  z-index: 3;
+  cursor: pointer;
+}
+
+.hero-carousel-card[data-slot="next"] {
+  opacity: 0.76;
+  pointer-events: auto;
+  transform: translate3d(
+      calc(56% + var(--pan-x) * -4px),
+      calc(2px + var(--pan-y) * -2px),
+      -80px
+    )
+    rotateY(-10deg)
+    scale(0.84);
+  z-index: 3;
+  cursor: pointer;
+}
+
+.hero-carousel-card[data-slot="prev"]:hover {
+  opacity: 0.96;
+  transform: translate3d(-53%, -2px, -60px) rotateY(7deg) scale(0.87);
+}
+
+.hero-carousel-card[data-slot="next"]:hover {
+  opacity: 0.96;
+  transform: translate3d(53%, -2px, -60px) rotateY(-7deg) scale(0.87);
+}
+
+/* Second ring far left & far right (offset -2 / +2) — recessed higher behind */
+.hero-carousel-card[data-slot="far-prev"] {
+  opacity: 0.34;
+  filter: blur(0.6px);
+  pointer-events: auto;
+  transform: translate3d(-80%, -56px, -180px) rotateY(16deg) scale(0.66);
+  z-index: 2;
+  cursor: pointer;
+}
+
+.hero-carousel-card[data-slot="far-next"] {
+  opacity: 0.34;
+  filter: blur(0.6px);
+  pointer-events: auto;
+  transform: translate3d(80%, -56px, -180px) rotateY(-16deg) scale(0.66);
+  z-index: 2;
+  cursor: pointer;
+}
+
+.hero-carousel-card[data-slot="far-prev"]:hover {
+  opacity: 0.62;
+  filter: none;
+}
+
+.hero-carousel-card[data-slot="far-next"]:hover {
+  opacity: 0.62;
+  filter: none;
+}
+
+/* Back center orbit slot (offset ±3) */
+.hero-carousel-card[data-slot="back"] {
+  opacity: 0.2;
+  filter: blur(1.2px);
+  pointer-events: none;
+  transform: translate3d(0, -78px, -240px) scale(0.6);
+  z-index: 1;
+}
+
+.hero-carousel:hover .hero-carousel-card {
+  animation-play-state: paused;
+}
+
+.hero-carousel-media {
+  position: relative;
+  border-radius: 13px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #141729;
+}
+
+.hero-carousel-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-carousel-cat {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.92);
+  color: #3d2fa0;
+  backdrop-filter: blur(6px);
+}
+
+.hero-carousel-card[data-slot="active"] .hero-carousel-cat {
+  background: linear-gradient(105deg, #6545eb 0%, #c05aa6 55%, #f07b48 100%);
+  color: #fff;
+}
+
+.hero-carousel-seats {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 650;
+  background: rgba(255, 255, 255, 0.95);
+  color: #16182c;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.hero-carousel-seats i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a34a;
+  flex-shrink: 0;
+}
+
+.hero-carousel-seats[data-closed="true"] i {
+  background: #9ca3af;
+}
+
+.hero-carousel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-inline: 2px;
+}
+
+.hero-carousel-date {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-carousel-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-carousel-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-carousel-entry {
+  margin-top: 6px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: var(--soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hero-carousel-entry strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hero-carousel-entry small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.hero-carousel-entry b {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.hero-carousel-cta {
+  margin-top: 2px;
+  width: 100%;
+  min-height: 43px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-decoration: none;
+}
+
+.hero-carousel-side-footer {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hero-carousel-side-footer b {
+  font-size: 15px;
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.hero-carousel-side-footer a {
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hero-carousel-side-footer a:hover {
+  border-color: var(--action);
+  color: var(--action);
+}
+
+.hero-carousel-nav {
+  position: absolute;
+  top: 52%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px -6px rgba(24, 22, 56, 0.2);
+  opacity: 0.8;
+  cursor: pointer;
+  transition:
+    opacity 0.18s ease,
+    transform 0.14s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.hero-carousel:hover .hero-carousel-nav,
+.hero-carousel-nav:focus-visible {
+  opacity: 1;
+}
+
+.hero-carousel-nav:hover {
+  border-color: color-mix(in srgb, var(--action) 42%, var(--rule));
+  color: var(--action);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.hero-carousel-nav--prev {
+  left: -8px;
+}
+
+.hero-carousel-nav--next {
+  right: -8px;
+}
+
+.hero-carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.hero-carousel-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 28%, transparent);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition:
+    width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.25s ease;
+}
+
+.hero-carousel-dot[aria-current="true"] {
+  width: 24px;
+  background: linear-gradient(95deg, #6545eb 0%, #c05aa6 52%, #f07b48 100%);
+}
+
+.hero-carousel-empty {
+  width: min(340px, 90%);
+  padding: 30px 24px;
+  border-radius: 20px;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  text-align: center;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  box-shadow: var(--panel-shadow);
+}
+
+.hero-carousel-empty h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.hero-carousel-empty p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* Tablet */
+@media (max-width: 1180px) {
+  .hero-carousel-stage {
+    min-height: 440px;
+  }
+  .hero-carousel-card {
+    width: min(308px, 66%);
+  }
+  .hero-carousel-card[data-slot="prev"] {
+    transform: translate3d(-46%, 2px, -80px) rotateY(8deg) scale(0.81);
+  }
+  .hero-carousel-card[data-slot="next"] {
+    transform: translate3d(46%, 2px, -80px) rotateY(-8deg) scale(0.81);
+  }
+  .hero-carousel-card[data-slot="far-prev"] {
+    transform: translate3d(-64%, -46px, -180px) rotateY(14deg) scale(0.62);
+    opacity: 0.24;
+  }
+  .hero-carousel-card[data-slot="far-next"] {
+    transform: translate3d(64%, -46px, -180px) rotateY(-14deg) scale(0.62);
+    opacity: 0.24;
+  }
+  .hero-carousel-nav--prev {
+    left: -2px;
+  }
+  .hero-carousel-nav--next {
+    right: -2px;
+  }
+}
+
+/* Small tablet / phone — keep 3-card ring peek cleanly inside viewport */
+@media (max-width: 680px) {
+  .hero-carousel {
+    padding-top: 16px;
+  }
+  .hero-carousel-stage {
+    min-height: 404px;
+    overflow: hidden;
+  }
+  .hero-carousel-card {
+    width: min(268px, 72%);
+    padding: 11px;
+    border-radius: 16px;
+    gap: 8px;
+  }
+  .hero-carousel-title {
+    font-size: 16px;
+  }
+  .hero-carousel-date,
+  .hero-carousel-meta {
+    font-size: 11.5px;
+  }
+  .hero-carousel-entry {
+    padding: 8px 10px;
+  }
+  .hero-carousel-cta {
+    min-height: 38px;
+    font-size: 13px;
+  }
+  .hero-carousel-card[data-slot="prev"] {
+    opacity: 0.56;
+    transform: translate3d(-40%, 4px, -70px) scale(0.78);
+  }
+  .hero-carousel-card[data-slot="next"] {
+    opacity: 0.56;
+    transform: translate3d(40%, 4px, -70px) scale(0.78);
+  }
+  .hero-carousel-card[data-slot="far-prev"],
+  .hero-carousel-card[data-slot="far-next"],
+  .hero-carousel-card[data-slot="back"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .hero-carousel-nav {
+    width: 30px;
+    height: 30px;
+    opacity: 0.9;
+  }
+  .hero-carousel-nav--prev {
+    left: 4px;
+  }
+  .hero-carousel-nav--next {
+    right: 4px;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-carousel-stage {
+    min-height: 378px;
+  }
+  .hero-carousel-card {
+    width: 74%;
+  }
+  .hero-carousel-card[data-slot="prev"] {
+    opacity: 0.44;
+    transform: translate3d(-34%, 4px, -70px) scale(0.74);
+  }
+  .hero-carousel-card[data-slot="next"] {
+    opacity: 0.44;
+    transform: translate3d(34%, 4px, -70px) scale(0.74);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-carousel-card,
+  .hero-carousel-dot,
+  .hero-carousel-nav {
+    transition: none;
+    animation: none !important;
+  }
+}

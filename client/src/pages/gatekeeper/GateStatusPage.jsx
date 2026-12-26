@@ -3,6 +3,10 @@ import { Link } from "react-router-dom";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { Layout } from "../../components/layout/Layout";
 import { PortalIcon } from "../../components/ui/PortalIcon";
+import {
+  ButtonSpinner,
+  GateStatusSkeleton,
+} from "../../components/ui/Skeleton";
 import { useApi } from "../../hooks/useApi";
 import { formatISTDateTime } from "../../utils/format";
 import "./gate-status.css";
@@ -347,6 +351,10 @@ function GateDirectory({ events, onClose }) {
 
 export function GateStatusPage() {
   const { data, error, loading, refetch } = useApi("/api/scanner/overview");
+  const [manualRefresh, setManualRefresh] = useState(false);
+  useEffect(() => {
+    if (!loading) setManualRefresh(false);
+  }, [loading]);
   const [directory, setDirectory] = useState(false);
   useEffect(() => {
     const refresh = () => {
@@ -384,7 +392,10 @@ export function GateStatusPage() {
             <button
               className="gs-refresh"
               disabled={loading}
-              onClick={refetch}
+              onClick={() => {
+                setManualRefresh(true);
+                refetch();
+              }}
               aria-label="Refresh gate status"
               title={
                 data
@@ -392,12 +403,16 @@ export function GateStatusPage() {
                   : "Refresh gate status"
               }
             >
-              <PortalIcon name="reset" size={15} />
+              {manualRefresh && loading ? (
+                <ButtonSpinner size={13} />
+              ) : (
+                <PortalIcon name="reset" size={15} />
+              )}
               {data ? (
                 <time dateTime={data.now}>
                   Updated {updateTime.format(new Date(data.now))} IST
                 </time>
-              ) : loading ? (
+              ) : manualRefresh && loading ? (
                 "Updating…"
               ) : (
                 "Refresh"
@@ -406,17 +421,23 @@ export function GateStatusPage() {
             {available && (
               <>
                 <button
+                  className="secondary-action"
                   aria-haspopup="dialog"
                   onClick={() => setDirectory(true)}
                 >
                   {icon("map")}Gate Directory
                 </button>
-                <button onClick={() => exportReport(data)}>
+                <button
+                  className="secondary-action"
+                  onClick={() => exportReport(data)}
+                >
                   {icon("download")}Export CSV
                 </button>
               </>
             )}
-            <Link to="/scanner#scanner">{icon("qr_code_scanner")}Scanner</Link>
+            <Link to="/scanner#scanner" className="pe-primary">
+              {icon("qr_code_scanner")}Scanner
+            </Link>
           </div>
         </header>
         {error && (
@@ -424,7 +445,7 @@ export function GateStatusPage() {
             Could not load gate activity. Use Refresh to try again.
           </div>
         )}
-        {!data && loading && <p role="status">Loading gate activity…</p>}
+        {!data && loading && <GateStatusSkeleton />}
         {data && !available && (
           <EmptyState
             heading="Gate assignments"

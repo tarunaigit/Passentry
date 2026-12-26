@@ -1,5 +1,10 @@
 import { useMenuDismiss } from "../../hooks/useMenuDismiss";
-import { GroupContext, InvitationBell } from "../offers/GroupInvitations";
+import { ButtonSpinner, Skeleton } from "../ui/Skeleton";
+import {
+  GroupContext,
+  InvitationPanel,
+  useInvitationFeed,
+} from "../offers/GroupInvitations";
 import { useApi } from "../../hooks/useApi";
 import { useRefresh } from "../../hooks/useRefresh";
 import { FestivalHeading } from "./FestivalHeading";
@@ -79,37 +84,95 @@ function ThemeButton({ onSelect }) {
   );
 }
 
-function GuestOptions() {
+function NavbarOptions({ studentId, feed, showHelp = true, onOpen }) {
   const [open, setOpen] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);
   const root = useRef(null);
   const trigger = useRef(null);
+  const invitationState = useInvitationFeed(
+    feed,
+    studentId,
+    open && showNotifications,
+  );
+  const count = studentId ? invitationState.count : 0;
+
+  useEffect(() => {
+    if (!open) setShowNotifications(false);
+  }, [open]);
+
   const close = () => {
     setOpen(false);
+    setShowNotifications(false);
     trigger.current?.focus();
   };
 
   useMenuDismiss(open, setOpen, root, trigger);
+
+  const label = studentId
+    ? `Menu${count ? `, ${count} notifications` : ""}`
+    : "Theme and help";
 
   return (
     <div className="guest-options" ref={root}>
       <button
         ref={trigger}
         type="button"
-        className="header-icon"
-        aria-label="Theme and help"
+        className="header-icon navbar-options-trigger"
+        aria-label={label}
         aria-expanded={open}
-        aria-controls={open ? "guest-options-panel" : undefined}
-        onClick={() => setOpen((value) => !value)}
+        aria-controls={
+          open
+            ? showNotifications
+              ? "invitation-list"
+              : "guest-options-panel"
+            : undefined
+        }
+        onClick={() => {
+          if (!open) onOpen?.();
+          setOpen((value) => !value);
+        }}
       >
         <PortalIcon name="menu" size={21} />
+        {count > 0 && !open && (
+          <b className="nav-menu-count" aria-hidden="true">
+            {count > 99 ? "99+" : count}
+          </b>
+        )}
       </button>
-      {open && (
-        <div id="guest-options-panel" className="guest-options-panel">
-          <ThemeButton onSelect={close} />
-          <Link to="/help" onClick={() => setOpen(false)}>
-            <PortalIcon name="support" size={19} /> Help Center
-          </Link>
-        </div>
+      {open && showNotifications && studentId && feed ? (
+        <InvitationPanel
+          feed={feed}
+          invitationState={invitationState}
+          onBack={() => setShowNotifications(false)}
+        />
+      ) : (
+        open && (
+          <div id="guest-options-panel" className="guest-options-panel">
+            <ThemeButton onSelect={close} />
+            {studentId && feed && (
+              <button
+                type="button"
+                onClick={() => {
+                  feed.refetch();
+                  setShowNotifications(true);
+                }}
+              >
+                <PortalIcon name="bell" size={19} />
+                Notifications
+                {count > 0 && (
+                  <b className="nav-menu-badge">
+                    {count > 99 ? "99+" : count}
+                  </b>
+                )}
+              </button>
+            )}
+            {showHelp && (
+              <Link to="/help" onClick={() => setOpen(false)}>
+                <PortalIcon name="support" size={19} /> Help Center
+              </Link>
+            )}
+          </div>
+        )
       )}
     </div>
   );
@@ -118,6 +181,8 @@ function GuestOptions() {
 export function Layout({
   children,
   className = "",
+  pending = false,
+  pendingRole,
   hideFooter = false,
   hideHeader = false,
   hideMobileBottomNav = false,
@@ -132,6 +197,7 @@ export function Layout({
   headerRight = null,
 }) {
   const { user, logout } = useAuth();
+  const [loggingOut, setLoggingOut] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const profile = useRef(null);
   const profileTrigger = useRef(null);
@@ -143,13 +209,15 @@ export function Layout({
     location.pathname === "/tickets"
       ? "/api/groups/my"
       : "/api/groups/my?view=invitations";
-  const groups = useApi(studentId ? groupPath : null, {}, [studentId]);
+  const groups = useApi(studentId && !pending ? groupPath : null, {}, [
+    studentId,
+  ]);
   const waitingForPayment = groups.data?.groups.some(
     (g) => !g.owner && g.state !== "booked" && g.response === "confirmed",
   );
   useRefresh(
     groups.refetch,
-    Boolean(studentId),
+    Boolean(studentId) && !pending,
     waitingForPayment ? 5000 : 15000,
   );
   const navigationType = useNavigationType();
@@ -168,16 +236,20 @@ export function Layout({
   }, [sectionId, sectionReady, location.hash, location.key, navigationType]);
 
   const isHome = !cover && location.pathname === "/";
-  const navLinks = ROLE_NAV[user ? user.role : "guest"] || ROLE_NAV.guest;
+  // A protected route can show its navigation while the session is resolving.
+  const navRole = user?.role || pendingRole || "guest";
+  const navLinks = ROLE_NAV[navRole] || ROLE_NAV.guest;
 
-  const studentView = !user || user.role === "student";
+  const studentView = navRole === "guest" || navRole === "student";
   const desktopLinks = studentView
     ? [
         { to: "/explore", label: "Explore Fests" },
         { to: "/schedule", label: "Schedule" },
         { to: "/perks", label: "Student Perks" },
         { to: "/planner", label: "Smart Planner" },
-        ...(user ? [{ to: "/tickets", label: "My Passes" }] : []),
+        ...(navRole === "student"
+          ? [{ to: "/tickets", label: "My Passes" }]
+          : []),
       ]
     : navLinks;
   const currentTab = location.pathname.startsWith("/events/")
@@ -202,7 +274,7 @@ export function Layout({
         <span className="pass-brand">Passentry</span>
         {(!studentView || headerBadge) && (
           <span className="pass-subtitle">
-            {headerBadge || (user.role === "admin" ? "Admin" : "Gate crew")}
+            {headerBadge || (navRole === "admin" ? "Admin" : "Gate crew")}
           </span>
         )}
       </span>
@@ -211,7 +283,7 @@ export function Layout({
 
   return (
     <div
-      data-role={user?.role || "guest"}
+      data-role={navRole}
       className={`min-h-screen flex flex-col festival-board ${isHome ? "festival-home" : cover ? "festival-cover" : "festival-inner"} ${className}`}
     >
       {!hideHeader && (
@@ -236,7 +308,7 @@ export function Layout({
             {hideCoverBack ? (
               <div className={brandClass}>{brandContent}</div>
             ) : (
-              <Link to={roleHome(user)} className={brandClass}>
+              <Link to={roleHome({ role: navRole })} className={brandClass}>
                 {brandContent}
               </Link>
             )}
@@ -265,24 +337,6 @@ export function Layout({
             )}
 
             <div className="header-actions flex items-center gap-2 lg:gap-3 shrink-0">
-              {studentId && !cover && (
-                <InvitationBell
-                  studentId={studentId}
-                  key={location.key}
-                  feed={groups}
-                  onOpen={() => setMenuOpen(false)}
-                />
-              )}
-              {!cover && studentId && !isHome && !contextualBack && (
-                <Link
-                  className="mobile-help lg:hidden"
-                  to="/help"
-                  aria-label="Help"
-                  title="Student Help Center"
-                >
-                  <PortalIcon name="support" size={19} />
-                </Link>
-              )}
               {headerRight && <div className="lg:hidden">{headerRight}</div>}
 
               {cover ? (
@@ -291,6 +345,8 @@ export function Layout({
                     Back home
                   </Link>
                 )
+              ) : pendingRole && !user ? (
+                <Skeleton width={36} height={36} variant="circle" />
               ) : user ? (
                 <div className="relative profile-control" ref={profile}>
                   <button
@@ -302,69 +358,57 @@ export function Layout({
                     className="inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-full"
                   >
                     <div className="w-9 h-9 rounded-full bg-brand-cobalt text-white flex items-center justify-center font-bold text-label-md">
-                      {user.initials || user.name.charAt(0)}
+                      {loggingOut ? (
+                        <ButtonSpinner />
+                      ) : (
+                        user.initials || user.name.charAt(0)
+                      )}
                     </div>
                   </button>
                   {menuOpen && (
-                    <div className="board-user-menu absolute right-0 mt-2 w-64 rounded border border-[var(--rule)] bg-[var(--sheet)] text-[var(--ink)] overflow-hidden flex flex-col z-50">
-                      <div className="p-3 border-b border-[var(--rule)] bg-[var(--soft)]">
-                        <p className="text-label-lg font-bold text-light-on-surface dark:text-dark-on-surface">
-                          {user.name}
-                        </p>
-                        <p className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
-                          {user.email}
-                        </p>
-                        <div className="flex flex-wrap items-center gap-1.5 mt-2">
-                          <span className="px-2 py-0.5 festival-badge bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container text-label-sm capitalize">
-                            {user.role}
-                          </span>
-                        </div>
+                    <div className="board-user-menu">
+                      <div className="board-user-header">
+                        <p className="board-user-name">{user.name}</p>
+                        <p className="board-user-email">{user.email}</p>
+                        <span className="board-user-role capitalize">
+                          {user.role}
+                        </span>
                       </div>
-                      <div className="flex flex-col">
+                      <div className="board-user-list">
                         {user.role === "student" && (
                           <Link
                             to={"/tickets"}
                             onClick={() => setMenuOpen(false)}
-                            className="board-user-item px-3.5 py-2.5 text-body-md flex items-center justify-between"
+                            className="board-user-item"
                           >
-                            <span>My tickets</span>
-                            <span
-                              aria-hidden="true"
-                              className="font-mono text-mono-sm"
-                            >
-                              →
-                            </span>
+                            <PortalIcon name="ticket" size={19} />
+                            My tickets
                           </Link>
                         )}
                         <Link
                           to={"/legal"}
                           onClick={() => setMenuOpen(false)}
-                          className="board-user-item px-3.5 py-2.5 text-body-md flex items-center justify-between"
+                          className="board-user-item"
                         >
-                          <span>Privacy and Terms</span>
-                          <span
-                            aria-hidden="true"
-                            className="font-mono text-mono-sm"
-                          >
-                            →
-                          </span>
+                          <PortalIcon name="shield" size={19} />
+                          Privacy and Terms
                         </Link>
                         <button
                           type="button"
                           onClick={async () => {
                             setMenuOpen(false);
-                            await logout();
-                            navigate("/");
+                            setLoggingOut(true);
+                            try {
+                              await logout();
+                              navigate("/");
+                            } finally {
+                              setLoggingOut(false);
+                            }
                           }}
-                          className="board-user-item w-full text-left px-3.5 py-2.5 text-body-md flex items-center justify-between"
+                          className="board-user-item"
                         >
-                          <span>Log out</span>
-                          <span
-                            aria-hidden="true"
-                            className="font-mono text-mono-sm"
-                          >
-                            →
-                          </span>
+                          <PortalIcon name="logout" size={19} />
+                          Log out
                         </button>
                       </div>
                     </div>
@@ -376,7 +420,17 @@ export function Layout({
                 </Link>
               )}
 
-              {!user ? <GuestOptions key={location.key} /> : <ThemeButton />}
+              {studentView ? (
+                <NavbarOptions
+                  key={location.key}
+                  studentId={studentId}
+                  feed={groups}
+                  showHelp={studentView}
+                  onOpen={() => setMenuOpen(false)}
+                />
+              ) : (
+                <ThemeButton />
+              )}
             </div>
           </div>
         </header>
@@ -396,7 +450,7 @@ export function Layout({
         (studentView ? (
           <FestivalFooter brand={brandContent} />
         ) : (
-          <WorkspaceFooter user={user} />
+          <WorkspaceFooter role={navRole} />
         ))}
 
       {/* Mobile Bottom Tab Bar */}
@@ -470,25 +524,24 @@ function FestivalFooter({ brand }) {
       ["All Events", "/explore"],
     ],
     [
-      "For Organizers",
-      ["Host a Fest", "/#host"],
-      ["Organizer Strategy", "/planner?mode=organizer"],
-      ["Festival Schedule", "/schedule"],
-      ["Entry Guidelines", "/help"],
+      "My Bookings",
+      ["My Passes", "/tickets"],
+      ["Group Bookings", "/tickets?tab=groups"],
+      ["Order History", "/tickets?tab=orders"],
+      ["Past Fests", "/tickets?tab=past"],
     ],
     [
       "Student Perks",
       ["Active Offers", "/perks#active-offers"],
       ["Free Events", "/explore?price=free&available=1"],
       ["Smart Planner", "/planner"],
-      ["My Passes", "/tickets"],
+      ["Festival Schedule", "/schedule"],
     ],
     [
       "Support",
       ["Help Center", "/help"],
-      ["Order History", "/tickets?tab=orders"],
-      ["Privacy Policy", "/legal#privacy-note"],
-      ["Terms of Use", "/legal#terms-of-use"],
+      ["Contact Us", "/contact"],
+      ["Privacy & Terms", "/legal"],
     ],
   ];
   return (
@@ -508,9 +561,6 @@ function FestivalFooter({ brand }) {
                 {label}
               </Link>
             ))}
-            {heading === "Support" && (
-              <a href="mailto:support@passentry.com">Contact Us</a>
-            )}
           </div>
         ))}
       </div>
@@ -523,14 +573,14 @@ function FestivalFooter({ brand }) {
   );
 }
 
-function WorkspaceFooter({ user }) {
+function WorkspaceFooter({ role }) {
   return (
     <footer className="workspace-footer">
       <div className="festival-width">
         <div className="workspace-credit">
           <img src="/icon.svg" alt="" width="20" height="20" />
           <strong>Passentry</strong>
-          <span>{user.role === "admin" ? "Admin" : "Gatekeeper"}</span>
+          <span>{role === "admin" ? "Admin" : "Gatekeeper"}</span>
         </div>
         <p
           className="workspace-copyright"

@@ -1,5 +1,10 @@
 import { ResponsiveTabs } from "../../components/ui/ResponsiveTabs";
 import { EmptyState } from "../../components/ui/EmptyState";
+import {
+  AsyncButton,
+  TicketPassSkeletonGrid,
+  OrderHistorySkeleton,
+} from "../../components/ui/Skeleton";
 import { toast } from "../../utils/toast";
 import React, { useEffect, useState, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -167,7 +172,9 @@ function TicketWallet() {
     ["active", "Active Passes (" + active.length + ")", "/tickets"],
     [
       "groups",
-      "Group Bookings (" + pendingGroups.length + ")",
+      groupState?.loading && !groupState.data
+        ? "Group Bookings"
+        : `Group Bookings (${pendingGroups.length})`,
       "/tickets?tab=groups",
     ],
     ["past", "Past Fests (" + history.length + ")", "/tickets?tab=past"],
@@ -190,7 +197,7 @@ function TicketWallet() {
           Browse More Fests
         </Link>
       </header>
-      {loading && <p role="status">Loading passes…</p>}
+      {loading && <TicketPassSkeletonGrid view={view} />}
       {!loading && loadFailed && (
         <button className="secondary-action" onClick={() => loadTickets()}>
           Retry loading tickets
@@ -252,7 +259,7 @@ function TicketWallet() {
 
 function OrderHistory() {
   const { data, loading, error, refetch } = useApi("/api/orders/my");
-  if (loading) return <p>Loading orders…</p>;
+  if (loading) return <OrderHistorySkeleton count={3} />;
   if (error)
     return (
       <button className="secondary-action" onClick={refetch}>
@@ -436,7 +443,7 @@ function DigitalPass({ ticket, user, download }) {
             {ev.category || "Campus"} ·{" "}
             {isFree
               ? "Free Student Entry (×1)"
-              : "Student All-Access Pass (×1)"}
+              : "Event Ticket (×1)"}
           </p>
           <ul className="qr-pass-meta">
             <li>
@@ -499,23 +506,29 @@ function DigitalPass({ ticket, user, download }) {
       </div>
       <footer className="qr-pass-footer">
         {!pending && !expired && (
-          <button type="button" className="qr-copy-btn" onClick={copyCode}>
-            <svg
-              viewBox="0 0 24 24"
-              width="15"
-              height="15"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="9" y="9" width="13" height="13" rx="2" />
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-            </svg>
+          <AsyncButton
+            type="button"
+            className="qr-copy-btn"
+            onClick={copyCode}
+            icon={
+              <svg
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+            }
+          >
             Copy Pass Code
-          </button>
+          </AsyncButton>
         )}
         {expired ? (
           ticket.checkedInAt ? (
@@ -532,16 +545,18 @@ function DigitalPass({ ticket, user, download }) {
             Complete Payment
           </Link>
         ) : (
-          <button
+          <AsyncButton
             type="button"
             className="qr-dark-btn"
             onClick={() => download(ticket)}
+            icon={
+              <span className="material-symbols-outlined" aria-hidden="true">
+                download
+              </span>
+            }
           >
-            <span className="material-symbols-outlined" aria-hidden="true">
-              download
-            </span>
             Download PDF
-          </button>
+          </AsyncButton>
         )}
       </footer>
       {!pending && !expired && (

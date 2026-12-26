@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   eventDateIST,
-  festivalDays,
   hasOpenPasses,
   eventStatus,
 } from "../../utils/festivalDays";
@@ -12,6 +11,7 @@ import { FestivalSelect, FestivalOption } from "../ui/FestivalSelect";
 import { PassShowcase, featuredEvent } from "./PassShowcase";
 import { EventPoster } from "./EventPoster";
 import { EmptyState } from "../ui/EmptyState";
+import { EventCardSkeletonGrid, Skeleton } from "../ui/Skeleton";
 
 export const categories = [
   "Tech",
@@ -145,12 +145,12 @@ function CampusEvents({ events, loading, error, refetch }) {
             </FestivalSelect>
           </div>
           <Link to={filter ? "/explore?category=" + filter : "/explore"}>
-            View all ({matching.length}){" "}
+            View all{!loading && ` (${matching.length})`}{" "}
             <PortalIcon name="external" size={14} />
           </Link>
         </div>
         {loading ? (
-          <p role="status">Loading campus events…</p>
+          <EventCardSkeletonGrid count={6} label="Loading campus events" />
         ) : error ? (
           <button className="secondary-action" onClick={refetch}>
             Retry loading events
@@ -258,9 +258,7 @@ export function FestivalHome({ expanded, listing }) {
   }, []);
   const { data, error, refetch } = listing;
   const events = (data?.events || []).filter((ev) => ev.status !== "Cancelled");
-  const days = festivalDays([
-    ...new Set(events.map((ev) => eventDateIST(ev.startsAt))),
-  ]);
+  const days = [...new Set(events.map((event) => eventDateIST(event.startsAt)))];
   const isLive = events.some(
     (event) =>
       ["Published", "Sold out"].includes(eventStatus(event, now)) &&
@@ -268,7 +266,7 @@ export function FestivalHome({ expanded, listing }) {
       now < Date.parse(event.endsAt),
   );
   const bookingOpen = events.some((event) => hasOpenPasses(event, now));
-  const seasonYear = days[0]?.key.slice(0, 4);
+  const seasonYear = days[0]?.slice(0, 4);
   const seasonLabel = [
     "Elysium",
     seasonYear,
@@ -278,7 +276,7 @@ export function FestivalHome({ expanded, listing }) {
     .join(" ");
   const popular = [...events].sort(
     (a, b) =>
-      Number(hasOpenPasses(b)) - Number(hasOpenPasses(a)) ||
+      Number(hasOpenPasses(b, now)) - Number(hasOpenPasses(a, now)) ||
       Number(b.status === "Published") - Number(a.status === "Published") ||
       Number(!!b.featured) - Number(!!a.featured) ||
       b.bookedCount - a.bookedCount,
@@ -301,7 +299,7 @@ export function FestivalHome({ expanded, listing }) {
             ) : (
               <PortalIcon name="calendar" size={14} />
             )}
-            {seasonLabel}
+            {listing.loading ? "Festival Schedule" : seasonLabel}
           </Link>
           <h1>
             Your Campus Fest
@@ -309,9 +307,8 @@ export function FestivalHome({ expanded, listing }) {
             Season. <span>Sorted.</span>
           </h1>
           <p>
-            <span>Your ticketing hub for Elysium. </span>Book passes for live
-            concerts, hackathons, workshops and cultural nights with QR entry at
-            the gate.
+            Explore the full lineup, plan your festival days and book a separate
+            QR ticket for each event.
           </p>
           <div className="landing-ctas">
             <Link className="pe-primary" to="/explore">
@@ -323,7 +320,24 @@ export function FestivalHome({ expanded, listing }) {
           </div>
         </div>
         <div className="showcase-slot">
-          <PassShowcase highlight={highlight} events={events} />
+          {listing.loading ? (
+            <div
+              className="hero-carousel"
+              role="status"
+              aria-busy="true"
+              aria-label="Loading featured events"
+            >
+              <div className="hero-carousel-stage" aria-hidden="true">
+                <Skeleton
+                  width="min(352px, 74%)"
+                  height={440}
+                  radius={20}
+                />
+              </div>
+            </div>
+          ) : (
+            <PassShowcase events={popular} highlight={highlight} />
+          )}
         </div>
       </section>
       {!expanded && (

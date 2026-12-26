@@ -3,6 +3,7 @@ import { toast } from "../../utils/toast";
 import { apiFetch } from "../../api/client";
 import { FestivalSelect, FestivalOption } from "../ui/FestivalSelect";
 import { benefit, money } from "./Offers";
+import { ButtonSpinner } from "../ui/Skeleton";
 
 export function GroupBooking({
   eventId,
@@ -13,6 +14,7 @@ export function GroupBooking({
   onSize,
   user,
   refresh,
+  refreshing,
   price,
   available,
   login,
@@ -20,7 +22,12 @@ export function GroupBooking({
 }) {
   const [selected, setSelected] = useState([]);
   const [entry, setEntry] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [manualRefresh, setManualRefresh] = useState(false);
+  React.useEffect(() => {
+    if (!refreshing) setManualRefresh(false);
+  }, [refreshing]);
+  const [pending, setPending] = useState(null);
+  const busy = pending !== null;
   const sizes = Array.from(
     new Set(
       groups.flatMap((g) =>
@@ -31,14 +38,14 @@ export function GroupBooking({
       ),
     ),
   ).sort((a, b) => a - b);
-  async function action(fn) {
-    setBusy(true);
+  async function action(name, fn) {
+    setPending(name);
     try {
       await fn();
     } catch (err) {
       toast.error(err.message);
     } finally {
-      setBusy(false);
+      setPending(null);
     }
   }
   function add(e) {
@@ -47,7 +54,7 @@ export function GroupBooking({
     if (!identifier || selected.length >= size - 1) return;
     if (selected.some((v) => v.toLowerCase() === identifier.toLowerCase()))
       return toast.error("Already added.");
-    action(async () => {
+    action("add", async () => {
       await apiFetch("/api/groups/lookup", {
         method: "POST",
         body: JSON.stringify({ identifier }),
@@ -57,7 +64,7 @@ export function GroupBooking({
     });
   }
   function invite() {
-    action(async () => {
+    action("invite", async () => {
       await apiFetch("/api/groups", {
         method: "POST",
         body: JSON.stringify({ eventId, demoCycleId, participants: selected }),
@@ -68,7 +75,7 @@ export function GroupBooking({
     });
   }
   function cancel() {
-    action(async () => {
+    action("cancel", async () => {
       await apiFetch("/api/groups/" + group._id, { method: "DELETE" });
       toast.info("Invitations cancelled.");
       refresh();
@@ -169,15 +176,23 @@ export function GroupBooking({
               </p>
               {group.state === "inviting" && (
                 <div className="offer-actions">
-                  <button className="link-action" onClick={refresh}>
-                    Refresh status
+                  <button
+                    className="link-action"
+                    onClick={() => {
+                      setManualRefresh(true);
+                      refresh();
+                    }}
+                  >
+                    {manualRefresh && refreshing && <ButtonSpinner />} Refresh
+                    status
                   </button>
                   <button
                     className="link-action"
                     disabled={busy}
                     onClick={cancel}
                   >
-                    Cancel invitations
+                    {pending === "cancel" && <ButtonSpinner />} Cancel
+                    invitations
                   </button>
                 </div>
               )}
@@ -217,7 +232,7 @@ export function GroupBooking({
                       className="secondary-action"
                       disabled={busy || !entry.trim()}
                     >
-                      Add
+                      {pending === "add" && <ButtonSpinner />} Add
                     </button>
                   </div>
                 </form>
@@ -233,13 +248,17 @@ export function GroupBooking({
                 }
                 onClick={invite}
               >
-                {busy
-                  ? "Checking…"
-                  : "Send invitations (" +
-                    selected.length +
-                    "/" +
-                    (size - 1) +
-                    ")"}
+                {pending === "invite" ? (
+                  <>
+                    <ButtonSpinner size={13} /> Checking…
+                  </>
+                ) : (
+                  "Send invitations (" +
+                  selected.length +
+                  "/" +
+                  (size - 1) +
+                  ")"
+                )}
               </button>
             </>
           )}

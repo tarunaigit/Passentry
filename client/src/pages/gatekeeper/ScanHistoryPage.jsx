@@ -2,8 +2,16 @@ import { ResponsiveTabs } from "../../components/ui/ResponsiveTabs";
 import React, { useEffect, useState } from "react";
 import { Layout } from "../../components/layout/Layout";
 import { EmptyState } from "../../components/ui/EmptyState";
-import { FestivalSelect, FestivalOption } from "../../components/ui/FestivalSelect";
+import {
+  FestivalSelect,
+  FestivalOption,
+} from "../../components/ui/FestivalSelect";
 import { PortalIcon } from "../../components/ui/PortalIcon";
+import {
+  MetricSkeleton,
+  Skeleton,
+  TableSkeletonRows,
+} from "../../components/ui/Skeleton";
 import { useApi } from "../../hooks/useApi";
 import { buildPageItems } from "../../utils/pagination";
 import "./scan-history.css";
@@ -121,10 +129,11 @@ export function ScanHistoryPage() {
     page,
     limit: 10,
   });
-  const { data, loading, error, refetch } = useApi(
-    "/api/scanner/logs?" + query,
-    { delay: 180 },
-  );
+  const path = "/api/scanner/logs?" + query;
+  const { data, loading, error, refetch, dataPath } = useApi(path, {
+    delay: 180,
+  });
+  const pending = !error && dataPath !== path;
   const update = (patch) => {
     setFilters((prev) => ({ ...prev, ...patch }));
     setPage(1);
@@ -168,7 +177,13 @@ export function ScanHistoryPage() {
             {outcomes.map(([key, label]) => (
               <div key={key} data-outcome={key}>
                 <strong>
-                  {data ? (counts[key] || 0).toLocaleString("en-IN") : "—"}
+                  {pending ? (
+                    <MetricSkeleton />
+                  ) : data ? (
+                    (counts[key] || 0).toLocaleString("en-IN")
+                  ) : (
+                    "—"
+                  )}
                 </strong>
                 <span>{key === "all" ? "Total scans" : label}</span>
               </div>
@@ -205,21 +220,25 @@ export function ScanHistoryPage() {
             onChange={(result) => update({ result })}
             options={outcomes.map(([key, label]) => [
               key,
-              label + " (" + (counts[key] || 0) + ")",
+              pending ? label : `${label} (${counts[key] || 0})`,
             ])}
           />
-          <FestivalSelect
-            aria-label="Event"
-            value={filters.eventId}
-            onValueChange={(v) => update({ eventId: v })}
-          >
-            <FestivalOption value="all">All events</FestivalOption>
-            {events.data?.events.map((ev) => (
-              <FestivalOption key={ev._id} value={ev._id}>
-                {ev.title} · {ev.gate}
-              </FestivalOption>
-            ))}
-          </FestivalSelect>
+          {events.loading ? (
+            <Skeleton height={38} />
+          ) : (
+            <FestivalSelect
+              aria-label="Event"
+              value={filters.eventId}
+              onValueChange={(v) => update({ eventId: v })}
+            >
+              <FestivalOption value="all">All events</FestivalOption>
+              {events.data?.events.map((ev) => (
+                <FestivalOption key={ev._id} value={ev._id}>
+                  {ev.title} · {ev.gate}
+                </FestivalOption>
+              ))}
+            </FestivalSelect>
+          )}
           <FestivalSelect
             aria-label="Time range"
             value={filters.hours}
@@ -254,8 +273,34 @@ export function ScanHistoryPage() {
               onAction={refetch}
               actionLabel="Try again"
             />
-          ) : !data ? (
-            <p role="status">Loading scans…</p>
+          ) : pending ? (
+            <table aria-label="Scan history">
+              <thead>
+                <tr>
+                  {[
+                    "Timestamp",
+                    "Student & roll ID",
+                    "Pass code",
+                    "Event & gate",
+                    "Status",
+                    "Actions",
+                  ].map((title) => (
+                    <th scope="col" key={title}>
+                      {title}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                <TableSkeletonRows
+                  rowClass="history-line"
+                  rows={6}
+                  columns={6}
+                  label="Loading scans…"
+                  cellWidths={["68%", "76%", "58%", "72%", "56%", "46%"]}
+                />
+              </tbody>
+            </table>
           ) : !logs.length ? (
             <EmptyState
               title={filtered ? "No matching scans" : "No scans yet"}

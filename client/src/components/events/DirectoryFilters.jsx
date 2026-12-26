@@ -40,6 +40,7 @@ export function DirectoryFilters({
   reset,
   sortOptions,
   resultCount,
+  loading,
 }) {
   const venues = [...new Set(events.map((e) => e.venue))].sort();
   // The highest price includes every event, which Any Price already covers.
@@ -50,6 +51,7 @@ export function DirectoryFilters({
   return (
     <>
       <EventCategoryTabs
+        loading={loading}
         events={events}
         selected={filters.categories}
         onChange={(categories) => update({ categories })}
@@ -69,6 +71,7 @@ export function DirectoryFilters({
             />
           </label>
           <EventCategorySelect
+            loading={loading}
             events={events}
             value={filters.categories[0]}
             onChange={(key) => update({ categories: key ? [key] : [] })}

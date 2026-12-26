@@ -481,42 +481,38 @@
   grid-template-columns: 112px minmax(0, 1fr);
   gap: 14px;
   background: var(--sheet);
-  border: 1.5px solid #e1e3f0;
-  border-left: 3.5px solid #6c47ef;
+  border: 1px solid var(--rule);
   border-radius: 12px;
   padding: 12px;
   box-shadow:
-    0 3px 0 #e6e8f4,
-    0 10px 24px -12px rgba(24, 24, 56, 0.14);
+    0 2px 0 color-mix(in srgb, var(--rule) 75%, transparent),
+    0 8px 22px -12px rgba(24, 24, 56, 0.16);
   transition:
     border-color 0.16s ease,
     transform 0.14s ease,
     box-shadow 0.16s ease;
 }
 .dark .active-offer-card {
-  background: #14172b;
-  border-color: rgba(255, 255, 255, 0.11);
-  border-left-color: #9e82ff;
+  background: var(--sheet);
+  border-color: rgba(255, 255, 255, 0.12);
   box-shadow:
-    0 3px 0 rgba(0, 0, 0, 0.35),
-    0 10px 24px -10px rgba(0, 0, 0, 0.55);
+    0 2px 0 rgba(0, 0, 0, 0.32),
+    0 10px 24px -10px rgba(0, 0, 0, 0.52);
 }
 .active-offer-card:hover {
-  border-color: color-mix(in srgb, var(--action) 48%, var(--rule));
-  border-left-color: #f06d42;
+  border-color: color-mix(in srgb, var(--action) 42%, var(--rule));
   transform: translateY(-2px);
   box-shadow:
-    0 4px 0 #dcd8fa,
-    0 16px 30px -12px rgba(98, 56, 243, 0.2);
+    0 4px 0 color-mix(in srgb, var(--action) 14%, var(--rule)),
+    0 14px 28px -12px rgba(24, 24, 56, 0.22);
 }
 .dark .active-offer-card:hover {
-  background: #191d36;
+  background: #20253c;
   border-color: color-mix(
     in srgb,
-    var(--action) 55%,
+    var(--action) 48%,
     rgba(255, 255, 255, 0.16)
   );
-  border-left-color: #ff996d;
 }
 
 .active-offer-poster {

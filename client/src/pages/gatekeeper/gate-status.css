@@ -52,20 +52,21 @@
 .gs-title {
   gap: 14px;
 }
-.gs-actions :is(button, a) {
+.gs-actions :is(button.secondary-action, a.pe-primary) {
+  min-height: 40px;
+  height: 40px;
+  padding: 0 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.gs-actions button.secondary-action {
+  color: var(--ink);
+}
+.gs-actions button.gs-refresh {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 9px 13px;
-  font-size: 13px;
-  background: var(--sheet);
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  color: var(--ink);
-  font-weight: 600;
-  box-shadow: 0 2px 5px #22244408;
-}
-.gs-actions button.gs-refresh {
   background: none;
   border: 0;
   color: var(--muted);
@@ -81,12 +82,6 @@
 .gs-refresh svg {
   flex: none;
 }
-.gs-actions a {
-  background: var(--accent);
-  color: white;
-  border-color: transparent;
-}
-.gs-actions :is(button, a):not(.gs-refresh):hover,
 .gs-metric:hover {
   border-color: var(--action);
   box-shadow: 0 3px 12px #523dba14;

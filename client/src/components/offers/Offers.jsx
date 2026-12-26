@@ -7,6 +7,10 @@ import { formatISTDateTime } from "../../utils/format";
 import { PortalIcon } from "../ui/PortalIcon";
 import { EventPoster } from "../events/EventPoster";
 import { EmptyState } from "../ui/EmptyState";
+import {
+  GroupInboxSkeleton,
+  OffersColumnsSkeleton,
+} from "../ui/Skeleton";
 import "./offers.css";
 
 export const money = (paise) =>
@@ -164,7 +168,7 @@ export function Offers() {
         Retry loading offers
       </button>
     );
-  if (!data && loading) return <p role="status">Checking available offers…</p>;
+  if (!data && loading) return <OffersColumnsSkeleton />;
   return (
     <div className="offer-columns" id="offers">
       {Object.keys(kinds).map((kind) => {
@@ -268,6 +272,9 @@ export function GroupInbox({ view, onBookingChange }) {
         Retry loading group bookings
       </button>
     );
+  if (!data && !error) {
+    return <GroupInboxSkeleton count={history ? 1 : 2} />;
+  }
   if (!owned.length) {
     if (view !== "groups") return null;
     return (

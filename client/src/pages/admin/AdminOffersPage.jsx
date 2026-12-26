@@ -2,10 +2,24 @@ import { ResponsiveTabs } from "../../components/ui/ResponsiveTabs";
 import React, { useState } from "react";
 import { toast } from "../../utils/toast";
 import { Layout } from "../../components/layout/Layout";
-import { FestivalSelect, FestivalOption } from "../../components/ui/FestivalSelect";
-import { benefit, kinds, money, useRefresh } from "../../components/offers/Offers";
+import {
+  FestivalSelect,
+  FestivalOption,
+} from "../../components/ui/FestivalSelect";
+import {
+  benefit,
+  kinds,
+  money,
+  useRefresh,
+} from "../../components/offers/Offers";
 import { useChoiceMenu } from "../../hooks/useChoiceMenu";
 import { PortalIcon } from "../../components/ui/PortalIcon";
+import {
+  ButtonSpinner,
+  FormSkeleton,
+  Skeleton,
+  TableSkeletonRows,
+} from "../../components/ui/Skeleton";
 import { useApi } from "../../hooks/useApi";
 import { apiFetch } from "../../api/client";
 import { toISTInputValue } from "../../utils/format";
@@ -332,7 +346,13 @@ function OfferEditor({ offer, events, offers, save, close, busy }) {
             style={{ height: 36, padding: "0 18px", fontSize: 13 }}
             disabled={busy || !selectableEvents.length}
           >
-            {busy ? "Saving…" : "Save Offer"}
+            {busy ? (
+              <>
+                <ButtonSpinner size={13} /> Saving…
+              </>
+            ) : (
+              "Save Offer"
+            )}
           </button>
         </div>
       </form>
@@ -484,7 +504,10 @@ export default function AdminOffersPage() {
   const [status, setStatus] = useState("");
   const [type, setType] = useState("");
   const [editing, setEditing] = useState(null);
-  const [busy, setBusy] = useState(false);
+  const [action, setAction] = useState(null);
+  const busy = action !== null;
+  const loadingOffers = loading && !data;
+  const loadingForms = loadingOffers || (catalog.loading && !catalog.data);
   const [deleting, setDeleting] = useState(null);
   const [conflictModalOpen, setConflictModalOpen] = useState(false);
   const [conflictPicks, setConflictPicks] = useState({});
@@ -563,7 +586,7 @@ export default function AdminOffersPage() {
   const claimedCount = offers.reduce((sum, o) => sum + (o.redeemed || 0), 0);
 
   async function save(path, method, body) {
-    setBusy(true);
+    setAction(method === "POST" ? body.kind : method + path);
     try {
       await apiFetch(endpoint + path, { method, body: JSON.stringify(body) });
       toast.success(method === "DELETE" ? "Offer deleted." : "Offer saved.");
@@ -572,12 +595,12 @@ export default function AdminOffersPage() {
     } catch (err) {
       toast.error(err.message);
     } finally {
-      setBusy(false);
+      setAction(null);
     }
   }
 
   async function resolveConflict(eventId, kind, keepOfferId) {
-    setBusy(true);
+    setAction(`resolve-${eventId}-${kind}`);
     try {
       await apiFetch(endpoint + "/resolve-duplicates", {
         method: "POST",
@@ -590,7 +613,7 @@ export default function AdminOffersPage() {
     } catch (err) {
       toast.error(err.message);
     } finally {
-      setBusy(false);
+      setAction(null);
     }
   }
 
@@ -715,9 +738,13 @@ export default function AdminOffersPage() {
             </p>
           </div>
           <div className="offers-head-actions">
-            <span className="offers-live-pill">
-              {liveCount} Live · {claimedCount} Claimed
-            </span>
+            {loadingOffers ? (
+              <Skeleton width={152} height={38} radius={9} />
+            ) : (
+              <span className="offers-live-pill">
+                {liveCount} Live · {claimedCount} Claimed
+              </span>
+            )}
           </div>
         </header>
 
@@ -768,66 +795,78 @@ export default function AdminOffersPage() {
                   </svg>
                 </span>
               </div>
-              <EventPicker
-                label="Eligible Paid Events"
-                events={earlyEligibleEvents}
-                selected={ebSelected}
-                setSelected={setEbSelected}
-                takenMap={takenEarly}
-              />
-              <div className="offers-form-grid">
-                <label className="offers-field">
-                  Discount (% off)
-                  <input
-                    type="number"
-                    min="1"
-                    max="100"
-                    required
-                    value={ebPercent}
-                    onChange={(e) => setEbPercent(e.target.value)}
+              {loadingForms ? (
+                <FormSkeleton label="Loading offer fields…" />
+              ) : (
+                <>
+                  <EventPicker
+                    label="Eligible Paid Events"
+                    events={earlyEligibleEvents}
+                    selected={ebSelected}
+                    setSelected={setEbSelected}
+                    takenMap={takenEarly}
                   />
-                </label>
-                <label className="offers-field">
-                  Ticket Limit
-                  <input
-                    type="number"
-                    min="1"
-                    placeholder="Unlimited"
-                    value={ebLimit}
-                    onChange={(e) => setEbLimit(e.target.value)}
-                  />
-                </label>
-              </div>
-              <label className="offers-field">
-                Discount Ends (IST)
-                <input
-                  type="datetime-local"
-                  required
-                  min={toISTInputValue(Date.now())}
-                  max={ebMaxMs ? toISTInputValue(ebMaxMs) : undefined}
-                  value={ebEnd}
-                  onChange={(e) => setEbEnd(e.target.value)}
-                />
-                {ebMaxMs && (
-                  <small
-                    style={{
-                      color: "var(--muted)",
-                      fontSize: 11.5,
-                      marginTop: 4,
-                    }}
+                  <div className="offers-form-grid">
+                    <label className="offers-field">
+                      Discount (% off)
+                      <input
+                        type="number"
+                        min="1"
+                        max="100"
+                        required
+                        value={ebPercent}
+                        onChange={(e) => setEbPercent(e.target.value)}
+                      />
+                    </label>
+                    <label className="offers-field">
+                      Ticket Limit
+                      <input
+                        type="number"
+                        min="1"
+                        placeholder="Unlimited"
+                        value={ebLimit}
+                        onChange={(e) => setEbLimit(e.target.value)}
+                      />
+                    </label>
+                  </div>
+                  <label className="offers-field">
+                    Discount Ends (IST)
+                    <input
+                      type="datetime-local"
+                      required
+                      min={toISTInputValue(Date.now())}
+                      max={ebMaxMs ? toISTInputValue(ebMaxMs) : undefined}
+                      value={ebEnd}
+                      onChange={(e) => setEbEnd(e.target.value)}
+                    />
+                    {ebMaxMs && (
+                      <small
+                        style={{
+                          color: "var(--muted)",
+                          fontSize: 11.5,
+                          marginTop: 4,
+                        }}
+                      >
+                        Latest end time (halfway through registration) &middot;{" "}
+                        {fmtISTShort(ebMaxMs)} IST
+                      </small>
+                    )}
+                  </label>
+                  <button
+                    type="submit"
+                    className="offers-publish-btn"
+                    disabled={busy || !paidEvents.length}
                   >
-                    Latest end time (halfway through registration) &middot;{" "}
-                    {fmtISTShort(ebMaxMs)} IST
-                  </small>
-                )}
-              </label>
-              <button
-                type="submit"
-                className="offers-publish-btn"
-                disabled={busy || !paidEvents.length}
-              >
-                {busy ? "Publishing…" : "Publish Early Bird Offer"}
-              </button>
+                    {action === "early" ? (
+                      <>
+                        <ButtonSpinner size={13} /> Publishing…
+                      </>
+                    ) : (
+                      "Publish Early Bird Offer"
+                    )}
+                  </button>
+                </>
+              )}
             </form>
 
             <form className="offers-card" onSubmit={publishGroup}>
@@ -862,47 +901,59 @@ export default function AdminOffersPage() {
                   </svg>
                 </span>
               </div>
-              <EventPicker
-                label="Eligible Paid Events"
-                events={paidEvents}
-                selected={grSelected}
-                setSelected={setGrSelected}
-                takenMap={takenGroup}
-              />
-              <div className="offers-tiers">
-                <span style={{ fontSize: 12.5, fontWeight: 650 }}>
-                  Group Size (Fixed)
-                </span>
-                <div className="offers-tier-row">
-                  <div className="offers-tier-group">
-                    <span className="offers-tier-fixed">
-                      3 or more students
+              {loadingForms ? (
+                <FormSkeleton label="Loading offer fields…" />
+              ) : (
+                <>
+                  <EventPicker
+                    label="Eligible Paid Events"
+                    events={paidEvents}
+                    selected={grSelected}
+                    setSelected={setGrSelected}
+                    takenMap={takenGroup}
+                  />
+                  <div className="offers-tiers">
+                    <span style={{ fontSize: 12.5, fontWeight: 650 }}>
+                      Group Size (Fixed)
                     </span>
+                    <div className="offers-tier-row">
+                      <div className="offers-tier-group">
+                        <span className="offers-tier-fixed">
+                          3 or more students
+                        </span>
+                      </div>
+                      <span className="offers-tier-arrow" aria-hidden="true">
+                        →
+                      </span>
+                      <div className="offers-tier-group">
+                        <input
+                          type="number"
+                          min="1"
+                          max="100"
+                          required
+                          aria-label="Discount percent"
+                          value={grPercent}
+                          onChange={(e) => setGrPercent(e.target.value)}
+                        />
+                        <span>% OFF</span>
+                      </div>
+                    </div>
                   </div>
-                  <span className="offers-tier-arrow" aria-hidden="true">
-                    →
-                  </span>
-                  <div className="offers-tier-group">
-                    <input
-                      type="number"
-                      min="1"
-                      max="100"
-                      required
-                      aria-label="Discount percent"
-                      value={grPercent}
-                      onChange={(e) => setGrPercent(e.target.value)}
-                    />
-                    <span>% OFF</span>
-                  </div>
-                </div>
-              </div>
-              <button
-                type="submit"
-                className="offers-publish-btn"
-                disabled={busy || !paidEvents.length}
-              >
-                {busy ? "Publishing…" : "Publish Group Offer"}
-              </button>
+                  <button
+                    type="submit"
+                    className="offers-publish-btn"
+                    disabled={busy || !paidEvents.length}
+                  >
+                    {action === "group" ? (
+                      <>
+                        <ButtonSpinner size={13} /> Publishing…
+                      </>
+                    ) : (
+                      "Publish Group Offer"
+                    )}
+                  </button>
+                </>
+              )}
             </form>
           </section>
 
@@ -958,9 +1009,19 @@ export default function AdminOffersPage() {
                   value={type || "all"}
                   onChange={(key) => setType(key === "all" ? "" : key)}
                   options={[
-                    ["all", "All (" + offers.length + ")"],
-                    ["early", "Early Bird (" + earlyCount + ")"],
-                    ["group", "Group Squad (" + groupCount + ")"],
+                    ["all", loadingOffers ? "All" : `All (${offers.length})`],
+                    [
+                      "early",
+                      loadingOffers
+                        ? "Early Bird"
+                        : `Early Bird (${earlyCount})`,
+                    ],
+                    [
+                      "group",
+                      loadingOffers
+                        ? "Group Squad"
+                        : `Group Squad (${groupCount})`,
+                    ],
                   ]}
                 />
                 <FestivalSelect
@@ -1026,19 +1087,21 @@ export default function AdminOffersPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {loading && !data && (
-                    <tr>
-                      <td
-                        colSpan={7}
-                        style={{
-                          textAlign: "center",
-                          padding: 28,
-                          color: "var(--muted)",
-                        }}
-                      >
-                        Loading offers…
-                      </td>
-                    </tr>
+                  {loadingOffers && (
+                    <TableSkeletonRows
+                      rows={5}
+                      columns={7}
+                      label="Loading offers…"
+                      cellWidths={[
+                        "72%",
+                        "56%",
+                        "62%",
+                        "48%",
+                        "52%",
+                        "56%",
+                        "54%",
+                      ]}
+                    />
                   )}
                   {(!loading || data) && !filtered.length && (
                     <tr>
@@ -1096,7 +1159,9 @@ export default function AdminOffersPage() {
                           </span>
                         </td>
                         <td style={{ fontWeight: 650, color: "var(--ink)" }}>
-                          {!names.length ? (
+                          {catalog.loading ? (
+                            <Skeleton height={16} />
+                          ) : !names.length ? (
                             "No events"
                           ) : names.length <= 2 || isExpanded ? (
                             <>
@@ -1177,6 +1242,7 @@ export default function AdminOffersPage() {
                             <button
                               type="button"
                               className="offers-toggle"
+                              aria-busy={action === "PATCH/" + o._id}
                               data-on={!!o.active}
                               disabled={busy}
                               aria-label={
@@ -1200,7 +1266,11 @@ export default function AdminOffersPage() {
                                   active: !o.active,
                                 });
                               }}
-                            />
+                            >
+                              {action === "PATCH/" + o._id && (
+                                <ButtonSpinner size={14} />
+                              )}
+                            </button>
                             <span
                               className={`admin-pill ${
                                 o.state === "Active"
@@ -1346,7 +1416,13 @@ export default function AdminOffersPage() {
                     setDeleting(null);
                   }}
                 >
-                  {busy ? "Deleting…" : "Delete Offer"}
+                  {busy ? (
+                    <>
+                      <ButtonSpinner size={13} /> Deleting…
+                    </>
+                  ) : (
+                    "Delete Offer"
+                  )}
                 </button>
               </div>
             </div>
@@ -1426,6 +1502,9 @@ export default function AdminOffersPage() {
                             setConflictModalOpen(false);
                         }}
                       >
+                        {action === `resolve-${c.eventId}-${c.kind}` && (
+                          <ButtonSpinner />
+                        )}{" "}
                         Keep Selected
                       </button>
                     </div>

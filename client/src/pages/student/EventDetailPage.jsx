@@ -1,6 +1,18 @@
 import { ResponsiveTabs } from "../../components/ui/ResponsiveTabs";
+import {
+  AsyncButton,
+  ButtonSpinner,
+  MetricSkeleton,
+  SkeletonLines,
+  EventDetailSkeleton,
+  OfferPricingSkeleton,
+} from "../../components/ui/Skeleton";
 import { GroupBooking } from "../../components/offers/GroupBooking";
-import { PriceSummary, useRefresh, money } from "../../components/offers/Offers";
+import {
+  PriceSummary,
+  useRefresh,
+  money,
+} from "../../components/offers/Offers";
 import { EventPoster } from "../../components/events/EventPoster";
 import { useApi } from "../../hooks/useApi";
 import { PortalIcon } from "../../components/ui/PortalIcon";
@@ -48,6 +60,7 @@ export function EventDetailPage() {
   const [receipt, setReceipt] = useState(null);
   const checkoutSuccess = Boolean(receipt);
   const [submitting, setSubmitting] = useState(false);
+  const [verifying, setVerifying] = useState(false);
 
   const loadEvent = async (signal) => {
     setLoading(true);
@@ -267,6 +280,7 @@ export function EventDetailPage() {
   };
 
   const completePayment = async (payment) => {
+    setVerifying(true);
     try {
       const verified = await apiFetch("/api/orders/verify", {
         method: "POST",
@@ -283,6 +297,8 @@ export function EventDetailPage() {
       setActiveOrder(null);
       toast.error(err.message || "Payment could not be verified.");
       await loadEvent();
+    } finally {
+      setVerifying(false);
     }
   };
 
@@ -302,6 +318,7 @@ export function EventDetailPage() {
   const lineUp = useApi(event ? "/api/events?view=catalog" : null, {}, [
     event?.demoCycleId,
   ]);
+  const pricingPending = preview.loading && !price && !activeOrder;
   const payable = activeOrder
     ? formatINR(activeOrder.amount)
     : price
@@ -328,12 +345,33 @@ export function EventDetailPage() {
     <button
       type="button"
       disabled={
-        submitting || unavailable || (!checkoutSuccess && !!user && !ready)
+        verifying ||
+        submitting ||
+        unavailable ||
+        (!checkoutSuccess && !!user && !ready)
       }
+      aria-busy={submitting || verifying || pricingPending}
+      aria-label={pricingPending ? "Checking pass price" : undefined}
       onClick={handleCheckout}
       className="fest-cta w-full py-3 px-3 text-label-lg disabled:opacity-50"
     >
-      {buttonText} <PortalIcon name="ticket" size={16} />
+      {verifying ? (
+        <>
+          <ButtonSpinner /> Verifying payment…
+        </>
+      ) : pricingPending && !submitting && !unavailable && !checkoutSuccess ? (
+        <>
+          <ButtonSpinner /> Checking price…
+        </>
+      ) : submitting ? (
+        <>
+          <ButtonSpinner size={14} /> {buttonText}
+        </>
+      ) : (
+        <>
+          {buttonText} <PortalIcon name="ticket" size={16} />
+        </>
+      )}
     </button>
   );
   return (
@@ -343,12 +381,7 @@ export function EventDetailPage() {
       hideMobileBottomNav
     >
       <main className="event-detail">
-        {loading && (
-          <div
-            className="h-48 rounded-md bg-[var(--soft)] animate-pulse"
-            aria-label="Loading event"
-          />
-        )}
+        {loading && <EventDetailSkeleton />}
         {!loading && loadFailed && (
           <button className="secondary-action" onClick={() => loadEvent()}>
             Retry loading event
@@ -400,6 +433,7 @@ export function EventDetailPage() {
                 key={id}
                 event={event}
                 schedule={lineUp.data?.events || [event]}
+                pending={!lineUp.data && !lineUp.error}
               />
               {phase === "Cancelled" ? (
                 <aside className="checkout-panel">
@@ -466,9 +500,6 @@ export function EventDetailPage() {
                       Retry pricing
                     </button>
                   )}
-                  {preview.loading && !price && (
-                    <p role="status">Checking offers…</p>
-                  )}
                   {groupMode && !checkoutSuccess && (
                     <>
                       {!preview.loading &&
@@ -495,6 +526,7 @@ export function EventDetailPage() {
                           onSize={setRequested}
                           user={user}
                           refresh={refreshBooking}
+                          refreshing={invitations.loading || preview.loading}
                           price={price}
                           next={preview.data?.nextTier}
                           available={priceReady && !invitations.loading}
@@ -504,23 +536,25 @@ export function EventDetailPage() {
                     </>
                   )}
                   <div className="pass-choice">
-                    <span>
-                      <PortalIcon
-                        name={
-                          price?.discount
-                            ? price.discount.kind === "group"
-                              ? "group"
-                              : "bolt"
-                            : "ticket"
-                        }
-                        size="1.12em"
-                      />{" "}
-                      {price?.discount
-                        ? price.discount.title.toUpperCase()
-                        : !event.price
-                          ? "FREE ENTRY"
-                          : "REGULAR ENTRY"}
-                    </span>
+                    {!pricingPending && (
+                      <span>
+                        <PortalIcon
+                          name={
+                            price?.discount
+                              ? price.discount.kind === "group"
+                                ? "group"
+                                : "bolt"
+                              : "ticket"
+                          }
+                          size="1.12em"
+                        />{" "}
+                        {price?.discount
+                          ? price.discount.title.toUpperCase()
+                          : !event.price
+                            ? "FREE ENTRY"
+                            : "REGULAR ENTRY"}
+                      </span>
+                    )}
                     <div>
                       <b>{event.category} Entry</b>
                       <strong>{formatINR(event.price)}</strong>
@@ -531,6 +565,7 @@ export function EventDetailPage() {
                     </p>
                     <p>Show your QR code and student ID at the gate.</p>
                   </div>
+                  {pricingPending && <OfferPricingSkeleton />}
                   {price && <PriceSummary price={price} />}
                   {price?.discount && !groupMode && (
                     <b className="offer-saving">
@@ -544,12 +579,13 @@ export function EventDetailPage() {
                         Held for{" "}
                         <Countdown expiresAt={activeOrder.holdExpiresAt} />
                       </span>
-                      <button
+                      <AsyncButton
                         className="link-action"
+                        disabled={verifying}
                         onClick={() => release(activeOrder)}
                       >
                         Release hold
-                      </button>
+                      </AsyncButton>
                     </div>
                   )}
                   {checkoutSuccess && groupMode && (
@@ -573,7 +609,7 @@ export function EventDetailPage() {
       {!loading && event && phase !== "Cancelled" && canBuy && (
         <div className="sticky-book lg:hidden">
           <div>
-            <b>{payable}</b>
+            <b>{pricingPending ? <MetricSkeleton digits={4} /> : payable}</b>
             {checkoutSuccess ? (
               <small>Confirmed</small>
             ) : (
@@ -596,7 +632,7 @@ export function EventDetailPage() {
   );
 }
 
-function EventSections({ event, schedule }) {
+function EventSections({ event, schedule, pending }) {
   const [selected, setSelected] = useState("Overview");
   const groups = new Map();
   for (const item of schedule) {
@@ -644,23 +680,27 @@ function EventSections({ event, schedule }) {
       {visible(1) && (
         <section>
           <h2>Festival Lineup &amp; Schedule</h2>
-          {[...groups.values()].map((item, i) => (
-            <Link
-              className="lineup-item"
-              to={"/events/" + item._id}
-              key={item._id}
-              aria-current={item._id === event._id ? "page" : undefined}
-            >
-              <span>
-                <b>
-                  DAY {i + 1} —{" "}
-                  {formatISTTimeOnly(item.startsAt).split(" · ")[0]}
-                </b>{" "}
-                · {item.title}
-              </span>
-              <small>{item.venue}</small>
-            </Link>
-          ))}
+          {pending ? (
+            <SkeletonLines height={36} label="Loading festival lineup…" />
+          ) : (
+            [...groups.values()].map((item, i) => (
+              <Link
+                className="lineup-item"
+                to={"/events/" + item._id}
+                key={item._id}
+                aria-current={item._id === event._id ? "page" : undefined}
+              >
+                <span>
+                  <b>
+                    DAY {i + 1} —{" "}
+                    {formatISTTimeOnly(item.startsAt).split(" · ")[0]}
+                  </b>{" "}
+                  · {item.title}
+                </span>
+                <small>{item.venue}</small>
+              </Link>
+            ))
+          )}
           <Link className="link-action" to="/schedule">
             Full schedule ↗
           </Link>

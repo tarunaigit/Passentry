@@ -2,8 +2,19 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "../../utils/toast";
 import { Layout } from "../../components/layout/Layout";
-import { FestivalSelect, FestivalOption } from "../../components/ui/FestivalSelect";
+import {
+  FestivalSelect,
+  FestivalOption,
+} from "../../components/ui/FestivalSelect";
 import { PortalIcon } from "../../components/ui/PortalIcon";
+import {
+  AdminDashboardSkeleton,
+  AsyncButton,
+  MetricSkeleton,
+  Skeleton,
+  SkeletonLines,
+  AdminActivitySkeleton,
+} from "../../components/ui/Skeleton";
 import { useApi } from "../../hooks/useApi";
 import { apiFetch } from "../../api/client";
 import { useAuth } from "../../context/AuthContext";
@@ -136,19 +147,19 @@ function RecentActivity({ eventFilter }) {
             Retry
           </button>
         ) : (
-          <span className="activity-live">
-            {data ? "Live updates" : "Connecting…"}
-          </span>
+          data && <span className="activity-live">Live updates</span>
         )}
       </div>
       {!data?.activity.length ? (
-        <p className="activity-empty" role="status">
-          {error
-            ? "Could not load activity."
-            : data
-              ? "New passes and check-ins will appear here."
-              : "Loading activity…"}
-        </p>
+        !error && !data ? (
+          <AdminActivitySkeleton rows={4} />
+        ) : (
+          <p className="activity-empty" role="status">
+            {error
+              ? "Could not load activity."
+              : "New passes and check-ins will appear here."}
+          </p>
+        )
       ) : (
         <table
           className="admin-activity-table"
@@ -326,42 +337,34 @@ export function AdminDashboardPage() {
                 <Link to="/admin/events/new" className="pe-primary">
                   + New event
                 </Link>
-                <button
+                <AsyncButton
                   type="button"
                   onClick={handleExportCsv}
                   className="secondary-action"
+                  icon={
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="15"
+                      height="15"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                  }
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="15"
-                    height="15"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
                   Export CSV
-                </button>
+                </AsyncButton>
               </div>
             </header>
 
-            {loading && (
-              <div className="admin-kpi-grid">
-                {[0, 1, 2, 3].map((i) => (
-                  <div
-                    key={i}
-                    className="admin-kpi-card"
-                    style={{ height: 132, opacity: 0.6 }}
-                  />
-                ))}
-              </div>
-            )}
+            {loading && <AdminDashboardSkeleton />}
 
             {!loading && loadFailed && (
               <button
@@ -461,11 +464,18 @@ export function AdminDashboardPage() {
                       </Link>
                     </div>
                     <p className="admin-kpi-value">
-                      {activeOffers.length.toLocaleString("en-IN")}
+                      {offersApi.loading ? (
+                        <MetricSkeleton />
+                      ) : (
+                        activeOffers.length.toLocaleString("en-IN")
+                      )}
                     </p>
                     <p className="admin-kpi-sub">
-                      {earlyOffers.length} Early Bird · {groupOffers.length}{" "}
-                      Group Squad
+                      {offersApi.loading ? (
+                        <Skeleton width="80%" height={14} />
+                      ) : (
+                        `${earlyOffers.length} Early Bird · ${groupOffers.length} Group Squad`
+                      )}
                     </p>
                     <div className="admin-kpi-bar">
                       <span
@@ -508,24 +518,30 @@ export function AdminDashboardPage() {
                       className="admin-quick-btn admin-quick-btn--warm"
                     >
                       <span>+ New Early Bird Discount</span>
-                      <span className="admin-quick-chip admin-quick-chip--warm">
-                        {earlyOffers[0]?.tiers?.[0]
-                          ? earlyOffers[0].tiers[0].mode === "percent"
-                            ? `${earlyOffers[0].tiers[0].value}% OFF`
-                            : `${formatINR(Math.round(earlyOffers[0].tiers[0].value / 100))} OFF`
-                          : "Configure"}
-                      </span>
+                      {!offersApi.loading && (
+                        <span className="admin-quick-chip admin-quick-chip--warm">
+                          {earlyOffers[0]?.tiers?.[0]
+                            ? earlyOffers[0].tiers[0].mode === "percent"
+                              ? `${earlyOffers[0].tiers[0].value}% OFF`
+                              : `${formatINR(Math.round(earlyOffers[0].tiers[0].value / 100))} OFF`
+                            : "Configure"}
+                        </span>
+                      )}
                     </Link>
                     <Link to="/admin/offers" className="admin-quick-btn">
                       <span>+ New Group Squad Discount</span>
-                      <span className="admin-quick-chip admin-quick-chip--violet">
-                        {groupOffers[0]?.minSize
-                          ? `${groupOffers[0].minSize} or more`
-                          : "Configure"}
-                      </span>
+                      {!offersApi.loading && (
+                        <span className="admin-quick-chip admin-quick-chip--violet">
+                          {groupOffers[0]?.minSize
+                            ? `${groupOffers[0].minSize} or more`
+                            : "Configure"}
+                        </span>
+                      )}
                     </Link>
                     <div className="admin-offer-list">
-                      {activeOffers.length === 0 ? (
+                      {offersApi.loading ? (
+                        <SkeletonLines label="Loading offers…" height={38} />
+                      ) : activeOffers.length === 0 ? (
                         <div
                           className="pe-empty-inline"
                           style={{ padding: "20px 12px" }}
@@ -613,7 +629,7 @@ export function AdminDashboardPage() {
                               {order.eventId?.title} · {formatINR(order.amount)}
                             </div>
                           </div>
-                          <button
+                          <AsyncButton
                             type="button"
                             className="secondary-action"
                             style={{
@@ -624,7 +640,7 @@ export function AdminDashboardPage() {
                             onClick={() => handleReverify(order._id)}
                           >
                             Re-verify &amp; Issue
-                          </button>
+                          </AsyncButton>
                         </div>
                       ))}
                     </article>

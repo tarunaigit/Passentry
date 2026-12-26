@@ -14,7 +14,8 @@ const tabs = [
   ["Sports", "Sports"],
 ];
 
-function categoriesWithCounts(events) {
+function categoriesWithCounts(events, loading) {
+  if (loading) return tabs;
   return tabs.map(([key, label]) => [
     key,
     label +
@@ -24,7 +25,7 @@ function categoriesWithCounts(events) {
   ]);
 }
 
-export function EventCategorySelect({ events, value, onChange }) {
+export function EventCategorySelect({ events, loading, value, onChange }) {
   return (
     <div className="tool-select category-select">
       <i aria-hidden="true">
@@ -35,7 +36,7 @@ export function EventCategorySelect({ events, value, onChange }) {
         value={value || "*"}
         onValueChange={(key) => onChange(key === "*" ? "" : key)}
       >
-        {categoriesWithCounts(events).map(([key, label]) => (
+        {categoriesWithCounts(events, loading).map(([key, label]) => (
           <FestivalOption key={key} value={key || "*"}>
             {label}
           </FestivalOption>
@@ -45,10 +46,16 @@ export function EventCategorySelect({ events, value, onChange }) {
   );
 }
 
-export function EventCategoryTabs({ events, selected, onChange, children }) {
+export function EventCategoryTabs({
+  events,
+  loading,
+  selected,
+  onChange,
+  children,
+}) {
   return (
     <div className="category-tabs" role="group" aria-label="Quick categories">
-      {categoriesWithCounts(events).map(([key, label]) => (
+      {categoriesWithCounts(events, loading).map(([key, label]) => (
         <button
           key={key}
           aria-pressed={key ? selected.includes(key) : !selected.length}

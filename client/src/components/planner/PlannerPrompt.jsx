@@ -1,5 +1,6 @@
 import React, { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import { ButtonSpinner } from "../ui/Skeleton";
 import { PortalIcon } from "../ui/PortalIcon";
 import { PlanSentence, sentenceData } from "./PlanSentence";
 import { eventDateIST, festivalDays } from "../../utils/festivalDays";
@@ -41,6 +42,7 @@ export function PlannerPrompt({
   organizer,
   onModeChange,
   onGenerate,
+  generating = false,
   onEdit,
   initialQuestion = "",
   initialFields,
@@ -138,8 +140,18 @@ export function PlannerPrompt({
               "Uses the live festival catalog and on-device planning"
             )}
           </p>
-          <button className="pe-primary" type="submit" disabled={!text}>
-            <PortalIcon name="sparkles" size={18} /> Generate Plan
+          <button
+            className="pe-primary"
+            type="submit"
+            disabled={!text}
+            aria-busy={generating}
+          >
+            {generating ? (
+              <ButtonSpinner />
+            ) : (
+              <PortalIcon name="sparkles" size={18} />
+            )}{" "}
+            Generate Plan
           </button>
         </footer>
       </form>

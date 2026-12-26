@@ -1,6 +1,18 @@
-import { EventPoster, DEFAULT_POSTER } from "../../components/events/EventPoster";
-import { FestivalSelect, FestivalOption } from "../../components/ui/FestivalSelect";
+import {
+  EventPoster,
+  DEFAULT_POSTER,
+} from "../../components/events/EventPoster";
+import {
+  FestivalSelect,
+  FestivalOption,
+} from "../../components/ui/FestivalSelect";
 import { PortalIcon } from "../../components/ui/PortalIcon";
+import {
+  ButtonSpinner,
+  Skeleton,
+  EventEditorSkeleton,
+  CancelledBookingsSkeleton,
+} from "../../components/ui/Skeleton";
 import "./event-editor.css";
 import { toast } from "../../utils/toast";
 import React, { useEffect, useRef, useState } from "react";
@@ -10,7 +22,11 @@ import { apiFetch } from "../../api/client";
 import { useAuth } from "../../context/AuthContext";
 import { useChoiceMenu } from "../../hooks/useChoiceMenu";
 import { useApi } from "../../hooks/useApi";
-import { formatINR, formatISTDateTime, toISTInputValue } from "../../utils/format";
+import {
+  formatINR,
+  formatISTDateTime,
+  toISTInputValue,
+} from "../../utils/format";
 
 export function CreateEditEventPage() {
   const { id } = useParams();
@@ -29,13 +45,16 @@ export function CreateEditEventPage() {
   const draft = !isEdit ? location.state?.draft : null;
   const minimumStart = toISTInputValue(new Date());
 
-  const [staff, setStaff] = useState([]);
+  const [staff, setStaff] = useState(null);
   const [assignedStaff, setAssignedStaff] = useState([]);
   useEffect(() => {
     if (user?.role === "admin")
       apiFetch("/api/admin/staff")
         .then((data) => setStaff(data.staff))
-        .catch((err) => toast.error(err.message));
+        .catch((err) => {
+          setStaff([]);
+          toast.error(err.message);
+        });
   }, [user?.role]);
   const [title, setTitle] = useState(draft?.title ?? "");
   const [description, setDescription] = useState("");
@@ -51,8 +70,9 @@ export function CreateEditEventPage() {
   const [posterUrl, setPosterUrl] = useState(DEFAULT_POSTER);
   const [uploadFilename, setUploadFilename] = useState("");
   const [uploadProgress, setUploadProgress] = useState(100);
-  const [saving, setSaving] = useState(false);
-  const [eventOffers, setEventOffers] = useState([]);
+  const [savingAction, setSavingAction] = useState(null);
+  const saving = savingAction !== null;
+  const [eventOffers, setEventOffers] = useState(isEdit ? null : []);
 
   useEffect(() => {
     if (!isEdit || user?.role !== "admin") return;
@@ -64,7 +84,7 @@ export function CreateEditEventPage() {
           ),
         );
       })
-      .catch(() => {});
+      .catch(() => setEventOffers([]));
   }, [id, isEdit, user?.role]);
 
   useEffect(() => {
@@ -165,7 +185,7 @@ export function CreateEditEventPage() {
       return;
     }
 
-    setSaving(true);
+    setSavingAction(targetStatus === "Draft" ? "draft" : "save");
     try {
       const payload = {
         title: title.trim(),
@@ -199,13 +219,13 @@ export function CreateEditEventPage() {
     } catch (err) {
       toast.error(err.message || "Could not save event.");
     } finally {
-      setSaving(false);
+      setSavingAction(null);
     }
   };
 
   const handleCancelEvent = async () => {
     if (!isEdit || busy || !reason.trim()) return;
-    setSaving(true);
+    setSavingAction("cancel");
     try {
       await apiFetch(`/api/events/${id}/cancel`, {
         method: "POST",
@@ -216,7 +236,7 @@ export function CreateEditEventPage() {
     } catch (err) {
       toast.error(err.message);
     } finally {
-      setSaving(false);
+      setSavingAction(null);
     }
   };
 
@@ -238,11 +258,11 @@ export function CreateEditEventPage() {
       <main className="event-editor">
         {failed && backLink}
         {!ready ? (
-          <p role="status">
-            {failed
-              ? "Could not load event details."
-              : "Loading event details…"}
-          </p>
+          failed ? (
+            <p role="status">Could not load event details.</p>
+          ) : (
+            <EventEditorSkeleton />
+          )
         ) : original?.status === "Cancelled" ? (
           <CancelledEvent event={original} staff={staff} backLink={backLink} />
         ) : (
@@ -287,7 +307,7 @@ export function CreateEditEventPage() {
                   type="submit"
                   value="draft"
                 >
-                  Save Draft
+                  {savingAction === "draft" && <ButtonSpinner />} Save Draft
                 </button>
                 <button
                   className="pe-primary ee-primary"
@@ -295,12 +315,19 @@ export function CreateEditEventPage() {
                   disabled={busy}
                   value="save"
                 >
-                  {saving
-                    ? "Saving…"
-                    : publish
-                      ? "Publish Event"
-                      : "Save Changes"}
-                  <PortalIcon name={publish ? "send" : "check"} size={16} />
+                  {savingAction === "save" ? (
+                    <>
+                      <ButtonSpinner size={14} /> Saving…
+                    </>
+                  ) : publish ? (
+                    <>
+                      Publish Event <PortalIcon name="send" size={16} />
+                    </>
+                  ) : (
+                    <>
+                      Save Changes <PortalIcon name="check" size={16} />
+                    </>
+                  )}
                 </button>
               </div>
             </header>
@@ -469,11 +496,15 @@ export function CreateEditEventPage() {
                     <h2>Gate Staff &amp; Access</h2>
                   </div>
                   <div className="ee-pair">
-                    <GatekeeperPicker
-                      staff={staff}
-                      selected={assignedStaff}
-                      setSelected={setAssignedStaff}
-                    />
+                    {staff === null ? (
+                      <Skeleton height={64} />
+                    ) : (
+                      <GatekeeperPicker
+                        staff={staff}
+                        selected={assignedStaff}
+                        setSelected={setAssignedStaff}
+                      />
+                    )}
                     <label>
                       Entry Gate <em>*</em>
                       <FestivalSelect
@@ -528,7 +559,9 @@ export function CreateEditEventPage() {
                     }}
                   >
                     {uploading ? (
-                      "Uploading…"
+                      <>
+                        <ButtonSpinner /> Uploading…
+                      </>
                     ) : (
                       <>
                         <strong>
@@ -574,7 +607,7 @@ export function CreateEditEventPage() {
                   </div>
                   <dl>
                     <dt>Ticket type</dt>
-                    <dd>{Number(price) ? "Student Pass" : "Free Entry"}</dd>
+                    <dd>{Number(price) ? "Event Ticket" : "Free Entry"}</dd>
                     <dt>Ticket price</dt>
                     <dd>{Number(price) ? formatINR(price) : "Free"}</dd>
                     <dt>Total capacity</dt>
@@ -617,7 +650,9 @@ export function CreateEditEventPage() {
                       Manage Offers <PortalIcon name="external" size={13} />
                     </Link>
                   </div>
-                  {eventOffers.length === 0 ? (
+                  {eventOffers === null ? (
+                    <Skeleton height={48} />
+                  ) : eventOffers.length === 0 ? (
                     <p className="ee-offers-empty">
                       No discounts attached to this event yet.
                     </p>
@@ -684,7 +719,11 @@ export function CreateEditEventPage() {
                       disabled={busy}
                       onClick={() => cancelDialog.current.showModal()}
                     >
-                      <PortalIcon name="cancel" size={16} />
+                      {savingAction === "cancel" ? (
+                        <ButtonSpinner />
+                      ) : (
+                        <PortalIcon name="cancel" size={16} />
+                      )}
                       Cancel Event
                     </button>
                   )}
@@ -805,7 +844,7 @@ function CancelledEvent({ event, staff, backLink }) {
   const { data, loading, error, refetch } = useApi(
     "/api/admin/bookings?eventId=" + event._id + "&page=" + page,
   );
-  const crew = staff.filter((person) =>
+  const crew = staff?.filter((person) =>
     event.assignedStaff?.includes(person._id),
   );
   return (
@@ -833,7 +872,7 @@ function CancelledEvent({ event, staff, backLink }) {
           <section>
             <h2>Booking history &amp; payments</h2>
             {loading ? (
-              <p>Loading bookings...</p>
+              <CancelledBookingsSkeleton count={3} />
             ) : error ? (
               <button className="ee-btn" onClick={refetch}>
                 Retry loading bookings
@@ -918,7 +957,13 @@ function CancelledEvent({ event, staff, backLink }) {
               <dt>Entry gate</dt>
               <dd>{event.gate}</dd>
               <dt>Gate staff</dt>
-              <dd>{crew.map((p) => p.name).join(", ") || "None"}</dd>
+              <dd>
+                {crew ? (
+                  crew.map((p) => p.name).join(", ") || "None"
+                ) : (
+                  <Skeleton height={16} />
+                )}
+              </dd>
             </dl>
           </section>
         </aside>

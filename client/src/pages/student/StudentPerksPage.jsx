@@ -1,12 +1,19 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Layout } from "../../components/layout/Layout";
 import { EventPoster } from "../../components/events/EventPoster";
 import { PortalIcon } from "../../components/ui/PortalIcon";
 import { EmptyState } from "../../components/ui/EmptyState";
+import {
+  OfferCardSkeletonGrid,
+  PerksSummarySkeleton,
+} from "../../components/ui/Skeleton";
 import { useApi } from "../../hooks/useApi";
 import { formatINR } from "../../utils/format";
-import { FestivalSelect, FestivalOption } from "../../components/ui/FestivalSelect";
+import {
+  FestivalSelect,
+  FestivalOption,
+} from "../../components/ui/FestivalSelect";
 import "./perks.css";
 
 // Kept exported for MyTicketsPage summary
@@ -78,6 +85,7 @@ function applyTierPrice(regular, tier) {
 export default function StudentPerksPage() {
   const [filter, setFilter] = useState("all");
   const offersRef = useRef(null);
+  const { hash, key } = useLocation();
   const offersApi = useApi("/api/offers");
 
   const now = Date.now();
@@ -153,10 +161,10 @@ export default function StudentPerksPage() {
     : null;
 
   useEffect(() => {
-    if (window.location.hash === "#active-offers") {
+    if (hash === "#active-offers" && !loading) {
       offersRef.current?.scrollIntoView({ block: "start" });
     }
-  }, []);
+  }, [hash, key, loading]);
 
   return (
     <Layout className="perks-page">
@@ -173,173 +181,183 @@ export default function StudentPerksPage() {
           </header>
 
           {/* Informational Discount Cards (no CTA buttons inside) */}
-          <section className="offers-grid" aria-label="Discount information">
-            <article className="offer-card">
-              <span className="offer-badge offer-badge--warm">
-                <svg
-                  className="badge-watch"
-                  viewBox="0 0 24 24"
-                  width="14"
-                  height="14"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.3"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="13" r="8" />
-                  <path d="M9.5 2h5M12 2v3" />
-                  <line
-                    className="badge-watch-hand"
-                    x1="12"
-                    y1="13"
-                    x2="12"
-                    y2="8.5"
-                  />
-                  <line x1="12" y1="13" x2="15" y2="14.5" />
-                </svg>
-                LIMITED TIME
-              </span>
-              <div className="offer-head">
-                <div
-                  className="offer-icon offer-icon--early"
-                  aria-hidden="true"
-                >
-                  <span className="material-symbols-outlined">
-                    confirmation_number
+          {loading ? (
+            <PerksSummarySkeleton />
+          ) : (
+            <section className="offers-grid" aria-label="Discount information">
+              <article className="offer-card">
+                <span className="offer-badge offer-badge--warm">
+                  <svg
+                    className="badge-watch"
+                    viewBox="0 0 24 24"
+                    width="14"
+                    height="14"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="13" r="8" />
+                    <path d="M9.5 2h5M12 2v3" />
+                    <line
+                      className="badge-watch-hand"
+                      x1="12"
+                      y1="13"
+                      x2="12"
+                      y2="8.5"
+                    />
+                    <line x1="12" y1="13" x2="15" y2="14.5" />
+                  </svg>
+                  LIMITED TIME
+                </span>
+                <div className="offer-head">
+                  <div
+                    className="offer-icon offer-icon--early"
+                    aria-hidden="true"
+                  >
+                    <span className="material-symbols-outlined">
+                      confirmation_number
+                    </span>
+                  </div>
+                  <div>
+                    <small>Early Bird Offer</small>
+                    <h2>
+                      {earlyCount > 0
+                        ? "Book Early & Save More"
+                        : "Early Bird Discounts"}
+                    </h2>
+                    <p>
+                      {earlyCount > 0
+                        ? "Book early to save on eligible paid events. No promo code required."
+                        : "No early bird offer is currently active. Check back when organizers launch the next drop."}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="squad-tier-single">
+                  <span className="squad-tier-badge">
+                    {earlyCount > 0 ? "ELIGIBILITY" : "STATUS"}
                   </span>
-                </div>
-                <div>
-                  <small>Early Bird Offer</small>
-                  <h2>
+                  <strong>
                     {earlyCount > 0
-                      ? "Book Early & Save More"
-                      : "Early Bird Discounts"}
-                  </h2>
-                  <p>
-                    {earlyCount > 0
-                      ? "Book early to save on eligible paid events. No promo code required."
-                      : "No early bird offer is currently active. Check back when organizers launch the next drop."}
-                  </p>
+                      ? "Book early · Limited time & seats"
+                      : "No active early bird window"}
+                  </strong>
                 </div>
-              </div>
 
-              <div className="squad-tier-single">
-                <span className="squad-tier-badge">
-                  {earlyCount > 0 ? "ELIGIBILITY" : "STATUS"}
-                </span>
-                <strong>
+                <div className="offer-price-box offer-price-box--center">
+                  {earlyCount > 0 ? (
+                    <>
+                      <strong>Discounts &amp; deadlines vary by event</strong>
+                      <small>
+                        The discount may end sooner if all Early Bird tickets
+                        are claimed.
+                      </small>
+                    </>
+                  ) : (
+                    <>
+                      <strong>No active early bird pricing</strong>
+                      <small>
+                        Eligible offers appear below as soon as they go live.
+                      </small>
+                    </>
+                  )}
+                </div>
+
+                <p className="offer-footnote">
+                  <span
+                    className="material-symbols-outlined"
+                    aria-hidden="true"
+                  >
+                    check
+                  </span>
                   {earlyCount > 0
-                    ? "Book early · Limited time & seats"
-                    : "No active early bird window"}
-                </strong>
-              </div>
+                    ? `Applied automatically at checkout on ${earlyCount} upcoming ${earlyCount === 1 ? "event" : "events"}`
+                    : "Applied automatically at checkout on eligible events"}
+                </p>
+              </article>
 
-              <div className="offer-price-box offer-price-box--center">
-                {earlyCount > 0 ? (
-                  <>
-                    <strong>Discounts &amp; deadlines vary by event</strong>
-                    <small>
-                      The discount may end sooner if all Early Bird tickets are
-                      claimed.
-                    </small>
-                  </>
-                ) : (
-                  <>
-                    <strong>No active early bird pricing</strong>
-                    <small>
-                      Eligible offers appear below as soon as they go live.
-                    </small>
-                  </>
-                )}
-              </div>
-
-              <p className="offer-footnote">
-                <span className="material-symbols-outlined" aria-hidden="true">
-                  check
+              <article className="offer-card">
+                <span className="offer-badge offer-badge--violet">
+                  <svg
+                    className="badge-sparkle"
+                    viewBox="0 0 24 24"
+                    width="14"
+                    height="14"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2l2.35 6.42L21 10.77l-5.1 4.1 1.65 6.53L12 17.85 6.45 21.4 8.1 14.87 3 10.77l6.65-2.35L12 2z" />
+                  </svg>
+                  MOST POPULAR
                 </span>
-                {earlyCount > 0
-                  ? `Applied automatically at checkout on ${earlyCount} upcoming ${earlyCount === 1 ? "event" : "events"}`
-                  : "Applied automatically at checkout on eligible events"}
-              </p>
-            </article>
-
-            <article className="offer-card">
-              <span className="offer-badge offer-badge--violet">
-                <svg
-                  className="badge-sparkle"
-                  viewBox="0 0 24 24"
-                  width="14"
-                  height="14"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M12 2l2.35 6.42L21 10.77l-5.1 4.1 1.65 6.53L12 17.85 6.45 21.4 8.1 14.87 3 10.77l6.65-2.35L12 2z" />
-                </svg>
-                MOST POPULAR
-              </span>
-              <div className="offer-head">
-                <div
-                  className="offer-icon offer-icon--squad"
-                  aria-hidden="true"
-                >
-                  <span className="material-symbols-outlined">groups</span>
+                <div className="offer-head">
+                  <div
+                    className="offer-icon offer-icon--squad"
+                    aria-hidden="true"
+                  >
+                    <span className="material-symbols-outlined">groups</span>
+                  </div>
+                  <div>
+                    <small>Group Squad Offer</small>
+                    <h2>
+                      {groupCount > 0
+                        ? "Bring Your Squad & Save"
+                        : "Group Squad Discounts"}
+                    </h2>
+                    <p>
+                      {groupCount > 0
+                        ? "Book together with friends and unlock automatic group savings at checkout on eligible events."
+                        : "No group squad offer is currently active. Check back when organizers launch the next group discount."}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <small>Group Squad Offer</small>
-                  <h2>
-                    {groupCount > 0
-                      ? "Bring Your Squad & Save"
-                      : "Group Squad Discounts"}
-                  </h2>
-                  <p>
-                    {groupCount > 0
-                      ? "Book together with friends and unlock automatic group savings at checkout on eligible events."
-                      : "No group squad offer is currently active. Check back when organizers launch the next group discount."}
-                  </p>
-                </div>
-              </div>
 
-              <div className="squad-tier-single">
-                <span className="squad-tier-badge">
-                  {groupCount > 0 ? "ELIGIBILITY" : "STATUS"}
-                </span>
-                <strong>
+                <div className="squad-tier-single">
+                  <span className="squad-tier-badge">
+                    {groupCount > 0 ? "ELIGIBILITY" : "STATUS"}
+                  </span>
+                  <strong>
+                    {groupCount > 0
+                      ? "Available for 3 or more students"
+                      : "No active group offer"}
+                  </strong>
+                </div>
+
+                <div className="offer-price-box offer-price-box--center">
+                  {groupCount > 0 ? (
+                    <>
+                      <strong>Discounts vary by event</strong>
+                      <small>
+                        One combined payment · Separate QR pass for each student
+                      </small>
+                    </>
+                  ) : (
+                    <>
+                      <strong>No active group pricing</strong>
+                      <small>
+                        Eligible offers appear below as soon as they go live.
+                      </small>
+                    </>
+                  )}
+                </div>
+
+                <p className="offer-footnote">
+                  <span
+                    className="material-symbols-outlined"
+                    aria-hidden="true"
+                  >
+                    check
+                  </span>
                   {groupCount > 0
-                    ? "Available for 3 or more students"
-                    : "No active group offer"}
-                </strong>
-              </div>
-
-              <div className="offer-price-box offer-price-box--center">
-                {groupCount > 0 ? (
-                  <>
-                    <strong>Discounts vary by event</strong>
-                    <small>
-                      One combined payment · Separate QR pass for each student
-                    </small>
-                  </>
-                ) : (
-                  <>
-                    <strong>No active group pricing</strong>
-                    <small>
-                      Eligible offers appear below as soon as they go live.
-                    </small>
-                  </>
-                )}
-              </div>
-
-              <p className="offer-footnote">
-                <span className="material-symbols-outlined" aria-hidden="true">
-                  check
-                </span>
-                {groupCount > 0
-                  ? `One payment · Individual QR passes (${groupCount} ${groupCount === 1 ? "event" : "events"})`
-                  : "One payment · Individual QR passes for each member"}
-              </p>
-            </article>
-          </section>
+                    ? `One payment · Individual QR passes (${groupCount} ${groupCount === 1 ? "event" : "events"})`
+                    : "One payment · Individual QR passes for each member"}
+                </p>
+              </article>
+            </section>
+          )}
 
           <section className="avail-steps" aria-label="How to avail in 3 steps">
             <strong className="avail-title">How to claim your discount</strong>
@@ -415,7 +433,8 @@ export default function StudentPerksPage() {
                   onClick={() => setFilter(key)}
                 >
                   {key !== "all" && <PortalIcon name={icon} size={16} />}
-                  {label} ({count})
+                  {label}
+                  {!loading && ` (${count})`}
                 </button>
               ))}
             </div>
@@ -435,7 +454,8 @@ export default function StudentPerksPage() {
               >
                 {filterOptions.map(({ key, label, count }) => (
                   <FestivalOption key={key} value={key}>
-                    {label} ({count})
+                    {label}
+                    {!loading && ` (${count})`}
                   </FestivalOption>
                 ))}
               </FestivalSelect>
@@ -443,9 +463,7 @@ export default function StudentPerksPage() {
           </div>
 
           {loading ? (
-            <p className="offers-status" role="status">
-              Loading active offers…
-            </p>
+            <OfferCardSkeletonGrid count={3} />
           ) : !visibleCards.length ? (
             <EmptyState
               icon={filter === "group" ? "users" : "ticket"}

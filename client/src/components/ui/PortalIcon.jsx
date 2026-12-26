@@ -155,6 +155,15 @@ const shapes = {
   ),
   previous: <path d="m15 6-6 6 6 6" />,
   next: <path d="m9 6 6 6-6 6" />,
+  shield: (
+    <path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3Zm-2.5 9 1.8 1.8L15 10" />
+  ),
+  logout: (
+    <>
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+      <path d="m16 17 5-5-5-5M21 12H9" />
+    </>
+  ),
 };
 
 export function PortalIcon({ name, size = 18 }) {

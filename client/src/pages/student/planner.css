@@ -673,14 +673,25 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.fest-plan .fp-saved {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  gap: 7px;
+}
+.fest-plan .fp-saved svg {
+  color: var(--action);
+}
 @media (max-width: 640px) {
   .fest-plan > .fp-head {
     gap: 8px;
   }
   .fest-plan .fp-saved {
-    min-height: 34px;
+    height: 36px;
     font-size: 13px;
-    padding: 6px 10px;
+    padding: 0 12px;
   }
   .fest-plan .fp-saved svg {
     width: 16px;

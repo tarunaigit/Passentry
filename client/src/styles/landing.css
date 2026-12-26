@@ -267,7 +267,7 @@
   color: var(--action);
 }
 
-/* The photos, glass panels and pass share the same 979 by 835 coordinate space. */
+/* The photos, glass panels and tickets share a 979 by 835 coordinate space. */
 .showcase {
   position: relative;
   container-type: inline-size;
@@ -311,10 +311,33 @@
 }
 .crowd-photos {
   inset: 0;
+  filter: drop-shadow(0 1.6cqw 1.4cqw #18163824);
+  pointer-events: none;
+}
+.concert-stage,
+.concert-crowd {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 2.4cqw;
+}
+.concert-stage {
+  inset: 2% 2% 58% 48%;
+  rotate: 3deg;
+}
+.concert-crowd {
+  inset: 65% 32% 1.5% 27%;
+  rotate: -4deg;
+}
+.crowd-photos img,
+.stage-sparks {
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 1.6cqw 1.4cqw #18163824);
-  overflow: visible;
+  object-fit: cover;
+}
+.stage-sparks {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
 }
 .sample-ticket {
   left: 13.6%;
@@ -325,6 +348,8 @@
   filter: drop-shadow(0 0.8cqw 1cqw #23172c42);
 }
 .foil {
+  position: relative;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 74% 26%;
   height: 100%;
@@ -349,24 +374,19 @@
 .foil-main {
   padding: 3cqw 0 0 4.25cqw;
 }
-.foil-main > b {
-  font-size: 4.4cqw;
-  letter-spacing: -0.14cqw;
-}
-.foil-main > span {
-  display: block;
-  font-size: 2.28cqw;
-  color: #535867;
-  margin-top: 0.35cqw;
+.foil-brand {
+  font-weight: 800;
+  font-size: 4.7cqw;
+  letter-spacing: -0.16cqw;
 }
 .foil-details {
   display: flex;
   align-items: center;
   gap: 2.1cqw;
-  margin-top: 1.5cqw;
+  margin-top: 2.6cqw;
 }
 .foil-details svg {
-  width: 12.3cqw;
+  width: 14cqw;
   height: auto;
   border-radius: 0.9cqw;
 }
@@ -374,6 +394,8 @@
   display: grid;
 }
 .foil-details strong {
+  justify-self: start;
+  margin-bottom: 1.45cqw;
   text-transform: uppercase;
   background: #f8dc79;
   color: #362710;
@@ -383,11 +405,11 @@
 }
 .foil-details small {
   font-size: 1.9cqw;
-  margin: 1.9cqw 0 0.6cqw;
+  margin-top: 0.75cqw;
   color: #444b5d;
 }
 .foil-details b {
-  font-size: 2.7cqw;
+  font-size: 3.25cqw;
 }
 .foil-stub {
   border-left: 0.21cqw dashed #78809c80;
@@ -401,13 +423,12 @@
   margin-bottom: 2.8cqw;
 }
 .foil-stub span {
-  font-size: 2.46cqw;
-  text-transform: uppercase;
+  font-size: 2.15cqw;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
   color: #474958;
-  margin-bottom: 0.6cqw;
-}
-.foil-stub b {
-  font-size: 3.85cqw;
 }
 .floating-note {
   display: flex;
@@ -425,41 +446,45 @@
   backdrop-filter: blur(1.4cqw);
 }
 .hot-note {
-  top: 15.8%;
-  width: 41.3%;
+  top: 14%;
+  left: 1%;
+  width: 43%;
   min-height: 11%;
-  justify-content: flex-start;
-  padding: 1.3cqw 1.6cqw;
-  background: linear-gradient(110deg, #ffffffea, #fff8f5cc);
+  padding: 1cqw 1.5cqw;
+  background: linear-gradient(110deg, #ffffffea, #fff8f5e0);
 }
-.hot-note span {
-  font-size: 4.1cqw;
+.hot-note img {
+  width: 6.2cqw;
 }
-.hot-note div {
-  min-width: 0;
-}
-.hot-note b,
-.mini-days span {
+.hot-note b {
   display: block;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
+  font-size: 2.7cqw;
+}
+.hot-note small {
+  color: #515568;
+  font-size: 2.1cqw;
+  font-weight: 550;
 }
 .mini-days {
   top: 71%;
-  left: 2.5%;
-  width: 30%;
+  left: 1%;
+  width: 38%;
   flex-direction: column;
   gap: 0;
-  padding: 1cqw 2cqw;
+  padding: 1cqw 1.6cqw;
 }
 .mini-days div {
   display: flex;
   align-items: center;
-  gap: 0.8cqw;
+  gap: 1cqw;
   width: 100%;
-  padding: 1.05cqw 0;
+  padding: 1cqw 0;
   font-weight: 540;
+}
+.mini-days span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .mini-days div + div {
   border-top: 1px solid #dddde8;
@@ -472,23 +497,14 @@
   padding: 0.27cqw 0.7cqw;
   border-radius: 0.4cqw;
 }
-.price-note,
 .seats-note {
-  height: 7.6%;
-}
-.price-note {
   right: 2%;
-  top: 67.1%;
-  width: 29.4%;
+  top: 76%;
+  padding: 1.7cqw 2.6cqw;
+  font-size: 2.4cqw;
 }
-.seats-note {
-  right: 7.4%;
-  top: 78%;
-  width: 39%;
-}
-.seats-note span {
+.seats-note svg {
   color: #6c42de;
-  font-size: 3cqw;
 }
 .showcase a.floating-note:is(:hover, :focus-visible) {
   border-color: #9481df;
@@ -603,11 +619,50 @@
   .festival-inner main.discovery {
     padding-top: 24px;
   }
+  .festival-home .landing {
+    justify-content: flex-start;
+    padding-top: 24px;
+    padding-bottom: 18px;
+    gap: 22px;
+    min-height: var(--hero-height);
+  }
+  .landing-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .landing-season {
+    padding: 5px 11px;
+    font-size: 10.5px;
+  }
+  .landing-copy h1 {
+    font-size: clamp(30px, 8vw, 40px);
+    line-height: 1.04;
+    margin-block: 12px 8px;
+  }
+  .landing-copy > p {
+    font-size: 13.5px;
+    line-height: 1.44;
+    max-width: 100%;
+    margin: 0;
+  }
+  .landing-ctas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .festival-board .landing-ctas :is(.pe-primary, .secondary-action) {
+    height: 42px;
+    padding-inline: 12px;
+    font-size: 12.5px;
+    width: 100%;
+    white-space: nowrap;
+  }
 }
 @media (max-width: 480px) {
-  .landing-copy > p > span {
-    display: none;
-  }
   .landing-ctas {
     width: 100%;
   }
@@ -658,30 +713,6 @@
   outline: 2px solid #9481df;
   outline-offset: 1px;
 }
-.showcase .hot-note > span {
-  color: #f36c39;
-}
-.hot-note > span svg {
-  fill: #ffc174;
-  stroke-width: 1.5;
-}
-.stage-sparks,
-.concert-lights {
-  pointer-events: none;
-  opacity: 0;
-}
-.concert-stage,
-.concert-crowd {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.crowd-photos {
-  pointer-events: none;
-}
-.foil {
-  position: relative;
-  overflow: hidden;
-}
 @media (prefers-reduced-motion: no-preference) {
   .showcase {
     --pan-x: 0;
@@ -718,18 +749,8 @@
   .concert-crowd {
     animation: audience-float 5.6s ease-in-out infinite;
   }
-  .concert-lights,
   .stage-sparks {
     opacity: 1;
-  }
-  .concert-lights circle {
-    animation: stage-glow 3.8s ease-in-out infinite alternate;
-  }
-  .concert-lights circle:nth-child(2) {
-    animation-delay: -2.8s;
-  }
-  .concert-lights circle:nth-child(3) {
-    animation-delay: -4.2s;
   }
   .stage-sparks rect {
     transform-box: fill-box;
@@ -746,11 +767,11 @@
   }
   .showcase .sample-ticket {
     --arrival: 0.19s;
-    --lift: -1.15cqw;
+    --lift: -0.65cqw;
     --period: 4.8s;
     transform: perspective(120cqw)
       translate(calc(var(--pan-x) * 1cqw), calc(var(--pan-y) * 1cqw))
-      rotateX(calc(var(--pan-y) * -8deg)) rotateY(calc(var(--pan-x) * 9deg))
+      rotateX(calc(var(--pan-y) * -6deg)) rotateY(calc(var(--pan-x) * 6deg))
       rotate(-3.2deg);
   }
   .showcase :is(.sample-ticket, .floating-note):focus-visible {
@@ -783,10 +804,6 @@
     --period: 4.3s;
     --lift: -1.6cqw;
     --phase: -0.6s;
-  }
-  .hot-note > span svg {
-    animation: flame-flicker 1.6s ease-in-out infinite;
-    transform-origin: center bottom;
   }
   .showcase .mini-days {
     --arrival: 0.4s;
@@ -829,14 +846,6 @@
     transform: translate(-4px, 7px) rotate(-0.5deg);
   }
 }
-@keyframes stage-glow {
-  from {
-    opacity: 0.04;
-  }
-  to {
-    opacity: 0.68;
-  }
-}
 @keyframes stage-fall {
   0% {
     opacity: 0;
@@ -859,10 +868,5 @@
   55%,
   100% {
     transform: translateX(340%) skewX(-20deg);
-  }
-}
-@keyframes flame-flicker {
-  50% {
-    transform: scale(0.93, 1.1) rotate(4deg);
   }
 }

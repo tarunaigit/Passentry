@@ -46,26 +46,40 @@
 }
 
 .event-editor .ee-btn {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: 39px;
-  padding: 8px 16px;
+  min-height: 40px;
+  padding: 0 18px;
   color: var(--ink);
   background: var(--sheet);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
+  white-space: nowrap;
   border: 1px solid var(--rule);
-  border-radius: 8px;
-  box-shadow: 0 2px 5px #20273f09;
+  border-radius: 10px;
+  box-shadow:
+    0 2px 0 #1f224512,
+    0 2px 6px #1f224508;
   transition:
-    border-color 0.15s,
-    box-shadow 0.15s,
-    filter 0.15s ease,
-    transform 0.12s ease;
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 .event-editor .ee-btn:hover:not(:disabled) {
-  border-color: var(--action);
-  box-shadow: 0 3px 10px #5449aa15;
+  background: var(--tint);
+  color: var(--action);
+  border-color: color-mix(in srgb, var(--action) 35%, var(--rule));
+  transform: translateY(-1px);
+  box-shadow:
+    0 3px 0 #1f224516,
+    0 4px 10px #1f224510;
+}
+.event-editor .ee-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #1f224510;
 }
 .ee-actions {
   margin-left: auto;

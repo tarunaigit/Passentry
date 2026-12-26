@@ -3,8 +3,16 @@ import { Link } from "react-router-dom";
 import { toast } from "../../utils/toast";
 import { Layout } from "../../components/layout/Layout";
 import { EventPoster } from "../../components/events/EventPoster";
-import { FestivalSelect, FestivalOption } from "../../components/ui/FestivalSelect";
+import {
+  FestivalSelect,
+  FestivalOption,
+} from "../../components/ui/FestivalSelect";
 import { EmptyState } from "../../components/ui/EmptyState";
+import {
+  AdminEventsSkeleton,
+  AsyncButton,
+  Skeleton,
+} from "../../components/ui/Skeleton";
 import { PortalIcon } from "../../components/ui/PortalIcon";
 import { useApi } from "../../hooks/useApi";
 import { apiFetch } from "../../api/client";
@@ -150,28 +158,30 @@ export function AdminEventsPage() {
             <Link to="/admin/events/new" className="pe-primary">
               + New event
             </Link>
-            <button
+            <AsyncButton
               type="button"
               onClick={handleExportCsv}
               className="secondary-action"
+              icon={
+                <svg
+                  viewBox="0 0 24 24"
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+              }
             >
-              <svg
-                viewBox="0 0 24 24"
-                width="15"
-                height="15"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
               Export CSV
-            </button>
+            </AsyncButton>
           </div>
         </header>
 
@@ -212,7 +222,8 @@ export function AdminEventsPage() {
                 aria-pressed={category === value}
                 onClick={() => setCategory(value)}
               >
-                {label} ({count})
+                {label}
+                {!loading && ` (${count})`}
               </button>
             ))}
           </div>
@@ -226,7 +237,8 @@ export function AdminEventsPage() {
             >
               {categoryOptions.map(({ value, label, count }) => (
                 <FestivalOption key={value} value={value}>
-                  {label} ({count})
+                  {label}
+                  {!loading && ` (${count})`}
                 </FestivalOption>
               ))}
             </FestivalSelect>
@@ -257,17 +269,7 @@ export function AdminEventsPage() {
           </div>
         </section>
 
-        {loading && (
-          <div className="manage-list">
-            {[0, 1, 2].map((i) => (
-              <div
-                key={i}
-                className="manage-card"
-                style={{ height: 118, opacity: 0.55 }}
-              />
-            ))}
-          </div>
-        )}
+        {loading && <AdminEventsSkeleton count={3} />}
 
         {!loading && loadFailed && (
           <button
@@ -280,7 +282,7 @@ export function AdminEventsPage() {
           </button>
         )}
 
-        {!loading && !visibleEvents.length && (
+        {!loading && !loadFailed && !visibleEvents.length && (
           <EmptyState
             heading="Manage events"
             count="events"
@@ -340,6 +342,9 @@ export function AdminEventsPage() {
                           </div>
                         </div>
                         <div className="manage-chips">
+                          {offersApi.loading && !!ev.price && (
+                            <Skeleton width={84} height={22} variant="pill" />
+                          )}
                           {offers.has("early") && (
                             <span className="manage-chip manage-chip--early">
                               Early Bird (25%)

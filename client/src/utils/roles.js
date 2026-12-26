@@ -51,7 +51,8 @@ export function canAccessPath(user, path = "/") {
     pathname === "/schedule" ||
     pathname === "/planner" ||
     pathname === "/perks" ||
-    pathname === "/help"
+    pathname === "/help" ||
+    pathname === "/contact"
   ) {
     return role === "guest" || role === "student";
   }

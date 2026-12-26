@@ -5,13 +5,19 @@ import { toast } from "../../utils/toast";
 import { PlannerPrompt } from "../../components/planner/PlannerPrompt";
 import { Layout } from "../../components/layout/Layout";
 import { EmptyState } from "../../components/ui/EmptyState";
+import { PlannerSkeleton, MetricSkeleton } from "../../components/ui/Skeleton";
 import { PortalIcon } from "../../components/ui/PortalIcon";
 import { useAuth } from "../../context/AuthContext";
 import { useApi } from "../../hooks/useApi";
 import { eventDateIST, festivalDays } from "../../utils/festivalDays";
 import { readRequest, organizerRows } from "../../utils/plannerPrompt";
 import { formatISTTimeOnly } from "../../utils/format";
-import { calendarFile, defaults, planFest, overlaps } from "../../utils/planner";
+import {
+  calendarFile,
+  defaults,
+  planFest,
+  overlaps,
+} from "../../utils/planner";
 import {
   PlanEventPicker,
   categoryIcon,
@@ -86,6 +92,7 @@ function Planner({ user }) {
     }
   });
   const library = useRef(null);
+  const [generating, setGenerating] = useState(false);
   const [picking, setPicking] = useState(false);
   const [now, setNow] = useState(Date.now);
   const results = useRef(null);
@@ -93,6 +100,12 @@ function Planner({ user }) {
   const schedule = useApi("/api/events?view=catalog");
   const offersApi = useApi("/api/offers");
   const wallet = useApi(user && !organizer ? "/api/tickets/my" : null);
+
+  const pricingPending = offersApi.loading && !offersApi.data;
+  const refreshing = schedule.loading || offersApi.loading || wallet.loading;
+  useEffect(() => {
+    if (!refreshing) setGenerating(false);
+  }, [refreshing]);
 
   const refresh = () => {
     schedule.refetch();
@@ -331,6 +344,7 @@ function Planner({ user }) {
       setDay("");
     }
     setRequest(question);
+    setGenerating(true);
     refresh();
     requestAnimationFrame(() =>
       results.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
@@ -384,11 +398,7 @@ function Planner({ user }) {
     );
   }
   if (!schedule.data || (user && !organizer && !wallet.data)) {
-    return (
-      <main>
-        <p role="status">Checking events and passes…</p>
-      </main>
-    );
+    return <PlannerSkeleton organizer={organizer} />;
   }
 
   const rows = organizer && request ? organizerRows(events, request, now) : [];
@@ -405,6 +415,7 @@ function Planner({ user }) {
       onEdit={() => setShowPlan(false)}
       heading={organizer ? "h1" : null}
       organizer={organizer}
+      generating={generating && refreshing}
       onGenerate={generate}
       initialQuestion={request || state?.question}
       onModeChange={(mode) => {
@@ -474,7 +485,7 @@ function Planner({ user }) {
           <p>Create a personalized schedule for Elysium.</p>
         </div>
         <button
-          className="fp-btn fp-saved"
+          className="secondary-action fp-saved"
           aria-haspopup={user && saved.length ? "dialog" : undefined}
           onClick={openLibrary}
         >
@@ -543,11 +554,15 @@ function Planner({ user }) {
                               </p>
                             </div>
                             <strong>
-                              {e.booked
-                                ? "Booked"
-                                : e.due
-                                  ? money(e.due)
-                                  : "Free"}
+                              {e.booked ? (
+                                "Booked"
+                              ) : pricingPending && e.price ? (
+                                <MetricSkeleton digits={4} />
+                              ) : e.due ? (
+                                money(e.due)
+                              ) : (
+                                "Free"
+                              )}
                             </strong>
                             <Link
                               className="fp-btn"
@@ -650,15 +665,27 @@ function Planner({ user }) {
                 <div>
                   <dt>Estimated savings</dt>
                   <dd className="fp-saving">
-                    {subtotal > total ? "−" : ""}
-                    {money(subtotal - total)}
+                    {pricingPending ? (
+                      <MetricSkeleton digits={4} />
+                    ) : (
+                      <>
+                        {subtotal > total ? "−" : ""}
+                        {money(subtotal - total)}
+                      </>
+                    )}
                   </dd>
                 </div>
                 <div className="fp-total">
                   <dt>Total estimated cost</dt>
-                  <dd>{money(total)}</dd>
+                  <dd>
+                    {pricingPending ? (
+                      <MetricSkeleton digits={4} />
+                    ) : (
+                      money(total)
+                    )}
+                  </dd>
                 </div>
-                {budget !== null && (
+                {budget !== null && !pricingPending && (
                   <div>
                     <dt>
                       {budget >= total ? "Remaining budget" : "Over budget"}
@@ -669,7 +696,7 @@ function Planner({ user }) {
                   </div>
                 )}
               </dl>
-              {budget !== null && (
+              {budget !== null && !pricingPending && (
                 <div className="fp-budget">
                   <div>
                     <i style={{ width: budgetPct + "%" }} />

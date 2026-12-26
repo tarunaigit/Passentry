@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AuthBackdrop } from "../../components/auth/AuthBackdrop";
 import { useAuth } from "../../context/AuthContext";
+import { ButtonSpinner } from "../../components/ui/Skeleton";
 
 export function AuthPage({ defaultTab = "login" }) {
   const { login, register, emailDomain } = useAuth();
@@ -98,7 +99,7 @@ export function AuthPage({ defaultTab = "login" }) {
           </h1>
           <p className="text-body-md text-[var(--muted)]">
             {isLogin
-              ? "Use your college email to access your festival passes."
+              ? "Use your college email to access your event tickets."
               : "Join Elysium ’26 to register for events and get your QR passes."}
           </p>
         </div>
@@ -232,7 +233,13 @@ export function AuthPage({ defaultTab = "login" }) {
               disabled={submitting}
               className="auth-login-submit fest-btn-primary w-full h-12 mt-1 text-label-lg transition-transform duration-150 hover:-translate-y-0.5 disabled:opacity-50"
             >
-              {submitting ? "Signing in..." : "Log in"}
+              {submitting ? (
+                <>
+                  <ButtonSpinner size={14} /> Signing in...
+                </>
+              ) : (
+                "Log in"
+              )}
             </button>
           </form>
         ) : (
@@ -332,7 +339,7 @@ export function AuthPage({ defaultTab = "login" }) {
                   value={rollNumber}
                   maxLength={40}
                   required
-                  placeholder="2024CS10842"
+                  placeholder="60"
                   onChange={(e) => setRollNumber(e.target.value)}
                   className="w-full h-12 rounded border bg-[var(--sheet)] border-[var(--rule)] px-3 font-mono text-[14px] text-[var(--ink)] focus:border-[var(--action)] focus:outline-none focus:ring-2 focus:ring-light-primary/30"
                 />
@@ -439,7 +446,13 @@ export function AuthPage({ defaultTab = "login" }) {
               disabled={submitting}
               className="fest-btn-primary w-full h-12 mt-1 text-label-lg transition-transform duration-150 hover:-translate-y-0.5 disabled:opacity-50"
             >
-              {submitting ? "Creating account..." : "Create account"}
+              {submitting ? (
+                <>
+                  <ButtonSpinner size={14} /> Creating account...
+                </>
+              ) : (
+                "Create account"
+              )}
             </button>
           </form>
         )}

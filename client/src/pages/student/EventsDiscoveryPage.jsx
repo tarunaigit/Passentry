@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Layout } from "../../components/layout/Layout";
 import { EmptyState } from "../../components/ui/EmptyState";
+import { EventCardSkeletonGrid } from "../../components/ui/Skeleton";
 import {
   DirectoryFilters,
   initialFilters,
@@ -41,7 +42,7 @@ export function EventsDiscoveryPage() {
   const listing = useApi("/api/events?view=catalog");
   const expanded = location.hash === "#event-directory";
   useEffect(() => {
-    if (location.hash === "#host" || expanded)
+    if (expanded)
       document
         .getElementById(location.hash.slice(1))
         ?.scrollIntoView({ block: "start" });
@@ -149,6 +150,7 @@ function EventDirectory({ query, embedded, listing }) {
         and cultural nights.
       </p>
       <DirectoryFilters
+        loading={loading}
         events={events}
         dates={dates}
         filters={filters}
@@ -165,7 +167,7 @@ function EventDirectory({ query, embedded, listing }) {
         }
       />
       {loading ? (
-        <p role="status">Loading events…</p>
+        <EventCardSkeletonGrid count={6} label="Loading events" />
       ) : error ? (
         <EmptyState
           title="Couldn’t load events"

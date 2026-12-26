@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
 import { Layout } from "../../components/layout/Layout";
 import { PortalIcon } from "../../components/ui/PortalIcon";
 import "./help.css";
@@ -49,7 +48,7 @@ const FAQS = [
   },
 ];
 
-export function HelpPage() {
+export function HelpPage({ contact = false }) {
   const [openId, setOpenId] = useState("qr-entry");
 
   return (
@@ -57,48 +56,72 @@ export function HelpPage() {
       <main>
         <header className="help-intro">
           <h1>
-            Help <span>Center</span>
+            {contact ? (
+              <>
+                Contact <span>Us</span>
+              </>
+            ) : (
+              <>
+                Help <span>Center</span>
+              </>
+            )}
           </h1>
-          <p>Find answers about passes, gate entry, and refunds.</p>
+          <p>
+            {contact
+              ? "Get help with a payment, booking, or QR pass."
+              : "Find answers about passes, gate entry, and refunds."}
+          </p>
         </header>
 
         <div className="help-grid">
-          <section className="help-panel" aria-labelledby="faq-heading">
-            <h2 id="faq-heading">Frequently asked questions</h2>
-            {FAQS.map(({ id, icon, question, answer }) => {
-              const isOpen = openId === id;
-              return (
-                <div className="help-question" key={id}>
-                  <h3>
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={`faq-panel-${id}`}
-                      onClick={() => setOpenId(isOpen ? null : id)}
-                    >
-                      <span
-                        className="help-icon material-symbols-outlined"
-                        aria-hidden="true"
+          {contact ? (
+            <section className="help-panel">
+              <h2>Payment and ticket support</h2>
+              <p className="help-answer">
+                {FAQS.find(({ id }) => id === "contact").answer}
+              </p>
+            </section>
+          ) : (
+            <section className="help-panel" aria-labelledby="faq-heading">
+              <h2 id="faq-heading">Frequently asked questions</h2>
+              {FAQS.map(({ id, icon, question, answer }) => {
+                const isOpen = openId === id;
+                return (
+                  <div className="help-question" key={id}>
+                    <h3>
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={`faq-panel-${id}`}
+                        onClick={() => setOpenId(isOpen ? null : id)}
                       >
-                        {icon}
-                      </span>
-                      {question}
-                      <span className="help-chevron">
-                        <PortalIcon name={isOpen ? "less" : "more"} size={17} />
-                      </span>
-                    </button>
-                  </h3>
-                  <p
-                    className="help-answer"
-                    id={`faq-panel-${id}`}
-                    hidden={!isOpen}
-                  >
-                    {answer}
-                  </p>
-                </div>
-              );
-            })}
-          </section>
+                        <span
+                          className="help-icon material-symbols-outlined"
+                          aria-hidden="true"
+                        >
+                          {icon}
+                        </span>
+                        {question}
+                        <span className="help-chevron">
+                          <PortalIcon
+                            name={isOpen ? "less" : "more"}
+                            size={17}
+                          />
+                        </span>
+                      </button>
+                    </h3>
+                    <p
+                      className="help-answer"
+                      id={`faq-panel-${id}`}
+                      hidden={!isOpen}
+                    >
+                      {answer}
+                    </p>
+                  </div>
+                );
+              })}
+            </section>
+          )}
 
           <aside className="help-aside" aria-label="Festival support desk">
             <section className="help-panel help-contact">

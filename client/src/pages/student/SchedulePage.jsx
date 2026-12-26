@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { EmptyState } from "../../components/ui/EmptyState";
+import { ScheduleSkeleton, MetricSkeleton } from "../../components/ui/Skeleton";
 import { EventPoster } from "../../components/events/EventPoster";
 import { Layout } from "../../components/layout/Layout";
 import { PortalIcon } from "../../components/ui/PortalIcon";
@@ -11,7 +12,11 @@ import {
 } from "../../components/events/EventCategoryTabs";
 import { useApi } from "../../hooks/useApi";
 import { useRefresh } from "../../hooks/useRefresh";
-import { eventDateIST, eventStatus, festivalDays } from "../../utils/festivalDays";
+import {
+  eventDateIST,
+  eventStatus,
+  festivalDays,
+} from "../../utils/festivalDays";
 import { formatINR } from "../../utils/format";
 import "./schedule.css";
 
@@ -122,7 +127,13 @@ function EventPreview({ event: e, day, panel, mine, checkedIn }) {
         ) : (
           <div className="agenda-purchase">
             <div>
-              <strong>{formatINR(price)}</strong>{" "}
+              <strong>
+                {e.pricingPending ? (
+                  <MetricSkeleton digits={4} />
+                ) : (
+                  formatINR(price)
+                )}
+              </strong>{" "}
               {e.early && <del>{formatINR(e.price)}</del>}
               {group && (
                 <Link to={path + "?size=" + group.quantity + "#checkout"}>
@@ -132,11 +143,13 @@ function EventPreview({ event: e, day, panel, mine, checkedIn }) {
               )}
             </div>
             <Link className="pe-primary" to={path + (open ? "#checkout" : "")}>
-              {open
-                ? price
-                  ? "Book Pass · " + formatINR(price)
-                  : "Register Free"
-                : "View Details"}{" "}
+              {open && e.pricingPending
+                ? "Book Pass"
+                : open
+                  ? price
+                    ? "Book Pass · " + formatINR(price)
+                    : "Register Free"
+                  : "View Details"}{" "}
               <PortalIcon name="arrow" size={15} />
             </Link>
           </div>
@@ -155,12 +168,13 @@ function EventPreview({ event: e, day, panel, mine, checkedIn }) {
   );
 }
 
-function Schedule({ events: catalog, now, student, onRefresh }) {
+function Schedule({ events: catalog, now, student, onRefresh, loading }) {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const mine = student && params.get("mine") === "1";
   const wallet = useApi(mine ? "/api/tickets/my" : null);
   useRefresh(wallet.refetch, mine, 30000);
+  const pending = loading || (mine && !wallet.data && !wallet.error);
   const confirmed = new Map(
     (wallet.data?.tickets || [])
       .filter((t) => t.status === "valid" || t.status === "used")
@@ -265,7 +279,7 @@ function Schedule({ events: catalog, now, student, onRefresh }) {
           </button>
         </div>
       </div>
-      {options.length > 0 && (
+      {!pending && options.length > 0 && (
         <div className="agenda-dates" role="group" aria-label="Schedule dates">
           {options.map((d, i) => {
             const past = d.key < today && d.items.every(ended);
@@ -320,31 +334,35 @@ function Schedule({ events: catalog, now, student, onRefresh }) {
           </button>
         </div>
       )}
-      <div className="agenda-filters">
-        <EventCategorySelect
-          events={events}
-          value={category}
-          onChange={setCategory}
-        />
-        <EventCategoryTabs
-          events={events}
-          selected={category ? [category] : free ? ["free"] : []}
-          onChange={([key]) => {
-            setCategory(key || "");
-            if (!key) setFree(false);
-          }}
-        >
-          <button
-            className="agenda-free"
-            aria-pressed={free}
-            onClick={() => setFree(!free)}
+      {pending ? (
+        <ScheduleSkeleton count={5} />
+      ) : (
+        <div className="agenda-filters">
+          <EventCategorySelect
+            events={events}
+            value={category}
+            onChange={setCategory}
+          />
+          <EventCategoryTabs
+            events={events}
+            selected={category ? [category] : free ? ["free"] : []}
+            onChange={([key]) => {
+              setCategory(key || "");
+              if (!key) setFree(false);
+            }}
           >
-            <PortalIcon name="ticket" size={15} /> Free Only (
-            {events.filter((e) => !e.price).length})
-          </button>
-        </EventCategoryTabs>
-      </div>
-      {!catalog.length ? (
+            <button
+              className="agenda-free"
+              aria-pressed={free}
+              onClick={() => setFree(!free)}
+            >
+              <PortalIcon name="ticket" size={15} /> Free Only (
+              {events.filter((e) => !e.price).length})
+            </button>
+          </EventCategoryTabs>
+        </div>
+      )}
+      {pending ? null : !catalog.length ? (
         <EmptyState
           heading="Schedule"
           count="events"
@@ -360,8 +378,6 @@ function Schedule({ events: catalog, now, student, onRefresh }) {
           actionLabel="Retry"
           onAction={wallet.refetch}
         />
-      ) : mine && !wallet.data ? (
-        <p role="status">Loading your schedule…</p>
       ) : mine && !events.length ? (
         <EmptyState
           icon="ticket"
@@ -490,6 +506,8 @@ export function SchedulePage() {
       phase,
       live,
       day: eventDateIST(e.startsAt),
+      pricingPending:
+        phase === "Published" && !!e.price && offers.loading && !offers.data,
       ...(phase === "Published" && e.price ? prices.get(e._id) : {}),
     };
   });
@@ -502,11 +520,10 @@ export function SchedulePage() {
             actionLabel="Retry"
             onAction={schedule.refetch}
           />
-        ) : schedule.loading && !schedule.data ? (
-          <p role="status">Loading schedule…</p>
         ) : (
           <Schedule
             key={user?._id || user?.id || "guest"}
+            loading={schedule.loading && !schedule.data}
             student={user?.role === "student"}
             events={events}
             now={now}

@@ -104,6 +104,54 @@
 .guest-options {
   position: relative;
 }
+.navbar-options-trigger {
+  position: relative;
+}
+.fest-header .profile-control ~ .guest-options .navbar-options-trigger,
+:is([data-role="admin"], [data-role="staff"]) .fest-header .theme-switch {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+.fest-header .profile-control ~ .guest-options .navbar-options-trigger svg {
+  width: 18px;
+  height: 18px;
+}
+:is([data-role="admin"], [data-role="staff"]) .fest-header .theme-switch span {
+  font-size: 18px;
+}
+.nav-menu-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--action);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  border: 2px solid var(--sheet);
+}
+.dark .nav-menu-count {
+  color: #101225;
+}
+.guest-options-panel .nav-menu-badge {
+  margin-left: auto;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--action);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
 .guest-options-panel {
   position: absolute;
   top: calc(100% + 8px);
@@ -149,6 +197,87 @@
 }
 .guest-options-panel > :is(button, a):is(:hover, :focus-visible),
 .guest-options .header-icon[aria-expanded="true"] {
+  background: var(--tint);
+  color: var(--action);
+}
+.board-user-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  width: min(248px, 90vw);
+  display: grid;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: var(--elevation);
+}
+.board-user-header {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--soft);
+  border: 1px solid var(--rule);
+}
+.board-user-name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.board-user-email {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.board-user-role {
+  justify-self: start;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--tint);
+  color: var(--action);
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.board-user-list {
+  display: grid;
+  gap: 3px;
+}
+.board-user-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 550;
+  text-align: left;
+}
+.board-user-item svg {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--action);
+}
+.board-user-item:is(:hover, :focus-visible) {
   background: var(--tint);
   color: var(--action);
 }

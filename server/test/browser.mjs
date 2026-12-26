@@ -232,7 +232,7 @@ try {
   await visitor.close();
   console.log("PASS schedule guest redirect, confirmed tickets and reset");
   const student = await login("aarav.23cs@example.edu", "Elysium2026", "/");
-  await student.getByText("HackVerse 24h", { exact: true }).first().waitFor();
+  await student.locator(".showcase .sample-ticket").waitFor();
   await student.evaluate(() => document.fonts.ready);
   for (const selector of [".profile-control > button", ".invitation-bell"]) {
     const button = student.locator(selector);
@@ -342,6 +342,11 @@ try {
   await student.evaluate(() => window.scrollTo(0, 0));
   await student.emulateMedia({ reducedMotion: "no-preference" });
   const scene = student.locator(".showcase");
+  const preview = scene.locator(".sample-ticket");
+  assert.equal(await preview.count(), 1);
+  assert.equal(await preview.getAttribute("href"), "/schedule");
+  assert.match(await preview.innerText(), /DEMO TICKET/);
+  assert.equal(await scene.locator(".mini-days div").count(), 3);
   assert.ok(
     await scene.evaluate(
       (el) => el.getAnimations({ subtree: true }).length > 0,
@@ -363,7 +368,7 @@ try {
   });
   const touchPage = await phone.newPage();
   await touchPage.goto(base);
-  await touchPage.getByText("HackVerse 24h", { exact: true }).first().waitFor();
+  await touchPage.locator(".showcase .sample-ticket").waitFor();
   await touchPage.evaluate(() => document.fonts.ready);
   const samplePass = touchPage.locator(".sample-ticket");
   await touchPage.locator(".showcase-slot").scrollIntoViewIfNeeded();

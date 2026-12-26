@@ -2,7 +2,17 @@ import { ResponsiveTabs } from "../../components/ui/ResponsiveTabs";
 import React, { useMemo, useState } from "react";
 import { toast } from "../../utils/toast";
 import { Layout } from "../../components/layout/Layout";
-import { FestivalSelect, FestivalOption } from "../../components/ui/FestivalSelect";
+import {
+  FestivalSelect,
+  FestivalOption,
+} from "../../components/ui/FestivalSelect";
+import {
+  ButtonSpinner,
+  AsyncButton,
+  DirectoryStatsSkeleton,
+  Skeleton,
+  TableSkeletonRows,
+} from "../../components/ui/Skeleton";
 import { useApi } from "../../hooks/useApi";
 import { apiFetch } from "../../api/client";
 import "./admin-directory.css";
@@ -190,115 +200,123 @@ export function AdminUsersPage() {
             <p>Manage student accounts and gatekeeper access.</p>
           </div>
           <div className="admin-dir-actions">
-            <button
+            <AsyncButton
               type="button"
               className="pe-primary admin-dir-export"
               onClick={exportCsv}
+              icon={
+                <svg
+                  viewBox="0 0 24 24"
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+              }
             >
-              <svg
-                viewBox="0 0 24 24"
-                width="15"
-                height="15"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
               Export CSV
-            </button>
+            </AsyncButton>
           </div>
         </header>
 
-        <section className="admin-dir-kpis" aria-label="User metrics">
-          <article className="admin-dir-kpi">
-            <div className="admin-dir-kpi-top">
-              <span>Total Students</span>
-              <span className="admin-dir-kpi-icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="15"
-                  height="15"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.1"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+        {loading ? (
+          <DirectoryStatsSkeleton />
+        ) : (
+          <section className="admin-dir-kpis" aria-label="User metrics">
+            <article className="admin-dir-kpi">
+              <div className="admin-dir-kpi-top">
+                <span>Total Students</span>
+                <span className="admin-dir-kpi-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="15"
+                    height="15"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.1"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                </span>
+              </div>
+              <strong>{summary.totalStudents.toLocaleString("en-IN")}</strong>
+              <small>+{summary.newThisMonth} new this month</small>
+            </article>
+            <article className="admin-dir-kpi">
+              <div className="admin-dir-kpi-top">
+                <span>Active Students</span>
+                <span className="admin-pill admin-pill--green">Active</span>
+              </div>
+              <strong>{summary.activeStudents.toLocaleString("en-IN")}</strong>
+              <small>{activePct}% active accounts</small>
+            </article>
+            <article className="admin-dir-kpi">
+              <div className="admin-dir-kpi-top">
+                <span>Gatekeepers</span>
+                <span className="admin-dir-kpi-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="15"
+                    height="15"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.1"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <circle cx="8" cy="15" r="4" />
+                    <path d="m10.85 12.15 9.15-9.15M18 5l2 2M15 8l2 2" />
+                  </svg>
+                </span>
+              </div>
+              <strong>{summary.gatekeepers.toLocaleString("en-IN")}</strong>
+              <small>
+                {summary.activeGates} active{" "}
+                {summary.activeGates === 1 ? "gate" : "gates"} assigned
+              </small>
+            </article>
+            <article className="admin-dir-kpi">
+              <div className="admin-dir-kpi-top">
+                <span>Suspended Accounts</span>
+                <span
+                  className={`admin-dir-kpi-icon ${summary.suspendedAccounts > 0 ? "admin-dir-kpi-icon--warn" : ""}`}
+                  aria-hidden="true"
                 >
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-              </span>
-            </div>
-            <strong>{summary.totalStudents.toLocaleString("en-IN")}</strong>
-            <small>+{summary.newThisMonth} new this month</small>
-          </article>
-          <article className="admin-dir-kpi">
-            <div className="admin-dir-kpi-top">
-              <span>Active Students</span>
-              <span className="admin-pill admin-pill--green">Active</span>
-            </div>
-            <strong>{summary.activeStudents.toLocaleString("en-IN")}</strong>
-            <small>{activePct}% active accounts</small>
-          </article>
-          <article className="admin-dir-kpi">
-            <div className="admin-dir-kpi-top">
-              <span>Gatekeepers</span>
-              <span className="admin-dir-kpi-icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="15"
-                  height="15"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.1"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <circle cx="8" cy="15" r="4" />
-                  <path d="m10.85 12.15 9.15-9.15M18 5l2 2M15 8l2 2" />
-                </svg>
-              </span>
-            </div>
-            <strong>{summary.gatekeepers.toLocaleString("en-IN")}</strong>
-            <small>
-              {summary.activeGates} active{" "}
-              {summary.activeGates === 1 ? "gate" : "gates"} assigned
-            </small>
-          </article>
-          <article className="admin-dir-kpi">
-            <div className="admin-dir-kpi-top">
-              <span>Suspended Accounts</span>
-              <span
-                className={`admin-dir-kpi-icon ${summary.suspendedAccounts > 0 ? "admin-dir-kpi-icon--warn" : ""}`}
-                aria-hidden="true"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="15"
-                  height="15"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.1"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-                  <line x1="12" y1="9" x2="12" y2="13" />
-                  <line x1="12" y1="17" x2="12.01" y2="17" />
-                </svg>
-              </span>
-            </div>
-            <strong>{summary.suspendedAccounts.toLocaleString("en-IN")}</strong>
-            <small>Pending review / disciplinary</small>
-          </article>
-        </section>
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="15"
+                    height="15"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.1"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                </span>
+              </div>
+              <strong>
+                {summary.suspendedAccounts.toLocaleString("en-IN")}
+              </strong>
+              <small>Pending review / disciplinary</small>
+            </article>
+          </section>
+        )}
 
         <ResponsiveTabs
           label="User roles"
@@ -310,8 +328,14 @@ export function AdminUsersPage() {
             setPage(1);
           }}
           options={[
-            ["student", "Students (" + summary.totalStudents + ")"],
-            ["staff", "Gatekeepers (" + summary.gatekeepers + ")"],
+            [
+              "student",
+              loading ? "Students" : `Students (${summary.totalStudents})`,
+            ],
+            [
+              "staff",
+              loading ? "Gatekeepers" : `Gatekeepers (${summary.gatekeepers})`,
+            ],
           ]}
         />
 
@@ -416,18 +440,12 @@ export function AdminUsersPage() {
               </thead>
               <tbody>
                 {loading && (
-                  <tr>
-                    <td
-                      colSpan={6}
-                      style={{
-                        textAlign: "center",
-                        padding: 32,
-                        color: "var(--muted)",
-                      }}
-                    >
-                      Loading {role === "staff" ? "gatekeepers" : "students"}…
-                    </td>
-                  </tr>
+                  <TableSkeletonRows
+                    rows={6}
+                    columns={6}
+                    label={`Loading ${role === "staff" ? "gatekeepers" : "students"}…`}
+                    cellWidths={["76%", "80%", "56%", "52%", "58%", "48%"]}
+                  />
                 )}
                 {!loading && !users.length && (
                   <tr>
@@ -528,10 +546,14 @@ export function AdminUsersPage() {
             </table>
           </div>
           <footer className="admin-dir-foot">
-            <span>
-              Showing {startItem}–{endItem} of {pagination.total}{" "}
-              {role === "staff" ? "gatekeepers" : "students"}
-            </span>
+            {loading ? (
+              <Skeleton width={160} height={15} />
+            ) : (
+              <span>
+                Showing {startItem}–{endItem} of {pagination.total}{" "}
+                {role === "staff" ? "gatekeepers" : "students"}
+              </span>
+            )}
             <div className="admin-dir-pager">
               <button
                 type="button"
@@ -663,11 +685,15 @@ export function AdminUsersPage() {
                   disabled={busy}
                   onClick={() => toggleSuspended(selected)}
                 >
-                  {busy
-                    ? "Updating…"
-                    : selected.suspended
-                      ? "Reactivate Account"
-                      : "Suspend Account"}
+                  {busy ? (
+                    <>
+                      <ButtonSpinner size={13} /> Updating…
+                    </>
+                  ) : selected.suspended ? (
+                    "Reactivate Account"
+                  ) : (
+                    "Suspend Account"
+                  )}
                 </button>
               </div>
             </div>

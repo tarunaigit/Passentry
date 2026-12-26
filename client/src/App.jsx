@@ -21,7 +21,9 @@ const SchedulePage = lazy(() =>
   })),
 );
 const HelpPage = lazy(() =>
-  import("./pages/shared/HelpPage").then((module) => ({ default: module.HelpPage })),
+  import("./pages/shared/HelpPage").then((module) => ({
+    default: module.HelpPage,
+  })),
 );
 const MyTicketsPage = lazy(() =>
   import("./pages/student/MyTicketsPage").then((module) => ({
@@ -68,7 +70,11 @@ const GateStatusPage = lazy(() =>
     default: module.GateStatusPage,
   })),
 );
-import { AuthPage } from "./pages/auth/AuthPage";
+const AuthPage = lazy(() =>
+  import("./pages/auth/AuthPage").then((module) => ({
+    default: module.AuthPage,
+  })),
+);
 const PrivacyTermsPage = lazy(() =>
   import("./pages/shared/PrivacyTermsPage").then((module) => ({
     default: module.PrivacyTermsPage,
@@ -85,6 +91,7 @@ const NotFoundPage = lazy(() =>
   })),
 );
 import { roleHome } from "./utils/roles";
+import { PageSuspenseFallback } from "./components/ui/PageSkeleton";
 const StudentPerksPage = lazy(() => import("./pages/student/StudentPerksPage"));
 const AdminOffersPage = lazy(() => import("./pages/admin/AdminOffersPage"));
 const PlannerPage = lazy(() => import("./pages/student/PlannerPage"));
@@ -92,7 +99,13 @@ const PlannerPage = lazy(() => import("./pages/student/PlannerPage"));
 function RequireRole({ roles, children }) {
   const { user, loading } = useAuth();
   const location = useLocation();
-  if (loading) return null;
+  if (loading) {
+    return (
+      <PageSuspenseFallback
+        pendingRole={roles.length === 1 ? roles[0] : undefined}
+      />
+    );
+  }
 
   const currentRole = user ? user.role : "guest";
   if (roles.includes(currentRole)) return children;
@@ -127,7 +140,11 @@ function AppRoutes() {
   }, []);
 
   if (!isOnline && pathname !== "/tickets" && pathname !== "/offline") {
-    return <OfflineErrorPage />;
+    return (
+      <Suspense fallback={<PageSuspenseFallback cover />}>
+        <OfflineErrorPage />
+      </Suspense>
+    );
   }
 
   return (
@@ -177,6 +194,14 @@ function AppRoutes() {
         element={
           <RequireRole roles={["guest", "student"]}>
             <PlannerPage key={location.key} />
+          </RequireRole>
+        }
+      />
+      <Route
+        path="/contact"
+        element={
+          <RequireRole roles={["guest", "student"]}>
+            <HelpPage key="contact" contact />
           </RequireRole>
         }
       />
@@ -280,7 +305,14 @@ function AppRoutes() {
       <Route path="/signup" element={<AuthPage defaultTab="signup" />} />
       <Route path="/legal" element={<PrivacyTermsPage />} />
       <Route path="/offline" element={<OfflineErrorPage />} />
-      <Route path="*" element={<NotFoundPage />} />
+      <Route
+        path="*"
+        element={
+          <Suspense fallback={<PageSuspenseFallback cover />}>
+            <NotFoundPage />
+          </Suspense>
+        }
+      />
     </Routes>
   );
 }
@@ -306,13 +338,7 @@ export default function App() {
     <ThemeProvider>
       <AuthProvider>
         <BrowserRouter>
-          <Suspense
-            fallback={
-              <main role="status" className="p-6 text-white font-mono">
-                Loading…
-              </main>
-            }
-          >
+          <Suspense fallback={<PageSuspenseFallback />}>
             <AppRoutes />
           </Suspense>
           <Notifications />

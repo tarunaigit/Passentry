@@ -58,7 +58,7 @@
   color: var(--muted);
 }
 .history-heading i,
-.history-metrics span:before {
+.history-metrics div > span:before {
   content: "";
   display: inline-block;
   width: 7px;
@@ -93,15 +93,15 @@
   letter-spacing: -0.035em;
   line-height: 1.3;
 }
-.history-metrics span {
+.history-metrics div > span {
   color: var(--muted);
   font-size: 12px;
   white-space: nowrap;
 }
-.history-metrics span:before {
+.history-metrics div > span:before {
   margin-right: 6px;
 }
-.history-metrics div:first-child span:before {
+.history-metrics div:first-child > span:before {
   display: none;
 }
 .history-tools {
@@ -337,6 +337,16 @@
   .history-line td {
     padding: 0;
     border: 0;
+  }
+  /* The second grid column normally gets its width from the scan text. */
+  .history-line.pe-sk-table-row {
+    grid-template-columns: minmax(0, 1fr) min(32%, 108px);
+  }
+  .history-line.pe-sk-table-row td:nth-child(5) {
+    justify-self: stretch;
+  }
+  .history-line.pe-sk-table-row :is(td:first-child, td:nth-child(5), td:nth-child(6)) .pe-skeleton {
+    margin-left: auto;
   }
   .history-line td:nth-child(2) {
     grid-area: 1/1;
