@@ -58,7 +58,13 @@ const uploadsDir = path.resolve(process.env.UPLOAD_DIR);
 if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
 }
-app.use("/uploads", express.static(uploadsDir));
+app.use(
+  "/uploads",
+  express.static(uploadsDir, {
+    maxAge: "30d",
+    immutable: true,
+  }),
+);
 
 app.get("/api/health", async (_req, res) => {
   let ok = false;

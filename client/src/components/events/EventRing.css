@@ -446,6 +446,16 @@
   }
 }
 
+/* Tablet side-by-side range only (821px–1023px) — leaves mobile and desktop untouched */
+@media (min-width: 821px) and (max-width: 1023px) {
+  .event-ring {
+    padding-inline: 0;
+  }
+  .event-ring-title {
+    font-size: 16.5px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .event-ring-card,
   .event-ring-dot,

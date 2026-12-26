@@ -102,12 +102,14 @@ function CampusEvents({ events, loading, error, refetch }) {
     <section className="campus-lineup">
       <div className="festival-width trending-section">
         <div className="section-intro">
-          <div>
-            <p>{upcoming ? "Live across campus" : "Upcoming & recent"}</p>
-            <h2>
-              <PortalIcon name="flame" size={25} />
-              {upcoming ? "Upcoming Campus Events" : "Campus Events"}
-            </h2>
+          <div className="campus-heading">
+            <span className="event-calendar-icon" aria-hidden="true">
+              <PortalIcon name="calendar" size={22} />
+            </span>
+            <div>
+              <p>{upcoming ? "Live across campus" : "Upcoming & recent"}</p>
+              <h2>{upcoming ? "Upcoming Campus Events" : "Campus Events"}</h2>
+            </div>
           </div>
           <div
             className="segment-bar"

@@ -13,15 +13,17 @@ export function useApi(
   });
   const [revision, setRevision] = useState(0);
   const refetch = useCallback(() => setRevision((current) => current + 1), []);
-  const settings = JSON.stringify(options);
+  const settings = Object.keys(options).length ? JSON.stringify(options) : "";
   useEffect(() => {
     if (!path) return;
     const controller = new AbortController();
     setState((previous) => ({ ...previous, loading: true, error: null }));
-    const timer = setTimeout(async () => {
+
+    const run = async () => {
       try {
+        const extra = settings ? JSON.parse(settings) : undefined;
         const data = await apiFetch(path, {
-          ...JSON.parse(settings),
+          ...extra,
           signal: controller.signal,
         });
         if (!controller.signal.aborted)
@@ -30,9 +32,18 @@ export function useApi(
         if (!controller.signal.aborted)
           setState({ data: null, loading: false, error });
       }
-    }, delay);
+    };
+
+    if (delay > 0) {
+      const timer = setTimeout(run, delay);
+      return () => {
+        clearTimeout(timer);
+        controller.abort();
+      };
+    }
+
+    run();
     return () => {
-      clearTimeout(timer);
       controller.abort();
     };
   }, [path, settings, delay, revision, ...dependencies]);

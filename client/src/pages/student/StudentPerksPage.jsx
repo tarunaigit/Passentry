@@ -409,7 +409,7 @@ export default function StudentPerksPage() {
         <section id="active-offers" ref={offersRef} className="active-offers">
           <div className="active-offers-head">
             <div className="active-offers-title">
-              <span className="active-offers-icon" aria-hidden="true">
+              <span className="event-calendar-icon" aria-hidden="true">
                 <PortalIcon name="calendar" size={22} />
               </span>
               <div>

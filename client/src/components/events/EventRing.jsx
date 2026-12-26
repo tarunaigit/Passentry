@@ -60,7 +60,6 @@ export function EventRing({ events = [], onBook }) {
   const [phase, setPhase] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const [paused, setPaused] = useState(false);
   const [size, setSize] = useState({ width: 640, height: 460 });
 
   // Measure container with ResizeObserver so the ellipse fits mobile & desktop.
@@ -136,16 +135,18 @@ export function EventRing({ events = [], onBook }) {
     [count],
   );
 
-  // Auto-rotate smoothly when idle, respecting hover/focus/drag and prefers-reduced-motion.
+  // Auto-rotate endlessly across all screen sizes (never stops after a click/tap).
+  // Resets the 4.5s countdown whenever the active card changes or while dragging.
   useEffect(() => {
-    if (count < 2 || paused || dragging) return;
+    if (count < 2 || dragging) return;
     const motion = window.matchMedia?.("(prefers-reduced-motion: no-preference)");
     if (motion && !motion.matches) return;
     const timer = setInterval(() => {
+      if (dragRef.current.active) return;
       rotateTo(Math.round(currentRef.current) + 1);
     }, 4500);
     return () => clearInterval(timer);
-  }, [count, paused, dragging, rotateTo]);
+  }, [count, dragging, activeIndex, rotateTo]);
 
   // Clamp if the events list shrinks.
   useEffect(() => {
@@ -165,24 +166,29 @@ export function EventRing({ events = [], onBook }) {
   }
 
   // Responsive horizontal stacked coverflow sizing (never-ending loop, inline vertically).
-  const isCompact = size.width < 520;
+  const winW = typeof window !== "undefined" ? window.innerWidth : 1280;
+  const isTabletSide = winW >= 821 && winW <= 1023;
+  const isCompact = !isTabletSide && size.width < 520;
   const cardWidth = Math.round(
-    isCompact
-      ? Math.min(286, Math.max(228, size.width * 0.7))
-      : Math.min(340, Math.max(280, size.width * 0.54)),
+    isTabletSide
+      ? Math.min(312, Math.max(256, size.width * 0.72))
+      : isCompact
+        ? Math.min(286, Math.max(228, size.width * 0.7))
+        : Math.min(340, Math.max(280, size.width * 0.54)),
   );
-  // Desktop stays identical; mobile shows maximum width of side cards with a thin 4px edge margin.
-  const stepX = isCompact
-    ? Math.max(54, Math.round(size.width / 2 - (cardWidth * 0.84) / 2 - 4))
-    : Math.max(138, Math.min(cardWidth * 0.62, size.width * 0.29));
+  // Desktop (>=1024) and mobile (<=820) stay 100% untouched; only 821–1023px tablet side-by-side gets balanced spacing.
+  const stepX = isTabletSide
+    ? Math.round(Math.max(54, Math.min(82, (size.width - cardWidth * 0.86) * 0.44)))
+    : isCompact
+      ? Math.max(54, Math.round(size.width / 2 - (cardWidth * 0.84) / 2 - 4))
+      : Math.max(138, Math.min(cardWidth * 0.62, size.width * 0.29));
 
   const handlePointerDown = (e) => {
-    if (count < 2 || (e.pointerType === "mouse" && e.button !== 0)) return;
+    if (count < 2 || !e.isPrimary || e.button !== 0) return;
     if (e.target.closest("button")) return;
-    if (rafRef.current) {
-      cancelAnimationFrame(rafRef.current);
-      rafRef.current = null;
-    }
+    // Keep a tap on the pressed card even if it moves before pointerup.
+    const target = e.target.closest(".event-ring-card") || e.currentTarget;
+    target.setPointerCapture(e.pointerId);
     dragRef.current = {
       active: true,
       pointerId: e.pointerId,
@@ -200,6 +206,11 @@ export function EventRing({ events = [], onBook }) {
     if (!drag.active || drag.pointerId !== e.pointerId) return;
     const dx = e.clientX - drag.startX;
     if (!drag.moved && Math.abs(dx) > 6) {
+      // Only a real drag should interrupt the rotation. A tap on the
+      // incoming front card must let it finish moving into place.
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+      drag.startPhase = currentRef.current;
       drag.moved = true;
       setDragging(true);
       try {
@@ -287,10 +298,6 @@ export function EventRing({ events = [], onBook }) {
       aria-roledescription="carousel"
       aria-label="Featured campus events"
       tabIndex={0}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") {
           e.preventDefault();
@@ -359,7 +366,7 @@ export function EventRing({ events = [], onBook }) {
                 transform: `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, 0px, 0) scale(${scale.toFixed(3)})`,
                 opacity: opacity.toFixed(3),
                 zIndex,
-                pointerEvents: abs > 1.15 ? "none" : "auto",
+                pointerEvents: opacity > 0 ? "auto" : "none",
                 animationDelay: `${(-index * 0.9).toFixed(1)}s`,
               }}
               onClick={

@@ -59,7 +59,10 @@
   gap: 14px 16px;
   margin-bottom: clamp(19px, 2.1vw, 30px);
 }
-.section-intro > div:first-child {
+.campus-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin-right: auto;
 }
 .section-intro .segment-bar {
@@ -73,17 +76,28 @@
   color: var(--action);
   font-size: 12px;
   font-weight: 650;
-  margin-bottom: 4px;
+  line-height: 1.25;
+  margin-bottom: 3px;
 }
 .section-intro h2 {
-  display: flex;
-  gap: 8px;
-  align-items: center;
+  line-height: 1.15;
   font-size: clamp(23px, 2vw, 32px);
   letter-spacing: -0.04em;
 }
-.section-intro h2 svg {
-  color: #ff8d38;
+.event-calendar-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 30% 30%, #ffe6d5, #ede8ff);
+  border: 1px solid var(--rule);
+  display: grid;
+  place-items: center;
+  color: #6b45f2;
+  flex-shrink: 0;
+}
+.dark .event-calendar-icon {
+  background: var(--tint);
+  color: var(--action);
 }
 .section-intro a {
   position: relative;
@@ -377,14 +391,29 @@
     padding-block: 32px;
   }
   .section-intro {
-    gap: 12px 5px;
+    gap: 12px;
+    align-items: center;
+  }
+  .campus-heading {
+    width: 100%;
+    gap: 9px;
+  }
+  .campus-lineup .section-intro .category-select {
+    order: 0;
+    flex: 1;
+    min-width: 0;
   }
   .section-intro h2 {
     font-size: clamp(17px, 5.15vw, 23px);
-    gap: 4px;
   }
-  .section-intro h2 svg {
-    width: 19px;
+  .section-intro .event-calendar-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+  .section-intro .event-calendar-icon svg {
+    width: 17px;
+    height: 17px;
   }
   .section-intro a {
     font-size: 11px;

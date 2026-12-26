@@ -409,21 +409,6 @@
   align-items: center;
   gap: 12px;
 }
-.active-offers-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: radial-gradient(circle at 30% 30%, #ffe6d5, #ede8ff);
-  border: 1px solid var(--rule);
-  display: grid;
-  place-items: center;
-  color: #6b45f2;
-  flex-shrink: 0;
-}
-.dark .active-offers-icon {
-  background: var(--tint);
-  color: var(--action);
-}
 .active-offers-title h2 {
   font-size: clamp(19px, 1.55vw, 24px);
   font-weight: 800;
