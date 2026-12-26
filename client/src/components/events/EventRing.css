@@ -126,14 +126,6 @@
   cursor: pointer;
 }
 
-.event-ring:hover .event-ring-card {
-  animation-play-state: paused;
-}
-
-.event-ring-card[data-front="false"] {
-  cursor: pointer;
-}
-
 .event-ring-media {
   position: relative;
   border-radius: 12px;
