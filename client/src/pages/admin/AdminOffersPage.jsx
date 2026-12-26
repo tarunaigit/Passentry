@@ -725,7 +725,7 @@ export default function AdminOffersPage() {
   };
 
   return (
-    <Layout className="operations offers-admin">
+    <Layout className="operations offers-admin" pageLoading={loadingOffers}>
       <main className="offers-main">
         <header className="offers-head">
           <div>

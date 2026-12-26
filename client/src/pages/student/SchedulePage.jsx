@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { EmptyState } from "../../components/ui/EmptyState";
-import { ScheduleSkeleton, MetricSkeleton } from "../../components/ui/Skeleton";
+import { PageSpinner, ScheduleSkeleton, MetricSkeleton } from "../../components/ui/Skeleton";
 import { EventPoster } from "../../components/events/EventPoster";
 import { Layout } from "../../components/layout/Layout";
 import { PortalIcon } from "../../components/ui/PortalIcon";
@@ -234,6 +234,7 @@ function Schedule({ events: catalog, now, student, onRefresh, loading }) {
     setFree(false);
     setQuery("");
   };
+  if (loading) return <PageSpinner />;
   const toggleSchedule = () => {
     if (!student)
       return navigate(

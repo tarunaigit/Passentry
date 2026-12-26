@@ -1,5 +1,9 @@
 import crypto from "node:crypto";
 
+// CI deployment variables must not opt the isolated database into rollover.
+delete process.env.VERCEL_ENV;
+delete process.env.DEMO_ROLLOVER;
+
 Object.assign(process.env, {
   DOTENV_CONFIG_PATH: process.platform === "win32" ? "NUL" : "/dev/null",
   CORS_ORIGINS: "http://localhost:5080",

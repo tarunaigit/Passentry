@@ -285,6 +285,7 @@ export function AdminDashboardPage() {
 
   return (
     <Layout
+      pageLoading={loading && !data}
       className="operations dashboard-page"
       sectionId="dashboard"
       sectionReady={!loading}

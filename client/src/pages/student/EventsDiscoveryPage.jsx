@@ -39,16 +39,33 @@ const sorts = {
 export function EventsDiscoveryPage() {
   const location = useLocation();
   const home = location.pathname === "/";
-  const listing = useApi("/api/events?view=catalog");
+  const catalog = useApi("/api/events?view=catalog");
+  const { data, refetch } = catalog;
+  const listing = { ...catalog, loading: catalog.loading && !data };
+  useEffect(() => {
+    const demo = data?.events.filter((event) => event.isDemo);
+    if (!demo?.length) return;
+    const end = Math.max(...demo.map((event) => Date.parse(event.endsAt)));
+    // Refresh an open tab at the festival boundary without polling.
+    if (!(end > Date.now())) return;
+    let timer;
+    const check = () => {
+      const remaining = end - Date.now();
+      if (remaining <= 0) refetch();
+      else timer = setTimeout(check, Math.min(remaining, 2147483647));
+    };
+    check();
+    return () => clearTimeout(timer);
+  }, [data, refetch]);
   const expanded = location.hash === "#event-directory";
   useEffect(() => {
-    if (expanded)
+    if (expanded && !listing.loading)
       document
         .getElementById(location.hash.slice(1))
         ?.scrollIntoView({ block: "start" });
-  }, [expanded, location.key, location.hash]);
+  }, [expanded, location.key, location.hash, listing.loading]);
   return (
-    <Layout>
+    <Layout pageLoading={listing.loading}>
       <main className="discovery">
         {home && <FestivalHome expanded={expanded} listing={listing} />}
         {(!home || expanded) && (

@@ -382,7 +382,9 @@ export function EventRing({ events = [], onBook }) {
                 <img
                   src={event.image || event.posterUrl || "/posters/concert.jpg"}
                   alt={event.title}
-                  loading="lazy"
+                  loading={isFront ? "eager" : "lazy"}
+                  fetchpriority={isFront ? "high" : abs > 1 ? "low" : "auto"}
+                  decoding="async"
                   draggable={false}
                 />
                 {event.category && (

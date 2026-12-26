@@ -10,7 +10,7 @@
     "build": "npm --prefix client run build",
     "start": "npm --prefix server start",
     "setup": "npm --prefix server ci && npm --prefix client ci",
-    "test": "node --test client/test/planner.test.mjs && npm run verify",
+    "test": "node --test client/test/planner.test.mjs client/test/api.test.mjs && npm run verify",
     "test:browser": "node server/test/browser.mjs",
     "verify": "node server/verify.mjs",
     "prestart": "npm run build",

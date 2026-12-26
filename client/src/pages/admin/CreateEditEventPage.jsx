@@ -10,7 +10,7 @@ import { PortalIcon } from "../../components/ui/PortalIcon";
 import {
   ButtonSpinner,
   Skeleton,
-  EventEditorSkeleton,
+  PageSpinner,
   CancelledBookingsSkeleton,
 } from "../../components/ui/Skeleton";
 import "./event-editor.css";
@@ -261,7 +261,7 @@ export function CreateEditEventPage() {
           failed ? (
             <p role="status">Could not load event details.</p>
           ) : (
-            <EventEditorSkeleton />
+            <PageSpinner />
           )
         ) : original?.status === "Cancelled" ? (
           <CancelledEvent event={original} staff={staff} backLink={backLink} />

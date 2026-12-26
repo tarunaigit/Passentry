@@ -13,14 +13,23 @@ const eligible = {
   status: { $in: ["Published", "Sold out", "Completed"] },
 };
 const day = 86400000;
-const enabled = () =>
-  process.env.DEMO_MODE === "true" &&
+const testPayments = () =>
   /^rzp_test_[A-Za-z0-9]+$/.test(process.env.RAZORPAY_KEY_ID);
+function rolloverEnabled() {
+  const { DEMO_ROLLOVER, DEMO_MODE, VERCEL_ENV } = process.env;
+  return (
+    testPayments() &&
+    (DEMO_ROLLOVER === undefined
+      ? DEMO_MODE === "true" || VERCEL_ENV === "production"
+      : DEMO_ROLLOVER === "true")
+  );
+}
 let inFlight;
+let checkAfter = 0;
 
 // Never infer sample ownership from titles, dates or creators.
 export async function configureDemo() {
-  if (!enabled()) return;
+  if (process.env.DEMO_MODE !== "true" || !testPayments()) return;
   const ids = (process.env.DEMO_EVENT_IDS || "")
     .split(",")
     .map((id) => id.trim())
@@ -66,7 +75,17 @@ async function rollover() {
     .sort({ endsAt: -1 })
     .select("endsAt")
     .lean();
-  if (!last || last.endsAt > new Date()) return;
+  if (!last) return;
+  const now = Date.now();
+  if (+last.endsAt > now) {
+    // Cache only the next check, never event data. Wake at the festival boundary.
+    if (
+      process.env.NODE_ENV === "production" ||
+      process.env.VERCEL_ENV === "production"
+    )
+      checkAfter = Math.min(+last.endsAt, now + 15000);
+    return;
+  }
   await ensureCycleIndex();
   await mongoose.connection.transaction(async (session) => {
     const events = await Event.find(eligible)
@@ -126,25 +145,36 @@ async function rollover() {
     const shift = (Math.floor((now - first) / day) + 2) * day;
     const move = (date) => new Date(+date + shift);
     const demoCycleId = randomUUID();
+    // Keep per-event snapshots, but send one ordered batch per collection.
+    // The transaction callback recreates these batches on a write conflict.
+    const batches = new Map();
+    function queue(model, operation) {
+      if (!batches.has(model)) batches.set(model, []);
+      batches.get(model).push(operation);
+    }
+    function archive(model, filter, update) {
+      queue(model, { updateMany: { filter, update, timestamps: false } });
+    }
     for (const event of events) {
       // Every contender writes the same events. Mongo retries write conflicts and
       // the end-time check above makes the losing transaction a no-op.
-      await Event.updateOne(
-        { _id: event._id },
-        {
-          $set: {
-            startsAt: move(event.startsAt),
-            endsAt: move(event.endsAt),
-            status: "Published",
-            bookedCount: 0,
-            demoCycleId,
-            ...(event.registrationDeadline && {
-              registrationDeadline: move(event.registrationDeadline),
-            }),
+      queue(Event, {
+        updateOne: {
+          filter: { _id: event._id },
+          update: {
+            $set: {
+              startsAt: move(event.startsAt),
+              endsAt: move(event.endsAt),
+              status: "Published",
+              bookedCount: 0,
+              demoCycleId,
+              ...(event.registrationDeadline && {
+                registrationDeadline: move(event.registrationDeadline),
+              }),
+            },
           },
         },
-        { session },
-      );
+      });
       const filter = { eventId: event._id, demoSnapshot: { $exists: false } };
       const {
         _id,
@@ -179,43 +209,38 @@ async function rollover() {
           status,
         },
       };
-      const options = { session, timestamps: false };
-      await Order.updateMany(
+      archive(
+        Order,
         { ...filter, status: "pending_hold" },
-        { status: "failed", holdExpiresAt: null },
-        options,
+        { $set: { status: "failed", holdExpiresAt: null } },
       );
-      await Ticket.updateMany(
-        filter,
-        [
-          {
-            $set: {
-              demoCycleId: snapshot.demoCycleId,
-              demoSnapshot: {
-                $mergeObjects: [
-                  { $literal: snapshot.demoSnapshot },
-                  { ticketStatus: "$status" },
-                ],
-              },
-              status: {
-                $cond: [
-                  { $in: ["$status", ["used", "valid"]] },
-                  "expired",
-                  "cancelled",
-                ],
-              },
+      archive(Ticket, filter, [
+        {
+          $set: {
+            demoCycleId: snapshot.demoCycleId,
+            demoSnapshot: {
+              $mergeObjects: [
+                { $literal: snapshot.demoSnapshot },
+                { ticketStatus: "$status" },
+              ],
+            },
+            status: {
+              $cond: [
+                { $in: ["$status", ["used", "valid"]] },
+                "expired",
+                "cancelled",
+              ],
             },
           },
-        ],
-        { ...options, updatePipeline: true },
-      );
-      await BookingGroup.updateMany(
+        },
+      ]);
+      archive(
+        BookingGroup,
         { ...filter, state: { $in: ["inviting", "checkout"] } },
-        { state: "expired" },
-        options,
+        { $set: { state: "expired" } },
       );
       for (const model of [Order, BookingGroup, ScanLog]) {
-        await model.updateMany(filter, { $set: snapshot }, options);
+        archive(model, filter, { $set: snapshot });
       }
     }
     const rolling = new Set(ids.map(String));
@@ -273,13 +298,22 @@ async function rollover() {
               : source.reservations,
         },
       };
-      await Offer.updateOne({ _id: offer._id }, update, { session });
+      queue(Offer, { updateOne: { filter: { _id: offer._id }, update } });
+    }
+    for (const [model, operations] of batches) {
+      await model.bulkWrite(operations, { session, ordered: true });
     }
   });
 }
 
 export async function refreshDemoFestival(req, res, next) {
-  if (req.method === "GET" && req.path !== "/health" && enabled()) {
+  if (req.method !== "GET" && req.method !== "HEAD") checkAfter = 0;
+  if (
+    req.method === "GET" &&
+    req.path !== "/health" &&
+    rolloverEnabled() &&
+    Date.now() >= checkAfter
+  ) {
     inFlight ??= rollover().finally(() => {
       inFlight = undefined;
     });

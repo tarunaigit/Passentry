@@ -167,7 +167,7 @@ export default function StudentPerksPage() {
   }, [hash, key, loading]);
 
   return (
-    <Layout className="perks-page">
+    <Layout className="perks-page" pageLoading={loading && !offersApi.data}>
       <main>
         <div className="perks-fold">
           <header className="perks-hero">

@@ -439,6 +439,7 @@ export function GateScannerPage() {
 
   return (
     <Layout
+      pageLoading={loading && isAuthorized}
       className="operations scanner-page"
       headerBadge="Gate crew"
       showPageHeading={false}

@@ -197,7 +197,8 @@ Copy [server/.env.example](server/.env.example) to `server/.env` and configure:
 | `RAZORPAY_KEY_ID` | Yes | Razorpay key (`rzp_test_...` for dev/demo, `rzp_live_...` for prod) |
 | `RAZORPAY_KEY_SECRET` | Yes | Matching Razorpay API secret |
 | `RAZORPAY_WEBHOOK_SECRET` | Yes | Separate secret configured for Razorpay webhooks |
-| `DEMO_MODE` | Yes | `true` to enable demo seeding & automatic rollover; `false` in production |
+| `DEMO_MODE` | Yes | Keep `false` in production. Enables demo seed tooling locally. |
+| `DEMO_ROLLOVER` | Optional | Independent refresh of tagged events with test payments. Set `true` on the API host to enable or `false` to disable. |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Optional | Bootstrap administrator credentials on initial startup |
 | `TRUST_PROXY_HOPS` | Optional | Number of reverse proxy hops (e.g., `1`) in production |
 | `DEMO_EVENT_IDS` | Optional | Comma-separated IDs to tag existing sample events as `isDemo: true` |
@@ -241,7 +242,9 @@ All discounts are **admin-managed only** through **Admin → Offers & Discounts*
 
 ## On-Demand Demo Festival Rollover
 
-When `DEMO_MODE=true` and `RAZORPAY_KEY_ID` starts with `rzp_test_`, Passentry checks whether all eligible `isDemo: true` events have ended on visitor API reads (excluding `/api/health`). Live Razorpay keys never trigger rollover.
+With test Razorpay keys, rollover defaults on for `VERCEL_ENV=production` or `DEMO_MODE=true`. An explicit `DEMO_ROLLOVER` value overrides either default. If Vercel only hosts the frontend, set `DEMO_ROLLOVER=true` on the Express API host. Keep `DEMO_MODE=false` and verify the sample records already have `isDemo: true`. Live Razorpay keys never trigger rollover.
+
+The first API GET after the last eligible demo event ends (excluding `/api/health`) advances the festival in a MongoDB transaction. There is no background worker. Production instances can skip repeat checks for up to 15 seconds, bounded by the last event end. API responses are never cached. Use a replica set and verify the cycle-aware order index before enabling rollover.
 
 - Once all eligible demo events expire, they shift forward by whole days (preserving IST timings, event IDs, posters, venues, descriptions, and assigned staff).
 - Previous-cycle orders, payments, check-ins, and snapshots remain archived; old QR passes become expired and fresh bookings open under a new `demoCycleId`.

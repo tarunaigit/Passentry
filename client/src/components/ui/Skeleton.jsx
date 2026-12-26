@@ -46,6 +46,16 @@ export function MetricSkeleton({ digits = 2 }) {
   );
 }
 
+export function PageSpinner() {
+  return (
+    <div className="pe-page-spinner" role="status" aria-label="Loading page">
+      <span className="pe-page-spinner-mark" aria-hidden="true">
+        <img src="/icon.svg" width="28" height="28" alt="" />
+      </span>
+    </div>
+  );
+}
+
 export function ButtonSpinner({ size = 14, className = "" }) {
   return (
     <span

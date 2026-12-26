@@ -369,7 +369,7 @@ export function GateStatusPage() {
   }, [refetch]);
   const available = !!data?.events.length;
   return (
-    <Layout className="status-page" headerBadge="Gate crew">
+    <Layout className="status-page" headerBadge="Gate crew" pageLoading={loading && !data}>
       <main className="gs-main">
         <header className="gate-heading gs-row">
           <div>

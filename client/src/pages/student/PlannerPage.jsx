@@ -5,7 +5,7 @@ import { toast } from "../../utils/toast";
 import { PlannerPrompt } from "../../components/planner/PlannerPrompt";
 import { Layout } from "../../components/layout/Layout";
 import { EmptyState } from "../../components/ui/EmptyState";
-import { PlannerSkeleton, MetricSkeleton } from "../../components/ui/Skeleton";
+import { PageSpinner, MetricSkeleton } from "../../components/ui/Skeleton";
 import { PortalIcon } from "../../components/ui/PortalIcon";
 import { useAuth } from "../../context/AuthContext";
 import { useApi } from "../../hooks/useApi";
@@ -398,7 +398,7 @@ function Planner({ user }) {
     );
   }
   if (!schedule.data || (user && !organizer && !wallet.data)) {
-    return <PlannerSkeleton organizer={organizer} />;
+    return <PageSpinner />;
   }
 
   const rows = organizer && request ? organizerRows(events, request, now) : [];

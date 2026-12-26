@@ -16,6 +16,7 @@ const schema = z
   .object({
     NODE_ENV: z.enum(["production", "development", "test"]),
     DEMO_MODE: z.enum(["true", "false"]).optional(),
+    DEMO_ROLLOVER: z.enum(["true", "false"]).optional(),
     TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(10).optional(),
     PORT: z.coerce.number().int().min(1).max(65535),
     MONGODB_URI: z.string().refine((value) => {

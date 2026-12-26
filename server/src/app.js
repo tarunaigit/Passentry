@@ -44,6 +44,10 @@ app.use((req, res, next) => {
   next();
 });
 installSecurity(app);
+app.use("/api", (_req, res, next) => {
+  res.set("Cache-Control", "private, no-store");
+  next();
+});
 app.post(
   "/api/payments/webhook",
   express.raw({ type: "application/json", limit: "100kb" }),
@@ -99,6 +103,8 @@ if (fs.existsSync(clientDist)) {
   app.use(
     express.static(clientDist, {
       setHeaders: (res, filePath) => {
+        if (filePath.startsWith(path.join(clientDist, "posters") + path.sep))
+          res.setHeader("Cache-Control", "public, max-age=3600");
         if (filePath.includes(path.sep + "assets" + path.sep))
           res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
         if (filePath.endsWith("index.html") || filePath.endsWith("sw.js")) {

@@ -70,6 +70,45 @@
   border: 0;
 }
 
+.pe-page-spinner {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: calc(100svh - var(--header-height, 76px) - 4rem);
+}
+.pe-page-spinner-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(52px, 5vw, 62px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tint) 45%, var(--sheet));
+  box-shadow: inset 0 0 0 3px var(--tint);
+}
+.pe-page-spinner-mark img {
+  width: 48%;
+  height: auto;
+}
+.pe-page-spinner-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 45deg,
+    transparent 12%,
+    var(--orange) 45%,
+    #a454b6 72%,
+    var(--action)
+  );
+  mask: radial-gradient(closest-side, transparent calc(100% - 3.5px), black calc(100% - 3px));
+  animation: pe-spin 1s linear infinite;
+}
+.auth-split-form .pe-page-spinner {
+  min-height: 12rem;
+}
+
 /* Inline button spinner */
 .pe-btn-spinner {
   display: inline-block;
@@ -524,6 +563,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pe-skeleton,
+  .pe-page-spinner-mark::before,
   .pe-btn-spinner {
     animation: none;
   }

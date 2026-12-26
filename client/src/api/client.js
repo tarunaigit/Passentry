@@ -3,17 +3,15 @@ const inFlightGets = new Map();
 
 export async function apiFetch(path, options = {}) {
   const method = (options.method || "GET").toUpperCase();
+  // A write (including login/logout) separates all subsequent reads.
+  if (method !== "GET") inFlightGets.clear();
   const canDedupe =
     method === "GET" &&
-    !options.rawResponse &&
-    !options.signal &&
-    !options.headers;
+    Object.keys(options).every((key) => key === "signal" || key === "method");
+  const { signal } = options;
+  signal?.throwIfAborted();
 
-  if (canDedupe && inFlightGets.has(path)) {
-    return inFlightGets.get(path);
-  }
-
-  const execute = async () => {
+  const execute = async (requestSignal) => {
     const isFormData = options.body instanceof FormData;
     const headers = {
       ...(isFormData ? {} : { "Content-Type": "application/json" }),
@@ -21,7 +19,9 @@ export async function apiFetch(path, options = {}) {
     };
 
     const res = await fetch(path, {
+      cache: "no-store",
       ...options,
+      signal: requestSignal,
       headers,
       credentials: "include",
     });
@@ -49,11 +49,37 @@ export async function apiFetch(path, options = {}) {
     return data;
   };
 
-  if (!canDedupe) return execute();
+  if (!canDedupe) {
+    try {
+      return await execute(signal);
+    } finally {
+      // Reads that started while a mutation was pending may still see old data.
+      if (method !== "GET") inFlightGets.clear();
+    }
+  }
 
-  const promise = execute().finally(() => {
-    inFlightGets.delete(path);
+  let entry = inFlightGets.get(path);
+  if (!entry) {
+    const controller = new AbortController();
+    entry = { controller, readers: 0 };
+    entry.promise = execute(controller.signal).finally(() => {
+      if (inFlightGets.get(path) === entry) inFlightGets.delete(path);
+    });
+    inFlightGets.set(path, entry);
+  }
+  entry.readers++;
+  if (!signal) return entry.promise;
+  return new Promise((resolve, reject) => {
+    const abort = () => {
+      reject(signal.reason);
+      if (--entry.readers === 0 && inFlightGets.get(path) === entry) {
+        inFlightGets.delete(path);
+        entry.controller.abort();
+      }
+    };
+    signal.addEventListener("abort", abort, { once: true });
+    entry.promise
+      .then(resolve, reject)
+      .finally(() => signal.removeEventListener("abort", abort));
   });
-  inFlightGets.set(path, promise);
-  return promise;
 }

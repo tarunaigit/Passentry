@@ -4,7 +4,7 @@ import {
   ButtonSpinner,
   MetricSkeleton,
   SkeletonLines,
-  EventDetailSkeleton,
+  PageSpinner,
   OfferPricingSkeleton,
 } from "../../components/ui/Skeleton";
 import { GroupBooking } from "../../components/offers/GroupBooking";
@@ -381,7 +381,7 @@ export function EventDetailPage() {
       hideMobileBottomNav
     >
       <main className="event-detail">
-        {loading && <EventDetailSkeleton />}
+        {loading && <PageSpinner />}
         {!loading && loadFailed && (
           <button className="secondary-action" onClick={() => loadEvent()}>
             Retry loading event

@@ -136,8 +136,15 @@ export async function verifyDemo({
   process.env.DEMO_MODE = "false";
   await festival();
   assert.equal((await Event.findById(eventId)).demoCycleId, undefined);
-  process.env.DEMO_MODE = "true";
+  // Vercel production refreshes tagged events without enabling demo seeding.
+  process.env.VERCEL_ENV = "production";
+  process.env.DEMO_ROLLOVER = "false";
+  await festival();
+  assert.equal((await Event.findById(eventId)).demoCycleId, undefined);
+  delete process.env.DEMO_ROLLOVER;
   const visits = await Promise.all(Array.from({ length: 6 }, festival));
+  delete process.env.VERCEL_ENV;
+  process.env.DEMO_MODE = "true";
   const current = await Event.findById(eventId);
   assert.ok(
     current.demoCycleId &&

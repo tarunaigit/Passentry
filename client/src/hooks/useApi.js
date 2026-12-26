@@ -17,7 +17,11 @@ export function useApi(
   useEffect(() => {
     if (!path) return;
     const controller = new AbortController();
-    setState((previous) => ({ ...previous, loading: true, error: null }));
+    setState((previous) =>
+      previous.loading && !previous.error
+        ? previous
+        : { ...previous, loading: true, error: null },
+    );
 
     const run = async () => {
       try {
@@ -34,7 +38,7 @@ export function useApi(
       }
     };
 
-    if (delay > 0) {
+    if (delay > 0 && state.dataPath) {
       const timer = setTimeout(run, delay);
       return () => {
         clearTimeout(timer);

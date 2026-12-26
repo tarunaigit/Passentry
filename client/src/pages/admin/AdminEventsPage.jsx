@@ -139,6 +139,7 @@ export function AdminEventsPage() {
 
   return (
     <Layout
+      pageLoading={loading && !data}
       className="operations manage-page"
       sectionId="events"
       sectionReady={!loading}

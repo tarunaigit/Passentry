@@ -190,7 +190,7 @@ export function AdminUsersPage() {
   );
 
   return (
-    <Layout className="operations admin-dir">
+    <Layout className="operations admin-dir" pageLoading={loading && !data}>
       <main className="admin-dir-main">
         <header className="admin-dir-head">
           <div>

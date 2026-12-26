@@ -1,5 +1,5 @@
 import { useMenuDismiss } from "../../hooks/useMenuDismiss";
-import { ButtonSpinner, Skeleton } from "../ui/Skeleton";
+import { ButtonSpinner, PageSpinner, Skeleton } from "../ui/Skeleton";
 import {
   GroupContext,
   InvitationPanel,
@@ -182,6 +182,7 @@ export function Layout({
   children,
   className = "",
   pending = false,
+  pageLoading = false,
   pendingRole,
   hideFooter = false,
   hideHeader = false,
@@ -442,7 +443,9 @@ export function Layout({
         id={sectionId}
         className="site-content flex-1 flex flex-col relative"
       >
-        <GroupContext.Provider value={groups}>{children}</GroupContext.Provider>
+        <GroupContext.Provider value={groups}>
+          {pageLoading ? <PageSpinner /> : children}
+        </GroupContext.Provider>
       </div>
 
       {!cover &&

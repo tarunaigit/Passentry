@@ -40,6 +40,7 @@ export function EventPoster({
       : "/posters/" + stock + ".jpg";
   return (
     <img
+      decoding="async"
       {...props}
       alt={alt}
       src={failedUrl === src ? DEFAULT_POSTER : src}

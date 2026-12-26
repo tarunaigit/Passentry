@@ -2,7 +2,7 @@ import { ResponsiveTabs } from "../../components/ui/ResponsiveTabs";
 import { EmptyState } from "../../components/ui/EmptyState";
 import {
   AsyncButton,
-  TicketPassSkeletonGrid,
+  PageSpinner,
   OrderHistorySkeleton,
 } from "../../components/ui/Skeleton";
 import { toast } from "../../utils/toast";
@@ -168,6 +168,7 @@ function TicketWallet() {
   const pendingGroups = (groupState?.data?.groups || []).filter(
     (g) => g.owner && g.state !== "booked",
   );
+  if (loading) return <PageSpinner />;
   const sections = [
     ["active", "Active Passes (" + active.length + ")", "/tickets"],
     [
@@ -197,7 +198,6 @@ function TicketWallet() {
           Browse More Fests
         </Link>
       </header>
-      {loading && <TicketPassSkeletonGrid view={view} />}
       {!loading && loadFailed && (
         <button className="secondary-action" onClick={() => loadTickets()}>
           Retry loading tickets

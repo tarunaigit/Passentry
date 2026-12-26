@@ -161,7 +161,7 @@ export function ScanHistoryPage() {
   }, [data, loading, page, pages]);
 
   return (
-    <Layout className="history-page" headerBadge="Gate crew">
+    <Layout className="history-page" headerBadge="Gate crew" pageLoading={loading && !data}>
       <main className="history-main">
         <header className="history-heading gate-heading">
           <div>
