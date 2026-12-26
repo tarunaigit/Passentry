@@ -10,7 +10,7 @@ import { useRefresh } from "../../hooks/useRefresh";
 import { FestivalHeading } from "./FestivalHeading";
 import { PortalIcon } from "../ui/PortalIcon";
 import { ROLE_NAV, roleHome } from "../../utils/roles";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   Link,
   useLocation,
@@ -225,16 +225,21 @@ export function Layout({
   const section = useRef(null);
   const scrolledKey = useRef(null);
 
+  // Ensure lazy-loaded routes start at the top once their layout mounts.
+  useLayoutEffect(() => {
+    if (!location.hash && navigationType !== "POP") {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }, []);
+
   useEffect(() => {
     if (scrolledKey.current === location.key) return;
     if (sectionId && location.hash === "#" + sectionId) {
       if (!sectionReady) return;
       section.current?.scrollIntoView({ block: "start" });
-    } else if (!location.hash && navigationType === "PUSH") {
-      window.scrollTo({ top: 0, behavior: "instant" });
     }
     scrolledKey.current = location.key;
-  }, [sectionId, sectionReady, location.hash, location.key, navigationType]);
+  }, [sectionId, sectionReady, location.hash, location.key]);
 
   const isHome = !cover && location.pathname === "/";
   // A protected route can show its navigation while the session is resolving.

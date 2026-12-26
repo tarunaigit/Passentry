@@ -456,66 +456,7 @@
     width: min(91%, 620px);
   }
   .campus-lineup .event-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
     margin-top: 0;
-  }
-  .campus-lineup .campus-card {
-    flex-direction: row;
-    gap: 12px;
-    padding: 10px;
-  }
-  .campus-lineup .campus-photo {
-    width: clamp(83px, 24vw, 115px);
-    aspect-ratio: auto;
-    border-radius: 8px;
-    flex: none;
-  }
-  .campus-lineup .campus-photo img {
-    position: absolute;
-    inset: 0;
-  }
-  .campus-lineup .campus-photo > div {
-    padding: 15px 6px 5px;
-    font-size: 10px;
-  }
-  .campus-lineup .campus-photo :is(svg, span),
-  .campus-lineup .campus-info p {
-    display: none;
-  }
-  .campus-lineup .campus-info {
-    padding: 0;
-    min-width: 0;
-  }
-  .campus-lineup .campus-name {
-    flex-direction: column;
-    gap: 4px;
-  }
-  .campus-lineup .campus-name h3 {
-    font-size: 16px;
-  }
-  .campus-lineup .campus-name span {
-    max-width: none;
-    text-align: left;
-    font-size: 11px;
-  }
-  .campus-lineup .campus-meta {
-    margin: 5px 0 8px;
-    font-size: 11px;
-  }
-  .campus-lineup .campus-info footer {
-    padding: 0;
-    border: none;
-    font-size: 12px;
-  }
-  .campus-lineup .admit-link {
-    min-height: 30px;
-    background: var(--accent);
-    padding: 6px 10px;
-    font-size: 11px;
-  }
-  .campus-lineup .admit-link svg {
-    display: none;
   }
 }
 @media (max-width: 360px) {

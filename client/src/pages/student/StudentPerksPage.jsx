@@ -116,7 +116,7 @@ export default function StudentPerksPage() {
         discounted: pricing
           ? Math.round(pricing.perStudentPaise / 100)
           : applyTierPrice(ev.price, tier),
-        href: `/events/${ev._id}${offer.kind === "group" && pricing ? "?size=" + pricing.quantity : ""}#checkout`,
+        href: `/events/${ev._id}${offer.kind === "group" && pricing ? "?size=" + pricing.quantity : ""}`,
       });
     }
   }

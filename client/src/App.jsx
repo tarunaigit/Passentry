@@ -1,10 +1,11 @@
-import React, { lazy, Suspense, useEffect, useState } from "react";
+import React, { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   BrowserRouter,
   Navigate,
   Route,
   Routes,
   useLocation,
+  useNavigationType,
 } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { Slide, ToastContainer } from "react-toastify";
@@ -317,6 +318,33 @@ function AppRoutes() {
   );
 }
 
+function PageScroll() {
+  const { pathname, hash } = useLocation();
+  const navigationType = useNavigationType();
+  const prevPathname = useRef(pathname);
+
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "auto";
+    }
+  }, []);
+
+  useLayoutEffect(() => {
+    const pathnameChanged = prevPathname.current !== pathname;
+    prevPathname.current = pathname;
+
+    // Preserve browser back/forward scroll restoration.
+    if (navigationType === "POP") return;
+
+    // Only reset scroll when navigating to a different page without an anchor hash.
+    if (pathnameChanged && !hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }, [pathname, hash, navigationType]);
+
+  return null;
+}
+
 function Notifications() {
   const { theme } = useTheme();
   return (
@@ -338,6 +366,7 @@ export default function App() {
     <ThemeProvider>
       <AuthProvider>
         <BrowserRouter>
+          <PageScroll />
           <Suspense fallback={<PageSuspenseFallback />}>
             <AppRoutes />
           </Suspense>

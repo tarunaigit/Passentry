@@ -14,24 +14,24 @@ export function featuredEvent(events) {
   );
 }
 
-// Pick up to 6 diverse events spanning different categories first.
+// Order all available, bookable events (not ended, seats still left),
+// starting with the highlight and spanning distinct categories first.
 function pickShowcaseEvents(events, highlight) {
+  const available = events.filter((e) => hasOpenPasses(e));
   const chosen = [];
   const usedIds = new Set();
   const usedCategories = new Set();
   const push = (ev) => {
-    if (!ev || usedIds.has(ev._id)) return;
+    if (!ev || !hasOpenPasses(ev) || usedIds.has(ev._id)) return;
     chosen.push(ev);
     usedIds.add(ev._id);
     if (ev.category) usedCategories.add(ev.category);
   };
   push(highlight);
-  for (const ev of events) {
-    if (chosen.length >= 6) break;
+  for (const ev of available) {
     if (ev.category && !usedCategories.has(ev.category)) push(ev);
   }
-  for (const ev of events) {
-    if (chosen.length >= 6) break;
+  for (const ev of available) {
     push(ev);
   }
   return chosen;
