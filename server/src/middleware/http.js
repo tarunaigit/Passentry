@@ -169,6 +169,7 @@ export function installSecurity(app) {
     origins.includes(origin) || isDevLocalOrigin(origin);
   app.use(
     helmet({
+      crossOriginOpenerPolicy: { policy: "same-origin-allow-popups" },
       contentSecurityPolicy: {
         directives: {
           scriptSrc: ["'self'", "https://checkout.razorpay.com"],
