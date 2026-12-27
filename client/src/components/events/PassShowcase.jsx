@@ -88,6 +88,33 @@ function resolveImage(event) {
   return DEFAULT_POSTER;
 }
 
+const objectPositionMap = {
+  "battle-of-bands.jpg": "42% 48%",
+  "bgmi-squad.jpg": "42% 45%",
+  "box-cricket.jpg": "56% 32%",
+  "codesprint.jpg": "44% 50%",
+  "code-sprint.jpg": "44% 50%",
+  "dance-battle.jpg": "50% 42%",
+  "ea-sports-fc.jpg": "50% 62%",
+  "football-5aside.jpg": "46% 36%",
+  "generative-ai-workshop.jpg": "48% 50%",
+  "neon-nights-dj.jpg": "50% 48%",
+  "robowars.jpg": "50% 46%",
+  "runway-fashion.jpg": "48% 52%",
+  "standup-comedy.jpg": "68% 18%",
+  "unplugged-concert.jpg": "45% 58%",
+  "valorant-5v5.jpg": "52% 40%",
+  "web-dev-workshop.jpg": "49% 54%",
+};
+
+function resolveObjectPosition(event) {
+  const src = resolveImage(event);
+  for (const [file, pos] of Object.entries(objectPositionMap)) {
+    if (src.includes(file)) return pos;
+  }
+  return "center 22%";
+}
+
 export function PassShowcase({ events = [], highlight = featuredEvent(events) }) {
   const picks = useMemo(() => pickCollageEvents(events, highlight), [events, highlight]);
 
@@ -116,6 +143,12 @@ export function PassShowcase({ events = [], highlight = featuredEvent(events) })
             loading="eager"
             fetchpriority="high"
             decoding="async"
+            style={{ objectPosition: resolveObjectPosition(primary) }}
+            onError={(e) => {
+              if (!e.currentTarget.src.endsWith(DEFAULT_POSTER)) {
+                e.currentTarget.src = DEFAULT_POSTER;
+              }
+            }}
           />
           <div className="hero-tile-scrim">
             {primary.category && (
@@ -140,6 +173,12 @@ export function PassShowcase({ events = [], highlight = featuredEvent(events) })
                 alt={ev.title}
                 loading="eager"
                 decoding="async"
+                style={{ objectPosition: resolveObjectPosition(ev) }}
+                onError={(e) => {
+                  if (!e.currentTarget.src.endsWith(DEFAULT_POSTER)) {
+                    e.currentTarget.src = DEFAULT_POSTER;
+                  }
+                }}
               />
               <div className="hero-tile-scrim">
                 {ev.category && (
