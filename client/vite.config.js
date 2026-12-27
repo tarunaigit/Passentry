@@ -24,13 +24,18 @@ export default defineConfig(({ command }) => {
         manifest: false,
         injectRegister: "auto",
         workbox: {
-          globIgnores: ["fonts/space-mono-*.woff2", "fonts/fonts.css"],
+          globIgnores: [
+            "fonts/space-mono-*.woff2",
+            "fonts/fonts.css",
+            "registerSW.js",
+            "sw-nav.js",
+          ],
           globPatterns: [
             "**/*.{js,css,html,woff2,svg,webmanifest}",
             "posters/*.jpg",
           ],
-          navigateFallback: "/index.html",
-          navigateFallbackDenylist: [/^\/api(?:\/|$)/, /^\/uploads\//],
+          importScripts: ["sw-nav.js"],
+          navigateFallback: null,
           cleanupOutdatedCaches: true,
           clientsClaim: true,
           skipWaiting: true,

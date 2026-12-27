@@ -107,7 +107,13 @@ if (fs.existsSync(clientDist)) {
           res.setHeader("Cache-Control", "public, max-age=3600");
         if (filePath.includes(path.sep + "assets" + path.sep))
           res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
-        if (filePath.endsWith("index.html") || filePath.endsWith("sw.js")) {
+        if (
+          filePath.endsWith("index.html") ||
+          filePath.endsWith("sw.js") ||
+          filePath.endsWith("sw-nav.js") ||
+          filePath.endsWith("registerSW.js") ||
+          filePath.endsWith("manifest.webmanifest")
+        ) {
           res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
         }
       },
