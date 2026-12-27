@@ -330,6 +330,9 @@ router.post(
         ticketCode,
         log,
         ...(pass && { holderName, department, gate: scanGate }),
+        ...(result === "WRONG_EVENT" && {
+          ticketEvent: { title: pass.eventId.title, venue: pass.eventId.venue },
+        }),
       });
     }
 
