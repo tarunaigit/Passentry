@@ -1,7 +1,7 @@
 import "dotenv/config";
 import mongoose from "mongoose";
 import { z } from "zod";
-import { collegeEmail } from "../../../shared/email.mjs";
+import { validEmail } from "../../../shared/email.mjs";
 
 const origin = z.string().refine((value) => {
   try {
@@ -62,13 +62,12 @@ const schema = z
     }
     if (
       Boolean(env.ADMIN_EMAIL) !== Boolean(env.ADMIN_PASSWORD) ||
-      (env.ADMIN_EMAIL &&
-        !collegeEmail(env.ADMIN_EMAIL, env.ALLOWED_EMAIL_DOMAIN))
+      (env.ADMIN_EMAIL && !validEmail(env.ADMIN_EMAIL))
     ) {
       ctx.addIssue({
         code: "custom",
         path: ["ADMIN_EMAIL"],
-        message: "supply a permitted college email and ADMIN_PASSWORD together",
+        message: "supply a valid email and ADMIN_PASSWORD together",
       });
     }
     if (env.NODE_ENV === "production" && !env.APP_URL.startsWith("https://")) {

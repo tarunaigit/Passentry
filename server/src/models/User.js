@@ -1,4 +1,4 @@
-import { collegeEmail } from "../../../shared/email.mjs";
+import { validEmail } from "../../../shared/email.mjs";
 import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
@@ -17,9 +17,8 @@ const userSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
       validate: {
-        validator: (v) =>
-          collegeEmail(v, process.env.ALLOWED_EMAIL_DOMAIN || "example.edu"),
-        message: "Only college email addresses are allowed.",
+        validator: (v) => validEmail(v),
+        message: "Please enter a valid email address.",
       },
     },
     phone: {

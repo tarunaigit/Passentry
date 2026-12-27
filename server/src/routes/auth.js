@@ -1,5 +1,5 @@
 import { asyncHandler } from "../middleware/http.js";
-import { collegeEmail } from "../../../shared/email.mjs";
+import { validEmail } from "../../../shared/email.mjs";
 import { Router } from "express";
 import bcrypt from "bcryptjs";
 import { User } from "../models/User.js";
@@ -29,15 +29,10 @@ router.post(
       return res.status(400).json({ error: "All fields are required." });
     }
     const normalizedEmail = String(email).trim().toLowerCase();
-    if (
-      !collegeEmail(
-        normalizedEmail,
-        process.env.ALLOWED_EMAIL_DOMAIN || "example.edu",
-      )
-    ) {
+    if (!validEmail(normalizedEmail)) {
       return res
         .status(400)
-        .json({ error: "Only college emails are allowed." });
+        .json({ error: "Please enter a valid email address." });
     }
     if (!validatePassword(password)) {
       return res

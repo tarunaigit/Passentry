@@ -1,4 +1,4 @@
-import { collegeEmail } from "../../../../shared/email.mjs";
+import { validEmail } from "../../../../shared/email.mjs";
 import { FestivalSelect, FestivalOption } from "../../components/ui/FestivalSelect";
 import { canAccessPath, roleHome } from "../../utils/roles";
 import React, { useState } from "react";
@@ -54,8 +54,8 @@ export function AuthPage({ defaultTab = "login" }) {
   const handleSignup = async (e) => {
     e.preventDefault();
     setError("");
-    if (emailDomain && !collegeEmail(signupEmail, emailDomain)) {
-      setError(`Only @${emailDomain} emails are allowed.`);
+    if (!validEmail(signupEmail)) {
+      setError("Please enter a valid email address.");
       return;
     }
     if (!ruleLength || !ruleLetter || !ruleNumber) {
