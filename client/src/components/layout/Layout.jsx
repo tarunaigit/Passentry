@@ -314,7 +314,15 @@ export function Layout({
             {hideCoverBack ? (
               <div className={brandClass}>{brandContent}</div>
             ) : (
-              <Link to={roleHome({ role: navRole })} className={brandClass}>
+              <Link
+                to={roleHome({ role: navRole })}
+                className={brandClass}
+                onClick={() => {
+                  if (location.pathname === roleHome({ role: navRole })) {
+                    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+                  }
+                }}
+              >
                 {brandContent}
               </Link>
             )}
