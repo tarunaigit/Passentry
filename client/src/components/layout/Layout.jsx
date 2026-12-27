@@ -422,7 +422,7 @@ export function Layout({
                 </div>
               ) : (
                 <Link to="/login" className="pe-primary join-pass">
-                  Login <PortalIcon name="ticket" size={15} />
+                  Login
                 </Link>
               )}
 

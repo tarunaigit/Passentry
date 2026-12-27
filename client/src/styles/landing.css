@@ -45,24 +45,59 @@
 }
 .landing-season {
   text-transform: uppercase;
-  border-color: color-mix(in srgb, var(--action) 26%, var(--rule));
+  border-radius: 999px;
+  gap: 8px;
+  padding: 6px 14px 6px 11px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--action);
+  background: var(--sheet);
+  border: 1px solid color-mix(in srgb, var(--action) 24%, var(--rule));
+  box-shadow:
+    0 2px 0 color-mix(in srgb, var(--action) 8%, transparent),
+    0 8px 20px -12px rgba(96, 68, 235, 0.28);
   transition:
-    transform 0.12s ease,
-    box-shadow 0.12s ease,
+    transform 0.14s ease,
+    box-shadow 0.16s ease,
     background-color 0.16s ease,
     border-color 0.16s ease,
     color 0.16s ease;
 }
+.dark .landing-season {
+  background: color-mix(in srgb, var(--sheet) 92%, #7c5cff 8%);
+  border-color: color-mix(in srgb, var(--action) 42%, rgba(255, 255, 255, 0.12));
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.3),
+    0 10px 24px -10px rgba(96, 68, 235, 0.38);
+}
 .season-dot {
-  width: 0.62em;
-  height: 0.62em;
-  margin-inline: 2px;
+  width: 7px;
+  height: 7px;
+  margin-inline: 1px;
   border-radius: 50%;
-  background: #158452;
-  box-shadow: 0 0 0 3px #1db87327;
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
 }
 .dark .season-dot {
-  background: #52d596;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landing-season[data-live="true"] .season-dot {
+    animation: season-pulse 2.2s ease-out infinite;
+  }
+}
+@keyframes season-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.48);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(22, 163, 74, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
+  }
 }
 .landing-season:is(:hover, :focus-visible),
 .trending-links a:is(:hover, :focus-visible) {
@@ -101,21 +136,124 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  margin-top: clamp(22px, 2.4vw, 30px);
+  margin-top: clamp(16px, 2vw, 22px);
 }
 .festival-board .landing-ctas :is(.pe-primary, .secondary-action) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 46px;
+  height: 44px;
   min-height: 0;
-  padding: 0 24px;
+  padding: 0 22px;
   font-size: 13.5px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.01em;
   text-decoration: none;
+  white-space: nowrap;
+}
+.hero-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 540px);
+  margin-top: clamp(22px, 2.4vw, 28px);
+  padding: 6px 6px 6px 16px;
+  border-radius: 14px;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  box-shadow:
+    0 2px 0 rgba(31, 34, 69, 0.04),
+    0 10px 26px -14px rgba(31, 34, 69, 0.14);
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+.dark .hero-search {
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.3),
+    0 12px 28px -12px rgba(0, 0, 0, 0.5);
+}
+.hero-search:focus-within {
+  border-color: var(--action);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--action) 16%, transparent);
+}
+.hero-search-icon {
+  font-size: 20px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.festival-board .hero-search input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  font-size: 14px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.festival-board .hero-search input[type="search"]:focus,
+.festival-board .hero-search input[type="search"]:focus-visible {
+  border: 0;
+  box-shadow: none;
+  outline: none;
+}
+.hero-search input::placeholder {
+  color: var(--muted);
+}
+.festival-board .hero-search-btn {
+  height: 40px;
+  min-height: 40px;
+  padding: 0 22px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: none;
+}
+.hero-stats {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: clamp(24px, 2.8vw, 34px);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 2px clamp(20px, 2.4vw, 32px) 2px 0;
+}
+.hero-stat + .hero-stat {
+  padding-left: clamp(20px, 2.4vw, 32px);
+  border-left: 1px solid color-mix(in srgb, var(--rule) 90%, transparent);
+}
+.hero-stats strong {
+  font-size: clamp(22px, 1.75vw, 27px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.hero-stats span {
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+  line-height: 1.2;
   white-space: nowrap;
 }
 .pass-finder {
@@ -621,10 +759,10 @@
   }
   .festival-home .landing {
     justify-content: flex-start;
-    padding-top: 24px;
-    padding-bottom: 18px;
-    gap: 22px;
-    min-height: var(--hero-height);
+    padding-top: 26px;
+    padding-bottom: 26px;
+    gap: 28px;
+    min-height: auto;
   }
   .landing-copy {
     display: flex;
@@ -633,17 +771,17 @@
     text-align: left;
   }
   .landing-season {
-    padding: 5px 11px;
+    padding: 6px 13px 6px 10px;
     font-size: 10.5px;
   }
   .landing-copy h1 {
-    font-size: clamp(30px, 8vw, 40px);
-    line-height: 1.04;
-    margin-block: 12px 8px;
+    font-size: clamp(32px, 8.4vw, 42px);
+    line-height: 1.06;
+    margin-block: 16px 12px;
   }
   .landing-copy > p {
-    font-size: 13.5px;
-    line-height: 1.44;
+    font-size: 14.5px;
+    line-height: 1.5;
     max-width: 100%;
     margin: 0;
   }
@@ -653,6 +791,42 @@
     width: 100%;
     gap: 10px;
     margin-top: 16px;
+  }
+  .hero-search {
+    width: 100%;
+    margin-top: 20px;
+    padding: 6px 6px 6px 14px;
+  }
+  .hero-search input {
+    font-size: 14px;
+  }
+  .festival-board .hero-search-btn {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    padding: 0;
+    margin-top: 22px;
+  }
+  .hero-stat {
+    align-items: center;
+    text-align: center;
+    gap: 2px;
+    padding: 2px 6px;
+  }
+  .hero-stat + .hero-stat {
+    padding-left: 6px;
+  }
+  .hero-stats strong {
+    font-size: 18px;
+  }
+  .hero-stats span {
+    font-size: 11px;
   }
   .festival-board .landing-ctas :is(.pe-primary, .secondary-action) {
     height: 42px;

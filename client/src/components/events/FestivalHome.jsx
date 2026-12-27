@@ -253,6 +253,8 @@ function PassFinder({ days }) {
 }
 
 export function FestivalHome({ expanded, listing }) {
+  const navigate = useNavigate();
+  const [heroQuery, setHeroQuery] = useState("");
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 30000);
@@ -261,6 +263,17 @@ export function FestivalHome({ expanded, listing }) {
   const { data, error, refetch } = listing;
   const events = (data?.events || []).filter((ev) => ev.status !== "Cancelled");
   const days = [...new Set(events.map((event) => eventDateIST(event.startsAt)))];
+  const venueCount = new Set(events.map((ev) => ev.venue).filter(Boolean)).size;
+  const totalSeats = events.reduce(
+    (sum, ev) => sum + (Number(ev.capacity) || 0),
+    0,
+  );
+  const availableCategories = [
+    ...new Set(events.map((ev) => ev.category).filter(Boolean)),
+  ];
+  const searchPlaceholder = availableCategories.length
+    ? `Search ${availableCategories.slice(0, 3).join(", ").toLowerCase()}, or venues…`
+    : "Search events or venues…";
   const isLive = events.some(
     (event) =>
       ["Published", "Sold out"].includes(eventStatus(event, now)) &&
@@ -272,7 +285,7 @@ export function FestivalHome({ expanded, listing }) {
   const seasonLabel = [
     "Elysium",
     seasonYear,
-    isLive ? "is live" : bookingOpen ? "booking is live" : "",
+    isLive || bookingOpen ? "· live passes" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -287,6 +300,13 @@ export function FestivalHome({ expanded, listing }) {
   const trending = highlight
     ? [highlight, ...popular.filter((ev) => ev !== highlight)]
     : popular;
+
+  const handleHeroSearch = (e) => {
+    e.preventDefault();
+    const q = heroQuery.trim();
+    navigate(q ? `/explore?q=${encodeURIComponent(q)}` : "/explore");
+  };
+
   return (
     <>
       <section className="festival-width landing">
@@ -304,37 +324,83 @@ export function FestivalHome({ expanded, listing }) {
             {listing.loading ? "Festival Schedule" : seasonLabel}
           </Link>
           <h1>
-            Your Campus Fest
+            Your Campus Fest.
             <br />
-            Season. <span>Sorted.</span>
+            <span>Season. Sorted.</span>
           </h1>
           <p>
-            Explore the full lineup, plan your festival days and book a separate
-            QR ticket for each event.
+            Book instant QR passes for live proshows, hackathons, esports, and
+            cultural nights right inside your campus community.
           </p>
+          <form
+            className="hero-search"
+            role="search"
+            aria-label="Search campus events"
+            onSubmit={handleHeroSearch}
+          >
+            <span
+              className="material-symbols-outlined hero-search-icon"
+              aria-hidden="true"
+            >
+              search
+            </span>
+            <input
+              type="search"
+              value={heroQuery}
+              onChange={(e) => setHeroQuery(e.target.value)}
+              placeholder={searchPlaceholder}
+              aria-label="Search campus events or venues"
+            />
+            <button type="submit" className="pe-primary hero-search-btn">
+              Search
+            </button>
+          </form>
           <div className="landing-ctas">
             <Link className="pe-primary" to="/explore">
-              <PortalIcon name="ticket" size={16} /> Browse Events
+              Browse Events{" "}
+              <span
+                className="material-symbols-outlined"
+                style={{ fontSize: 17 }}
+                aria-hidden="true"
+              >
+                arrow_forward
+              </span>
             </Link>
             <Link className="secondary-action" to="/schedule">
               <PortalIcon name="calendar" size={16} /> View Schedule
             </Link>
           </div>
+          {!listing.loading && events.length > 0 && (
+            <div className="hero-stats" aria-label="Festival highlights">
+              <div className="hero-stat">
+                <strong>{events.length.toLocaleString("en-IN")}</strong>
+                <span>Fest events</span>
+              </div>
+              <div className="hero-stat">
+                <strong>{venueCount.toLocaleString("en-IN")}</strong>
+                <span>Campus venues</span>
+              </div>
+              <div className="hero-stat">
+                <strong>{totalSeats.toLocaleString("en-IN")}</strong>
+                <span>Total seats</span>
+              </div>
+            </div>
+          )}
         </div>
         <div className="showcase-slot">
           {listing.loading ? (
             <div
-              className="hero-carousel"
+              className="hero-collage"
               role="status"
               aria-busy="true"
               aria-label="Loading featured events"
             >
-              <div className="hero-carousel-stage" aria-hidden="true">
-                <Skeleton
-                  width="min(352px, 74%)"
-                  height={440}
-                  radius={20}
-                />
+              <div className="hero-bento" aria-hidden="true">
+                <Skeleton width="100%" height={380} radius={22} />
+                <div className="hero-bento-side">
+                  <Skeleton width="100%" height={183} radius={20} />
+                  <Skeleton width="100%" height={183} radius={20} />
+                </div>
               </div>
             </div>
           ) : (

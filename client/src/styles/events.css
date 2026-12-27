@@ -448,9 +448,9 @@
     align-items: center;
   }
   .festival-home .campus-lineup {
-    background: transparent;
-    border: 0;
-    padding-top: 18px;
+    background: var(--sheet);
+    border-block: 1px solid var(--rule);
+    padding-block: 28px 34px;
   }
   .festival-home .campus-lineup .festival-width {
     width: min(91%, 620px);
