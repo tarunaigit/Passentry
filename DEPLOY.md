@@ -10,9 +10,9 @@ Use a single public HTTPS origin for the frontend, API and cookies. Set APP_URL 
 | APP_URL, CORS_ORIGINS                | Public app origin and comma-separated permitted browser origins                                                                       |
 | RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET | A matched pair from the same live or test account                                                                                     |
 | RAZORPAY_WEBHOOK_SECRET              | Independent secret shared with the webhook configuration                                                                              |
-| ALLOWED_EMAIL_DOMAIN                 | Student and staff email domain, default nitk.edu.in                                                                                   |
+| ALLOWED_EMAIL_DOMAIN                 | Optional legacy setting (default example.edu); any valid email address is accepted                                                    |
 | UPLOAD_DIR                           | Writable, persistent poster directory (container default /data/uploads)                                                               |
-| ADMIN_EMAIL, ADMIN_PASSWORD          | Optional pair for the first admin. Use the allowed domain and 12 or more characters. Remove from hosting settings after provisioning. |
+| ADMIN_EMAIL, ADMIN_PASSWORD          | Optional pair for the first admin. Use any valid email address and 12 or more characters. Remove from hosting settings after provisioning. |
 | TRUST_PROXY_HOPS                     | Optional known count of trusted reverse proxies. Set only when the application is reachable exclusively through that proxy chain.     |
 
 1. Create an Atlas database user scoped to the application database. Allow your host’s outbound addresses and enable backups. Transactions require a replica set. [Atlas network access](https://www.mongodb.com/docs/atlas/security/ip-access-list/)

@@ -25,11 +25,12 @@ Passentry is a full-stack college festival ticketing, payments, and QR gate-admi
 ## Features
 
 ### Student Portal
-- **Event Discovery & Schedule** — Browse published events with search, category, venue, date (IST), price, and availability filters, URL-synced pagination, and a festival schedule view.
+- **Hero & Event Discovery** — Asymmetric bento event mosaic with live DB stats, inline hero search, category/venue/date (IST)/price/availability filters, URL-synced pagination, and a festival schedule view.
 - **Smart Fest Planner** — Build a clash-free personal festival schedule around budget, breaks, and existing bookings, with calendar (`.ics`) export.
 - **Event Checkout & Group Bookings** — Single and group (`3+` students) ticket checkout powered by **Razorpay**, with 10-minute seat/offer holds, HMAC payment verification, and webhook reconciliation.
-- **Student Perks** — View active Early Bird and Group Squad offers created by admins with automatic non-stacking best-discount checkout.
+- **Student Perks** — View active Early Bird and Group Squad offers created by admins with automatic non-stacking best-discount checkout and unified vertical event cards across desktop and mobile.
 - **Offline-Ready Ticket Wallet** — Personal HMAC-signed QR passes, downloadable PDF tickets, active/past tabs, group invitation confirmations, and order history. Passes stay available offline once opened online in the browser.
+- **Navigation & Loading UX** — Global scroll-to-top on route changes (preserving `#hash` anchor navigation and browser back/forward scroll restoration), reusable shimmer skeletons, circular `PageSpinner`, and in-flight GET request deduplication.
 
 ### Admin Dashboard
 - **Analytics & Reporting** — Live KPIs, revenue and registration metrics, attendee directories, and CSV exports.
@@ -62,7 +63,7 @@ Passentry/
 ├── client/                    # React + Vite PWA frontend
 │   ├── public/                # Static icons, manifest, fonts, and event posters
 │   ├── src/
-│   │   ├── api/               # Fetch client helper
+│   │   ├── api/               # Fetch client helper with in-flight GET deduplication
 │   │   ├── components/        # Feature-grouped components (auth, events, layout, offers, planner, ui)
 │   │   ├── context/           # AuthContext and ThemeContext
 │   │   ├── hooks/             # Reusable hooks (useApi, useRefresh, menu helpers)
@@ -88,7 +89,7 @@ Passentry/
 │   ├── start.js               # Entry point
 │   └── verify.mjs             # E2E API verification runner
 ├── scripts/dev.js             # Coordinated local dev launcher
-├── shared/email.mjs           # Shared email validation helper
+├── shared/email.mjs           # Shared email format validator (accepts any valid email)
 ├── docs/                      # Design references and photography notes
 ├── Dockerfile                 # Multi-stage production container build
 ├── DEPLOY.md                  # Hosting, Razorpay, Docker, and production guide
@@ -189,7 +190,7 @@ Copy [server/.env.example](server/.env.example) to `server/.env` and configure:
 | `PORT` | Yes | API server port (default `5080`) |
 | `APP_URL` | Yes | Public origin URL of the app |
 | `CORS_ORIGINS` | Yes | Comma-separated allowed origins |
-| `ALLOWED_EMAIL_DOMAIN` | Yes | College email domain allowed for student accounts (e.g., `example.edu`) |
+| `ALLOWED_EMAIL_DOMAIN` | Optional | Legacy domain setting (default `example.edu`); signup and `ADMIN_EMAIL` accept any valid email address |
 | `UPLOAD_DIR` | Yes | Directory for uploaded event cover images (default `./uploads`) |
 | `MONGODB_URI` | Yes | MongoDB replica-set connection URI including database name |
 | `JWT_SECRET` | Yes | Random secret (32+ chars) for session tokens |
@@ -256,7 +257,7 @@ The first API GET after the last eligible demo event ends (excluding `/api/healt
 ## Testing
 
 ```sh
-# Unit + API E2E tests (uses a disposable MongoDB replica set & mocked email/payments)
+# Unit + API E2E tests (uses a disposable MongoDB replica set & mocked payments)
 npm run test
 ```
 
@@ -281,7 +282,7 @@ See [DEPLOY.md](DEPLOY.md) for full hosting, HTTPS, Razorpay webhook, email, Mon
 
 ```sh
 docker build -t passentry .
-docker run --env-file server/.env -p 5000:5000 passentry
+docker run --name passentry --env-file server/.env -e UPLOAD_DIR=/data/uploads -p 5080:5080 -v passentry-posters:/data/uploads passentry
 ```
 
 ---
