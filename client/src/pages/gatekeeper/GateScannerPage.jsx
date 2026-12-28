@@ -47,85 +47,6 @@ const time = new Intl.DateTimeFormat("en-US", {
 });
 const clock = (date) => time.format(new Date(date));
 
-const scanStates = {
-  VALID: {
-    label: "Approved",
-    heading: "Entry approved",
-    icon: "m5 12 4 4L19 6",
-  },
-  WRONG_EVENT: {
-    label: "Wrong event",
-    heading: "Wrong event",
-    icon: "M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4",
-  },
-  ALREADY_USED: {
-    label: "Duplicate",
-    heading: "Already checked in",
-    icon: "M12 8v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0",
-  },
-  INVALID: {
-    label: "Invalid",
-    heading: "Entry denied",
-    icon: "m7 7 10 10M17 7 7 17",
-  },
-};
-
-function ScanDetails({ scan, event }) {
-  const state = scanStates[scan.result] || scanStates.INVALID;
-  const wrongEvent = scan.result === "WRONG_EVENT";
-  let description = scan.message;
-  if (scan.result === "VALID") {
-    description = [scan.log.gate, clock(scan.log.scannedAt) + " IST"]
-      .filter(Boolean)
-      .join(" · ");
-  } else if (wrongEvent && scan.ticketEvent) {
-    description = "Direct the student to the venue on their ticket.";
-  }
-
-  return (
-    <div className="scanner-result" data-state={scan.result}>
-      <div className="scanner-result-banner">
-        <span className="scanner-result-icon">
-          <TerminalIcon path={state.icon} />
-        </span>
-        <div>
-          <h3>{state.heading}</h3>
-          <p>{description}</p>
-        </div>
-      </div>
-      <dl className="scanner-details">
-        {scan.holderName && (
-          <div>
-            <dt>Pass holder</dt>
-            <dd>
-              {scan.holderName}
-              <small>{[scan.department, scan.rollNumber].filter(Boolean).join(" · ")}</small>
-            </dd>
-          </div>
-        )}
-        {scan.ticketCode && (
-          <div>
-            <dt>Pass code</dt>
-            <dd><code>{scan.ticketCode}</code></dd>
-          </div>
-        )}
-        {wrongEvent && scan.ticketEvent && (
-          <div>
-            <dt>Event on ticket</dt>
-            <dd>{scan.ticketEvent.title}<small>{scan.ticketEvent.venue}</small></dd>
-          </div>
-        )}
-        {event && (!wrongEvent || scan.ticketEvent) && (
-          <div>
-            <dt>{wrongEvent ? "Selected event" : "Scanning for"}</dt>
-            <dd>{event.title}<small>{event.venue}</small></dd>
-          </div>
-        )}
-      </dl>
-    </div>
-  );
-}
-
 export function GateScannerPage() {
   const { user } = useAuth();
   const [devices, setDevices] = useState([]);
@@ -502,6 +423,19 @@ export function GateScannerPage() {
   const recentScans = statusData.recentScans || [];
   const gate = selectedEvent?.gate || "Gate";
 
+  const resultLabel = (result) => {
+    if (result === "VALID") return "Approved";
+    if (result === "WRONG_EVENT") return "Wrong Event";
+    if (result === "ALREADY_USED") return "Duplicate";
+    return "Invalid";
+  };
+
+  const verdictText = (result) => {
+    if (result === "VALID") return "Pass Valid · Entry Approved";
+    if (result === "WRONG_EVENT") return "Wrong Event · Check Gate";
+    if (result === "ALREADY_USED") return "Duplicate Pass · Already Checked In";
+    return "Invalid Pass · Entry Denied";
+  };
 
   return (
     <Layout
@@ -921,7 +855,159 @@ export function GateScannerPage() {
                       </div>
                     </div>
                   ) : (
-                    <ScanDetails scan={lastResult} event={selectedEvent} />
+                    <div
+                      className="scanner-result"
+                      data-state={lastResult.result}
+                    >
+                      <div className="scanner-result-top">
+                        <div className="scanner-result-status">
+                          <span
+                            className="scanner-result-icon"
+                            aria-hidden="true"
+                          >
+                            {lastResult.result === "VALID" ? (
+                              <svg
+                                viewBox="0 0 24 24"
+                                width="15"
+                                height="15"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="3"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              >
+                                <polyline points="20 6 9 17 4 12" />
+                              </svg>
+                            ) : (
+                              <svg
+                                viewBox="0 0 24 24"
+                                width="15"
+                                height="15"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              >
+                                <line x1="12" y1="8" x2="12" y2="12.5" />
+                                <line x1="12" y1="16.5" x2="12.01" y2="16.5" />
+                              </svg>
+                            )}
+                          </span>
+                          <div className="scanner-result-verdict">
+                            <strong>{verdictText(lastResult.result)}</strong>
+                            <span>
+                              {resultLabel(lastResult.result)} · Entry{" "}
+                              {lastResult.result === "VALID"
+                                ? "Allowed"
+                                : "Denied"}
+                            </span>
+                          </div>
+                        </div>
+                        {lastResult.ticketCode && (
+                          <code className="scanner-result-code">
+                            {lastResult.ticketCode}
+                          </code>
+                        )}
+                      </div>
+
+                      {lastResult.verified ? (
+                        <div className="scanner-result-person">
+                          <div className="scanner-result-identity">
+                            <h3 className="scanner-result-name">
+                              {lastResult.holderName}
+                            </h3>
+                            <span className="scanner-result-sub">
+                              {[
+                                lastResult.department,
+                                lastResult.rollNumber &&
+                                  `Roll ${lastResult.rollNumber}`,
+                              ]
+                                .filter(Boolean)
+                                .join(" · ")}
+                            </span>
+                          </div>
+                          {lastResult.passType && (
+                            <span className="scanner-result-type">
+                              {lastResult.passType}
+                            </span>
+                          )}
+                        </div>
+                      ) : (
+                        <p className="scanner-result-unverified-note">
+                          Unverified pass details are hidden for security.
+                        </p>
+                      )}
+
+                      <dl className="scanner-result-grid">
+                        <div>
+                          <dt>Gate</dt>
+                          <dd>{lastResult.gate || selectedEvent?.gate || "—"}</dd>
+                        </div>
+                        <div>
+                          <dt>Scan Time</dt>
+                          <dd>
+                            {lastResult.log?.scannedAt
+                              ? `${clock(lastResult.log.scannedAt)} IST`
+                              : "—"}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Check-In</dt>
+                          <dd>
+                            {lastResult.verified
+                              ? lastResult.checkInStatus || "—"
+                              : "Denied"}
+                          </dd>
+                        </div>
+
+                        {lastResult.verified && (
+                          <>
+                            <div>
+                              <dt>Event</dt>
+                              <dd>{lastResult.eventName || "—"}</dd>
+                            </div>
+                            <div>
+                              <dt>Venue</dt>
+                              <dd>{lastResult.venue || "—"}</dd>
+                            </div>
+                            <div>
+                              <dt>Department</dt>
+                              <dd>{lastResult.department || "—"}</dd>
+                            </div>
+                          </>
+                        )}
+                      </dl>
+
+                      {(lastResult.groupTotal > 1 ||
+                        (lastResult.result === "ALREADY_USED" &&
+                          lastResult.previousCheckedInAt) ||
+                        (lastResult.result !== "VALID" &&
+                          lastResult.message)) && (
+                        <div className="scanner-result-notes">
+                          {lastResult.groupTotal > 1 && (
+                            <span>
+                              <b>Group entries left:</b>{" "}
+                              {lastResult.groupRemaining} of{" "}
+                              {lastResult.groupTotal}
+                            </span>
+                          )}
+                          {lastResult.result === "ALREADY_USED" &&
+                            lastResult.previousCheckedInAt && (
+                              <span>
+                                <b>Previous check-in:</b>{" "}
+                                {clock(lastResult.previousCheckedInAt)} IST
+                              </span>
+                            )}
+                          {lastResult.result !== "VALID" &&
+                            lastResult.message && (
+                              <span>
+                                <b>Reason:</b> {lastResult.message}
+                              </span>
+                            )}
+                        </div>
+                      )}
+                    </div>
                   )}
                 </section>
 
@@ -931,7 +1017,10 @@ export function GateScannerPage() {
                       Recent Entry Log{" "}
                       {selectedEvent?.gate ? `(${selectedEvent.gate})` : ""}
                     </h2>
-                    <Link to="/scanner/history" className="secondary-action">
+                    <Link
+                      to="/scanner/history"
+                      className="secondary-action scanner-view-all"
+                    >
                       View All
                     </Link>
                   </div>
@@ -970,29 +1059,35 @@ export function GateScannerPage() {
                               data-result={scan.result}
                               aria-hidden="true"
                             />
-                            <span className="scanner-log-time">
-                              {clock(scan.scannedAt)}
-                            </span>
                             <div className="scanner-log-info">
                               <strong>
                                 {scan.holderName}
                                 {scan.rollNumber ? ` · ${scan.rollNumber}` : ""}
                               </strong>
                               <small>
-                                {scan.ticketCode}
-                                {scan.department && " · " + scan.department}
+                                <code>{scan.ticketCode}</code>
+                                {scan.department && ` · ${scan.department}`}
                               </small>
                             </div>
                           </div>
-                          <span
-                            className="scanner-log-badge"
-                            data-result={scan.result}
-                          >
-                            <TerminalIcon
-                              path={(scanStates[scan.result] || scanStates.INVALID).icon}
-                            />
-                            {(scanStates[scan.result] || scanStates.INVALID).label}
-                          </span>
+                          <div className="scanner-log-right">
+                            <span className="scanner-log-time">
+                              {clock(scan.scannedAt)}
+                            </span>
+                            <span
+                              className="scanner-log-badge"
+                              data-result={scan.result}
+                            >
+                              <TerminalIcon
+                                path={
+                                  scan.result === "VALID"
+                                    ? "M5 12l4 4L20 5"
+                                    : "M12 3 2 21h20L12 3Zm0 6v5m0 3v.1"
+                                }
+                              />
+                              {resultLabel(scan.result)}
+                            </span>
+                          </div>
                         </li>
                       ))}
                     </ul>

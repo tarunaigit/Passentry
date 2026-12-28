@@ -120,7 +120,7 @@ function Metric({ title, value, detail, progress, note, to }) {
   );
 }
 
-function GateCard({ name, events, now }) {
+function GateCard({ name, events, now, onInspect }) {
   const g = summarize(events);
   const percent = pct(g.entries, g.issued);
   const finished = events.every(
@@ -141,17 +141,14 @@ function GateCard({ name, events, now }) {
       {events.length === 1 ? (
         <p>{events[0].title}</p>
       ) : (
-        <details>
-          <summary>{events.length} events · View breakdown</summary>
-          {events.map((e) => (
-            <div className="gs-event" key={e._id}>
-              <strong>{e.title}</strong>
-              <div>
-                {e.venue} · {num(e.entries)} / {num(e.issued)} checked in
-              </div>
-            </div>
-          ))}
-        </details>
+        <button
+          type="button"
+          className="gs-breakdown-trigger"
+          aria-haspopup="dialog"
+          onClick={() => onInspect({ name, events })}
+        >
+          {events.length} events · View breakdown
+        </button>
       )}
       <div>
         <strong>
@@ -183,8 +180,100 @@ function GateCard({ name, events, now }) {
   );
 }
 
+function GateBreakdownModal({ gate, now, onClose }) {
+  const dialog = useRef(null);
+  const summary = summarize(gate.events);
+  const totalPct = pct(summary.entries, summary.issued);
+  const finished = gate.events.every(
+    (e) => e.status === "Completed" || Date.parse(e.endsAt) <= now,
+  );
+  const tone = summary.pace ? "Active" : finished ? "Ended" : "Standby";
+
+  useEffect(() => {
+    dialog.current?.showModal();
+  }, []);
+
+  return (
+    <dialog
+      ref={dialog}
+      className="gs-directory gs-breakdown-dialog"
+      aria-labelledby="gate-breakdown-title"
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) e.currentTarget.close();
+      }}
+    >
+      <div className="gs-directory-body">
+        <div className="gs-row">
+          <div className="gs-breakdown-head">
+            <h2 id="gate-breakdown-title">{gate.name} — Event Breakdown</h2>
+            <span className="gs-badge" data-tone={tone}>
+              {tone}
+            </span>
+          </div>
+          <button
+            type="button"
+            aria-label="Close gate breakdown"
+            onClick={() => dialog.current?.close()}
+          >
+            <PortalIcon name="close" size={18} />
+          </button>
+        </div>
+
+        <div className="gs-breakdown-summary">
+          <div className="gs-row">
+            <strong>
+              {num(summary.entries)} / {num(summary.issued)} Checked In (
+              {totalPct}%)
+            </strong>
+            <span>{gate.events.length} events</span>
+          </div>
+          <Meter value={totalPct} />
+          <div className="gs-row gs-breakdown-meta">
+            <span>{summary.pace} scans/min</span>
+            <span>
+              {summary.duplicates} duplicate
+              {summary.duplicates === 1 ? "" : "s"} · {summary.invalid} invalid
+            </span>
+          </div>
+        </div>
+
+        <ul tabIndex={0} aria-label={`${gate.name} events breakdown`}>
+          {gate.events.map((e) => {
+            const eventPct = pct(e.entries || 0, e.issued || 0);
+            return (
+              <li key={e._id} className="gs-breakdown-item">
+                <div className="gs-row">
+                  <strong>{e.title}</strong>
+                  <span className="gs-breakdown-count">
+                    {num(e.entries || 0)} / {num(e.issued || 0)} ({eventPct}%)
+                  </span>
+                </div>
+                <div className="gs-breakdown-venue">
+                  {e.venue}
+                  {e.startsAt && ` · ${formatISTDateTime(e.startsAt)}`}
+                </div>
+                <Meter value={eventPct} />
+                <div className="gs-row gs-breakdown-meta">
+                  <span>{e.pace || 0} scans/min</span>
+                  <span>
+                    {e.duplicates || 0} duplicate
+                    {(e.duplicates || 0) === 1 ? "" : "s"} · {e.invalid || 0}{" "}
+                    invalid
+                  </span>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </dialog>
+  );
+}
+
 function Dashboard({ data }) {
   const { events, now, alerts } = data;
+  const [selectedGate, setSelectedGate] = useState(null);
   const total = summarize(events);
   const groups = new Map();
   for (const event of events) {
@@ -197,6 +286,7 @@ function Dashboard({ data }) {
   ).length;
   const rejected = total.invalid + total.duplicates;
   const percent = pct(total.entries, total.issued);
+  const nowMs = Date.parse(now);
   return (
     <>
       <section className="gs-summary" aria-label="Gate overview">
@@ -245,7 +335,8 @@ function Dashboard({ data }) {
             key={name}
             name={name}
             events={list}
-            now={Date.parse(now)}
+            now={nowMs}
+            onInspect={setSelectedGate}
           />
         ))}
         <article className="gs-panel gs-alerts" id="alerts">
@@ -278,6 +369,13 @@ function Dashboard({ data }) {
           )}
         </article>
       </section>
+      {selectedGate && (
+        <GateBreakdownModal
+          gate={selectedGate}
+          now={nowMs}
+          onClose={() => setSelectedGate(null)}
+        />
+      )}
     </>
   );
 }

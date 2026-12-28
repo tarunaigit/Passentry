@@ -3,6 +3,7 @@ import { asyncHandler, validId } from "../middleware/http.js";
 import { Router } from "express";
 import { Types } from "mongoose";
 import { Event } from "../models/Event.js";
+import { Order } from "../models/Order.js";
 import { Ticket } from "../models/Ticket.js";
 import { ScanLog } from "../models/ScanLog.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
@@ -309,9 +310,46 @@ router.post(
     const holderName = ticket?.userId?.name || "Unknown pass";
     const department = ticket?.userId?.department || "";
     const ticketCode = ticket?.ticketCode || code || "PE-0000-XX";
-    async function reject(result, title, message, pass) {
+    async function buildPassMeta(pass, overrideStatus) {
+      let passType = pass.isFreePass ? "Free Pass" : "Standard Pass";
+      let groupTotal = null;
+      let groupRemaining = null;
+      if (pass.orderId) {
+        const order = await Order.findById(pass.orderId)
+          .select("quantity")
+          .lean();
+        if (order?.quantity > 1) {
+          passType = `Group Pass (${order.quantity})`;
+          groupTotal = order.quantity;
+          const checkedInInGroup = await Ticket.countDocuments({
+            orderId: pass.orderId,
+            status: "used",
+          });
+          groupRemaining = Math.max(0, order.quantity - checkedInInGroup);
+        }
+      }
+      const statusMap = {
+        used: "Checked In",
+        valid: "Not Checked In",
+        cancelled: "Cancelled",
+        expired: "Expired",
+        pending_hold: "Pending Payment",
+      };
+      return {
+        holderName: pass.userId?.name || holderName,
+        department: pass.userId?.department || department,
+        rollNumber: pass.userId?.rollNumber || "",
+        eventName: pass.eventId?.title || "",
+        venue: pass.eventId?.venue || "",
+        passType,
+        checkInStatus: overrideStatus || statusMap[pass.status] || "Unknown",
+        ...(groupTotal !== null && { groupTotal, groupRemaining }),
+      };
+    }
+
+    async function reject(result, title, message, pass, extra = {}) {
       const scanGate =
-        result === "ALREADY_USED" ? pass.checkedInGate || gate : gate;
+        result === "ALREADY_USED" ? pass?.checkedInGate || gate : gate;
       const log = await ScanLog.create({
         eventId: assignedEvent._id,
         demoCycleId: assignedEvent.demoCycleId,
@@ -323,15 +361,18 @@ router.post(
         gate: scanGate,
         scannedBy: req.user._id,
       });
+      const verifiedMeta = pass ? await buildPassMeta(pass, extra.checkInStatus) : {};
       return res.json({
         result,
         title,
         message,
         ticketCode,
+        gate: scanGate,
+        verified: Boolean(pass),
         log,
-        ...(pass && { holderName, department, gate: scanGate }),
-        ...(result === "WRONG_EVENT" && {
-          ticketEvent: { title: pass.eventId.title, venue: pass.eventId.venue },
+        ...verifiedMeta,
+        ...(extra.previousCheckedInAt && {
+          previousCheckedInAt: extra.previousCheckedInAt,
         }),
       });
     }
@@ -411,12 +452,20 @@ router.post(
         "ALREADY_USED",
         "ALREADY USED",
         "Already used at " + formatISTTime(current.checkedInAt),
-        current,
+        ticket,
+        {
+          checkInStatus: "Already Checked In",
+          previousCheckedInAt: current.checkedInAt,
+        },
       );
     }
     const message =
       ticketCode + " · Checked in at " + formatISTTime(used.checkedInAt);
     const rollNumber = ticket.userId.rollNumber;
+    const verifiedMeta = await buildPassMeta(
+      { ...ticket.toObject(), status: "used", eventId: ticket.eventId, userId: ticket.userId },
+      "Checked In",
+    );
     const log = await ScanLog.create({
       eventId: assignedEvent._id,
       demoCycleId: assignedEvent.demoCycleId,
@@ -432,12 +481,12 @@ router.post(
     res.json({
       result: "VALID",
       title: "VALID ENTRY",
-      holderName,
-      department,
-      rollNumber,
       ticketCode,
+      gate,
+      verified: true,
       message,
       log,
+      ...verifiedMeta,
     });
   }),
 );
