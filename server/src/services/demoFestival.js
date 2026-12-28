@@ -252,13 +252,12 @@ async function rollover() {
         const shiftedEvents = events
           .filter((e) => offer.eventIds.some((id) => id.equals(e._id)))
           .map((e) => ({
-            createdAt: newStartsAt,
             endsAt: move(e.endsAt),
             registrationDeadline: e.registrationDeadline
               ? move(e.registrationDeadline)
               : undefined,
           }));
-        const maxEarly = earlyBirdMaxExpiry(shiftedEvents, newStartsAt);
+        const maxEarly = earlyBirdMaxExpiry(shiftedEvents);
         if (maxEarly && newExpiresAt > maxEarly) newExpiresAt = maxEarly;
       }
       const terms = {

@@ -46,18 +46,18 @@ export const listOffers = [
       })
       .filter((o) => o.eventIds.length)
       .map((o) => {
-        // Cap Early Bird expiry to the earliest 50% registration-period mark across its events.
+        // Cap Early Bird expiry to the earliest registration close across its events.
         let effectiveExpiresAt = new Date(o.expiresAt);
         let visibleEvents = o.eventIds;
         if (o.kind === "early") {
           visibleEvents = o.eventIds.filter((ev) => {
-            const cap = earlyBirdCutoffForEvent(ev, o.startsAt);
+            const cap = earlyBirdCutoffForEvent(ev);
             return (
               !Number.isFinite(cap) ||
               Math.min(effectiveExpiresAt.getTime(), cap) > now
             );
           });
-          const maxCap = earlyBirdMaxExpiry(visibleEvents, o.startsAt);
+          const maxCap = earlyBirdMaxExpiry(visibleEvents);
           if (maxCap && maxCap < effectiveExpiresAt)
             effectiveExpiresAt = maxCap;
         }
@@ -427,15 +427,6 @@ async function validateEvents(
         400,
       );
     }
-    if (kind === "early") {
-      const cutoff = earlyBirdCutoffForEvent(ev, now);
-      if (!Number.isFinite(cutoff) || cutoff <= now) {
-        throw problem(
-          `The Early Bird window (first 50% of registration) for ${ev.title} has already passed.`,
-          400,
-        );
-      }
-    }
   }
   return {
     titles: new Map(events.map((ev) => [String(ev._id), ev.title])),
@@ -445,7 +436,7 @@ async function validateEvents(
 
 function assertEarlyBirdHalfway(data, events) {
   if (data.kind !== "early") return;
-  const maxExpiry = earlyBirdMaxExpiry(events, data.startsAt);
+  const maxExpiry = earlyBirdMaxExpiry(events);
   if (!maxExpiry) return;
   if (new Date(data.expiresAt).getTime() > maxExpiry.getTime()) {
     const label = maxExpiry.toLocaleString("en-IN", {
@@ -458,7 +449,7 @@ function assertEarlyBirdHalfway(data, events) {
       hour12: true,
     });
     throw problem(
-      `The Early Bird discount must end by the halfway point of registration (${label} IST).`,
+      `The Early Bird discount must end by the registration deadline (${label} IST).`,
       400,
     );
   }

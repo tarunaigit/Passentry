@@ -18,29 +18,17 @@ export function offerState(offer, now = Date.now()) {
 }
 
 /**
- * Computes the 50% halfway cutoff of an event's registration period.
- * Uses registrationOpenedAt (or createdAt / fallbackStart) -> registrationDeadline (or endsAt).
+ * Computes the latest allowed Early Bird cutoff for an event:
+ * its registrationDeadline, or endsAt when no registration deadline is set.
  */
-export function earlyBirdCutoffForEvent(event, fallbackStart = Date.now()) {
-  const closeMs = new Date(
-    event.registrationDeadline || event.endsAt,
-  ).getTime();
-  const rawOpen =
-    event.registrationOpenedAt || event.createdAt || fallbackStart;
-  let openMs = new Date(rawOpen).getTime();
-  if (!Number.isFinite(openMs) || openMs >= closeMs) {
-    openMs = new Date(fallbackStart).getTime();
-  }
-  if (!Number.isFinite(openMs) || openMs >= closeMs) {
-    return closeMs;
-  }
-  return Math.floor(openMs + (closeMs - openMs) / 2);
+export function earlyBirdCutoffForEvent(event) {
+  return new Date(event.registrationDeadline || event.endsAt).getTime();
 }
 
-/** Earliest 50% halfway cutoff across a list of events. */
-export function earlyBirdMaxExpiry(events, fallbackStart = Date.now()) {
+/** Earliest registration close cutoff across a list of events. */
+export function earlyBirdMaxExpiry(events) {
   const cutoffs = (events || [])
-    .map((ev) => earlyBirdCutoffForEvent(ev, fallbackStart))
+    .map((ev) => earlyBirdCutoffForEvent(ev))
     .filter((ms) => Number.isFinite(ms));
   if (!cutoffs.length) return null;
   return new Date(Math.min(...cutoffs));
@@ -108,10 +96,10 @@ export async function quote(event, quantity, session) {
             }
           : o.toObject();
       if (base.kind === "early") {
-        const halfway = earlyBirdCutoffForEvent(event, base.startsAt);
-        if (Number.isFinite(halfway)) {
+        const cutoff = earlyBirdCutoffForEvent(event);
+        if (Number.isFinite(cutoff)) {
           base.expiresAt = new Date(
-            Math.min(new Date(base.expiresAt).getTime(), halfway),
+            Math.min(new Date(base.expiresAt).getTime(), cutoff),
           );
         }
       }

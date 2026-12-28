@@ -29,18 +29,9 @@ const endpoint = "/api/admin/offers";
 const paise = (value) => Math.round(Number(value) * 100);
 const ist = (value) => new Date(value + ":00+05:30").toISOString();
 
-function earlyHalfwayMs(evList, fallbackStart = Date.now()) {
+function earlyHalfwayMs(evList) {
   const cutoffs = (evList || [])
-    .map((ev) => {
-      const closeMs = new Date(ev.registrationDeadline || ev.endsAt).getTime();
-      const rawOpen = ev.registrationOpenedAt || ev.createdAt || fallbackStart;
-      let openMs = new Date(rawOpen).getTime();
-      if (!Number.isFinite(openMs) || openMs >= closeMs) {
-        openMs = new Date(fallbackStart).getTime();
-      }
-      if (!Number.isFinite(openMs) || openMs >= closeMs) return closeMs;
-      return Math.floor(openMs + (closeMs - openMs) / 2);
-    })
+    .map((ev) => new Date(ev.registrationDeadline || ev.endsAt).getTime())
     .filter((ms) => Number.isFinite(ms));
   return cutoffs.length ? Math.min(...cutoffs) : null;
 }
@@ -83,19 +74,14 @@ function OfferEditor({ offer, events, offers, save, close, busy }) {
 
   const selectableEvents = events.filter((ev) => {
     if (attachedSet.has(String(ev._id))) return true;
-    const baseEligible =
+    return (
       ev.price > 0 &&
       !ev.archived &&
       ev.status === "Published" &&
       new Date(ev.endsAt).getTime() > nowMs &&
       (!ev.registrationDeadline ||
-        new Date(ev.registrationDeadline).getTime() > nowMs);
-    if (!baseEligible) return false;
-    if (!group) {
-      const cutoff = earlyHalfwayMs([ev], nowMs);
-      return Number.isFinite(cutoff) && cutoff > nowMs;
-    }
-    return true;
+        new Date(ev.registrationDeadline).getTime() > nowMs)
+    );
   });
 
   // Block events that already belong to ANOTHER non-archived offer of the same type.
@@ -166,7 +152,7 @@ function OfferEditor({ offer, events, offers, save, close, busy }) {
     }
     if (!group && maxEarlyMs && Date.parse(expiresAt) > maxEarlyMs) {
       return toast.error(
-        `The Early Bird discount must end by the halfway point of registration (${fmtISTShort(maxEarlyMs)} IST).`,
+        `The Early Bird discount must end by the registration deadline (${fmtISTShort(maxEarlyMs)} IST).`,
       );
     }
     if (active && Date.parse(expiresAt) <= Date.now()) {
@@ -322,7 +308,7 @@ function OfferEditor({ offer, events, offers, save, close, busy }) {
                       marginTop: 4,
                     }}
                   >
-                    Latest end time (halfway through registration) &middot;{" "}
+                    Latest end time (registration deadline) &middot;{" "}
                     {fmtISTShort(maxEarlyMs)} IST
                   </small>
                 )}
@@ -551,10 +537,7 @@ export default function AdminOffersPage() {
     (!ev.registrationDeadline ||
       new Date(ev.registrationDeadline).getTime() > nowMs);
   const paidEvents = events.filter(isEventOfferEligible);
-  const earlyEligibleEvents = paidEvents.filter((ev) => {
-    const cutoff = earlyHalfwayMs([ev], nowMs);
-    return Number.isFinite(cutoff) && cutoff > nowMs;
-  });
+  const earlyEligibleEvents = paidEvents;
   const takenEarly = new Map();
   const takenGroup = new Map();
   for (const o of offers) {
@@ -657,7 +640,7 @@ export default function AdminOffersPage() {
       return toast.error("Choose a future end date and time.");
     if (ebMaxMs && Date.parse(expiresAt) > ebMaxMs)
       return toast.error(
-        `The Early Bird discount must end by the halfway point of registration (${fmtISTShort(ebMaxMs)} IST).`,
+        `The Early Bird discount must end by the registration deadline (${fmtISTShort(ebMaxMs)} IST).`,
       );
     const conflict = ebSelected.find((id) => takenEarly.has(String(id)));
     if (conflict)
@@ -847,7 +830,7 @@ export default function AdminOffersPage() {
                           marginTop: 4,
                         }}
                       >
-                        Latest end time (halfway through registration) &middot;{" "}
+                        Latest end time (registration deadline) &middot;{" "}
                         {fmtISTShort(ebMaxMs)} IST
                       </small>
                     )}
